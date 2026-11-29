@@ -1,4 +1,4 @@
-from OUTILS.carte import creer_carte
+from OUTILS import *
 from random import randint, random, sample
 from time import *
 
@@ -24,7 +24,7 @@ def menu() -> dict:
         "maxHealth": 1,
         "inventory": [],
         "maxStorage": 3,
-        "carte":creer_carte(),
+        #"carte":creer_carte(),
         "position":(0,1,1)
     }
 
