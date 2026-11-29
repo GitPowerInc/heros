@@ -5,10 +5,10 @@ from time import *
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     print("=== CRÉATION DU PERSONNAGE ===")
-    nom: str = input("Greetings, adventurer. What may your name be? ")
+    name: str = input("Greetings, adventurer. What may your name be? ")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
-        "nom": nom,
+        "name": name,
         "classe": "",
         "level": 1,
         "XP": 0,
@@ -63,6 +63,6 @@ def menu() -> dict:
     gameState["classe"] = classe[int(choix)-1]
 
     print(f"Bienvenue dans le donjon, honorable {gameState['classe']} ! Voici vos stats :")
-    for nom, val in list(gameState.items())[2:]:
-        print(f"\t- {nom.capitalize()}: {val}")
+    for name, val in list(gameState.items())[2:]:
+        print(f"\t- {name.capitalize()}: {val}")
     return gameState
