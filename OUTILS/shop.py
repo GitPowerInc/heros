@@ -2,6 +2,11 @@ from random import sample
 
 
 def shop(index):
+    """Manages the shops.
+
+    Args:
+        i (int): The index of the shop.
+    """    
 # Combinaisons, listes d'items
     name=["John","Michel"]
     i=index
