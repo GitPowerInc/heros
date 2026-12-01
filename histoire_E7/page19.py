@@ -1,4 +1,4 @@
-def page4(gameState: dict) -> int:
+def page19(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     print("The Corrupted Knight seems to be hors de combat. Do you want to spare him, or slay him and ensure he will not come back?")

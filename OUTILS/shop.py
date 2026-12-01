@@ -59,4 +59,4 @@ def shop(i:int)->None:
         []
         ]
     
-    print ("Hello, welcome to {name[i]}'s shop! What would you like to buy today.")
+    print ("Hello, welcome to {name[i]}'s shop! What would you like to buy today?")
