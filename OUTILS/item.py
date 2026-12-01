@@ -36,7 +36,7 @@ baseCapacity: int = 3
 
 # ------------------------------------------------------------------ catalogue
 items: dict = {
-    # -------------------------------------------------------------- weapons
+# ------------------------------------------------------------------ weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 12, "slot": "weapon", "spellAtk": 12},
         "uncommon": {"name": "Iron Sword", "price": 30, "slot": "weapon", "spellAtk": 14},
@@ -58,7 +58,7 @@ items: dict = {
         "epic": {"name": "Runed Staff", "price": 168, "slot": "weapon", "spellAtk": 20, "maxMana": 55},
         "legendary": {"name": "Recursive Staff", "price": 360, "slot": "weapon", "spellAtk": 24, "maxMana": 80},
     },
-    # --------------------------------------------------------------- armour
+# ------------------------------------------------------------------- armour
     "armor": {
         "common": {"name": "Leather Armor", "price": 14, "slot": "armor", "phyDefense": 2},
         "uncommon": {"name": "Chainmail", "price": 35, "slot": "armor", "phyDefense": 4},
@@ -73,7 +73,7 @@ items: dict = {
         "epic": {"name": "Ruby Amulet", "price": 224, "slot": "amulet", "magicDefense": 12, "maxMana": 55},
         "legendary": {"name": "Soulstone Amulet", "price": 480, "slot": "amulet", "magicDefense": 18, "maxMana": 80},
     },
-    # ----------------------------------------------------------- consumables
+# ------------------------------------------------------------------- consumables
     "healthPotion": {
         "common": {"name": "Small Potion", "price": 8, "use": {"health": 20}},
         "uncommon": {"name": "Potion", "price": 20, "use": {"health": 40}},
@@ -88,11 +88,11 @@ items: dict = {
         "epic": {"name": "Arcane Elixir", "price": 112, "use": {"mana": 60}},
         "legendary": {"name": "Star Draught", "price": 240, "use": {"mana": 100}},
     },
-    # ------------------------------------------ starting gear (given, not sold)
+# -------------------------------------------------------------------- starting gear (given, not sold)
     "woodenSword": {"common": {"name": "Wooden Sword", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the knight's first blade"}},
     "woodenStick": {"common": {"name": "Wooden Stick", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the wizard's first focus"}},
     "woodenBow": {"common": {"name": "Wooden Bow", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the archer's first bow"}},
-    # --------------------------------------- single-rarity items (quest, drops)
+# -------------------------------------------------------------------- single-rarity items (quest, drops)
     "antidote": {"common": {"name": "Antidote", "price": 8, "use": {"clear": "poisoned"}, "desc": "clears poison"}},
     "silverKey": {"common": {"name": "Silver Key", "price": 60, "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
     "divingSuit": {"common": {"name": "Diving Suit", "price": 90, "phyDefense": 5, "desc": "lets you dive in the lake"}},

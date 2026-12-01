@@ -21,21 +21,32 @@ print(single_damage(50,25,25))
 
 #def multi_damage():
 
-def combat(gameState: dict, monstre: dict) -> bool:
-    """
-    Combat générique entre le héros et un monstre.
+def player_turn(gameState: dict, enemies: list[dict])->None:
+    """Manages one turn of a fight
 
-    gameState : le dictionnaire du jeu (contient "vie" et "force" du héros)
-    monstre   : un dictionnaire avec les clés "nom", "vie" et "force"
+    Args:
+        gameState (dict): The game state
+        enemies (list[dict]): The list of enemies
+    """    
+    
+    single_damage(strength, defense, spell_atk)
+    
+    
 
-    Retourne True si le héros gagne, False s'il perd.
-    Les points de vie du héros perdus pendant le combat sont retirés
-    de gameState["vie"].
-    """
+def combat(gameState: dict, enemies: list) -> bool:
+    """Manages the whole combat.
+
+    Args:
+        gameState (dict): The game state
+        enemy (list): The list of enemies
+
+    Returns:
+        bool: True for a victory, False for a defeat.
+    """    
     res: bool = False
-
-    # A IMPLEMENTER
-
+    while len(enemies) != 0 and gameState["health"] > 0:
+        
+    
     return res
 
 
