@@ -24,6 +24,7 @@ def menu() -> dict:
         "maxHealth": 1,
         "inventory": [],
         "maxStorage": 3,
+        "gold": 0,
         #"carte":creer_carte(),
         "position":(0,1,1)
     }
