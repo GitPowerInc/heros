@@ -1,0 +1,24 @@
+def page7(gameState: dict) -> int:
+    res: int = -2                  # par défaut : cas non prévu
+
+    display("As you advance through the cave, you stumble upon a small-looking chest.")
+    printText("Press any key to open.")
+    input(">")
+
+    if gameState["class"]=="knight":
+        gameState["inventory"].append("Wooden Sword")
+        res = 8
+    elif gameState["class"]=="wizard":
+        gameState["inventory"].append("Wooden Stick")
+        res = 8
+    elif gameState["class"]=="archer":
+        gameState["inventory"].append("Wooden Bow")
+        res = 8
+    else:
+        print("Invalid choice.")
+
+    display(f"Hurray, you have found a {gameState["inventory"][0]}!")
+
+
+
+    return res

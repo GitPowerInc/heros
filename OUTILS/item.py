@@ -38,25 +38,25 @@ baseCapacity: int = 3
 items: dict = {
     # -------------------------------------------------------------- weapons
     "sword": {
-        "common": {"name": "Rusty Sword", "price": 12, "slot": "weapon", "spellAtk": 12},
+        "common": {"name": "Wooden Sword", "price": 12, "slot": "weapon", "spellAtk": 12},
         "uncommon": {"name": "Iron Sword", "price": 30, "slot": "weapon", "spellAtk": 14},
         "rare": {"name": "Steel Sword", "price": 72, "slot": "weapon", "spellAtk": 17},
         "epic": {"name": "Silver Blade", "price": 168, "slot": "weapon", "spellAtk": 21},
-        "legendary": {"name": "Dawnbringer", "price": 360, "slot": "weapon", "spellAtk": 25},
+        "legendary": {"name": "Lucky Sword", "price": 360, "slot": "weapon", "spellAtk": 25},
     },
     "bow": {
-        "common": {"name": "Hunting Bow", "price": 14, "slot": "weapon", "spellAtk": 12},
+        "common": {"name": "Wooden Bow", "price": 14, "slot": "weapon", "spellAtk": 12},
         "uncommon": {"name": "Recurve Bow", "price": 35, "slot": "weapon", "spellAtk": 14},
         "rare": {"name": "Long Bow", "price": 84, "slot": "weapon", "spellAtk": 17},
         "epic": {"name": "Windforce Bow", "price": 196, "slot": "weapon", "spellAtk": 21},
         "legendary": {"name": "Heartseeker", "price": 420, "slot": "weapon", "spellAtk": 25},
     },
     "staff": {
-        "common": {"name": "Rowan Staff", "price": 12, "slot": "weapon", "spellAtk": 11, "maxMana": 10},
-        "uncommon": {"name": "Oak Staff", "price": 30, "slot": "weapon", "spellAtk": 13, "maxMana": 20},
+        "common": {"name": "Wooden Stick", "price": 12, "slot": "weapon", "spellAtk": 11, "maxMana": 10},
+        "uncommon": {"name": "Oat Staff", "price": 30, "slot": "weapon", "spellAtk": 13, "maxMana": 20},
         "rare": {"name": "Crystal Staff", "price": 72, "slot": "weapon", "spellAtk": 16, "maxMana": 35},
         "epic": {"name": "Runed Staff", "price": 168, "slot": "weapon", "spellAtk": 20, "maxMana": 55},
-        "legendary": {"name": "Starwood Staff", "price": 360, "slot": "weapon", "spellAtk": 24, "maxMana": 80},
+        "legendary": {"name": "Recursive Staff", "price": 360, "slot": "weapon", "spellAtk": 24, "maxMana": 80},
     },
     # --------------------------------------------------------------- armour
     "armor": {
