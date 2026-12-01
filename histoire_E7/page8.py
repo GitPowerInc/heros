@@ -5,12 +5,10 @@ def page8(gameState: dict) -> int:
     input("")
     print("1 - Left   2 - Right")
     choice: str = input("> ")
-    i=choices(["Continue passing the usual door","Try to open the locked door"],["You enter in the next room","You try to open the locked door"])
-    if choice=="1":
-        print("You decide to turn left.")
-        res = 9
-    elif choice=="2":
-        print("You decide to turn right.")
+
+    i=choices(["Left","Right"],["You decide to turn left.","You decide to turn right."])
+
+    if choice=="1" or choice == "2":
         res = 9
     else:
         print("Invalid choice.")
