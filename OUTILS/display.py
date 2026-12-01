@@ -20,8 +20,9 @@ def pause() -> None:
     input()
 
 def getAnswer(text: str) -> str:
-    printText(text)
-    return input("\n> ") #avoid skipping inputs/swallowing enters
+    printText(text+"\n")
+    sleep(0.7)
+    return input("> ") #avoid skipping inputs/swallowing enters
 
 
 def choices(choiceList:list,outputs:list)->int:

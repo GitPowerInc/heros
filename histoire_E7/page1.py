@@ -1,4 +1,4 @@
-from OUTILS.display import display
+from OUTILS.display import *
 
 def page1(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
@@ -8,9 +8,8 @@ def page1(gameState: dict) -> int:
     display("Dungeon Master: " + gameState["class"] + ", level " + str(gameState["level"]) + ".")
     display(f"You have {gameState["health"]} health and {gameState["maxStorage"]} inventory slots.")
     display("Dungeon Master: the cave door is behind me. Ten gold for you, spend it well.")
-    display("Dungeon Master: are you new here?")
-    display("1 - Yep!   2 - Nah, let me cook")
-    choice: str = input("> ")
+    display("Dungeon Master: are you new here? (Press Enter to show options.)")
+    choice:str=getAnswer("1 - Yep!   2 - Nah, let me cook")
 
     if choice=="1":
         display("Dungeon Master: then listen, it is only two pages.")
