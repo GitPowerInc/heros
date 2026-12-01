@@ -1,9 +1,12 @@
 from time import sleep
 
-def display(text:str)->None:
+def printText(text:str)->None:
     for char in text:
         print(char, end="", flush=True)
         sleep(0.03)
+
+def display(text:str)->None:
+    printText(text)
     input()
 
 def choices(choiceList:list,outputs:list)->int:
