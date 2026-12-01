@@ -10,12 +10,15 @@ def display(text:str)->None:
     input()
 
 def choices(choiceList:list,outputs:list)->int:
+    strChoices:str=""
     res=None
     while res == None:    
         for i in range(len(choiceList)):
-            display({i+1} + " - " + {choiceList[i]}, end="   ")
-        print()
-        userChoice = input("")
+            if i != 0:
+                strChoices += "     "
+            strChoices += str(i+1) + " - " + str(choiceList[i])
+        printText(strChoices)
+        userChoice = input("\n> ")
         for i in range(len(choiceList)):
             if userChoice == str(i+1):
                 res=i
