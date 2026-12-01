@@ -3,7 +3,7 @@ from time import sleep
 def printText(text:str)->None:
     for char in text:
         print(char, end="", flush=True)
-        sleep(0.03)
+        sleep(0.02)
 
 def display(text:str)->None:
     printText(text)

@@ -13,7 +13,7 @@ def page15(gameState: dict) -> int:
     if i==0:
         res=17
     elif i==1:
-        if "silverKey" in gameState["inventory"]:
+        if "Silver Key" in gameState["inventory"]:
             display("You open the door with your silver key.")
             res=16
         else:

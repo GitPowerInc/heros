@@ -1,12 +1,14 @@
-from OUTILS.display import display
+from OUTILS.display import *
 from random import randint, random, sample
 from time import *
 
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
-    display("=== CHARACTER CREATION ===")
-    display("Greetings, adventurer. What may your name be? ")
-    name: str = input()
+    display("Press enter to start the game.")
+    printText("=== CHARACTER CREATION ===\n")
+    sleep(1)
+    printText("Greetings, adventurer. What may your name be?\n")
+    name: str = input(">")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
         "name": name,
@@ -29,12 +31,14 @@ def menu() -> dict:
         "position":(0,1,1)
     }
 
-    display("Pick your class : ")
-    display("1 - Knight   2 - Wizard   3 - Archer")
+    printText("Pick your class : ")
+    sleep(0.5)
+    printText("1 - Knight   2 - Wizard   3 - Archer")
+    sleep(0.5)
     choixPossibles: list = ["1","2","3"]
     choix: int = "-1"
     while choix not in choixPossibles:
-        choix = input("> ")
+        choix = input("\n> ")
         if choix == "1":
             gameState["strength"] = 7
             gameState["health"] = 20
@@ -65,9 +69,9 @@ def menu() -> dict:
         else:
             display("Invalid choice.")
 
-    gameState["classe"] = classe[int(choix)-1]
+    #gameState["class"] = class[int(choix)-1]
 
-    display(f"Welcome to the dungeon, honorable {gameState['classe']} ! Here are your stats :")
+    display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :")
     for name, val in list(gameState.items())[2:]:
         display(f"\t- {name.capitalize()}: {val}")
     return gameState

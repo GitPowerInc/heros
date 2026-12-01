@@ -5,7 +5,7 @@ def page1(gameState: dict) -> int:
 
     display("As you walk towards your first dungeon, you find a hooded figure next to the entrance, staring at you.")
     display("Dungeon Master: " + gameState["name"] + ", is it?")
-    display("Dungeon Master: " + gameState["classe"] + ", level " + str(gameState["level"]) + ".")
+    display("Dungeon Master: " + gameState["class"] + ", level " + str(gameState["level"]) + ".")
     display(f"You have {gameState["health"]} health and {gameState["maxStorage"]} inventory slots.")
     display("Dungeon Master: the cave door is behind me. Ten gold for you, spend it well.")
     display("Dungeon Master: are you new here?")
