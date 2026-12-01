@@ -6,7 +6,7 @@ def page4(gameState: dict) -> int:
     print("1 - Yep!   2 - Uh, I'm not sure...")
     choice: str = input("> ")
 
-    if choice==1 or choice==2:
+    if choice=="1" or choice=="2":
         print("Alright then. Bye bye!")
         res = 5
     else:

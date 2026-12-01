@@ -1,4 +1,4 @@
-from OUTILS.display import display
+from OUTILS.display import *
 from random import randint, random, sample
 from time import *
 
@@ -6,7 +6,7 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("=== CHARACTER CREATION ===")
     display("Greetings, adventurer. What may your name be? ")
-    name: str = input()
+    name: str = input(">")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
         "name": name,
@@ -69,5 +69,8 @@ def menu() -> dict:
 
     display(f"Welcome to the dungeon, honorable {gameState['classe']} ! Here are your stats :")
     for name, val in list(gameState.items())[2:]:
-        display(f"\t- {name.capitalize()}: {val}")
+        printText(f"\n\t- {name.capitalize()}: {val}")
+        sleep(0.5)
+    print("\n")
+    sleep(1)
     return gameState
