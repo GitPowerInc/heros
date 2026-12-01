@@ -1,9 +1,16 @@
 from time import sleep
 
 def printText(text:str)->None:
+    pacing:float = 0.02
+    if len(text)>0:
+        pacing = min(0.02, 0.6/len(text)) #sets speed at the min between normal faster long text speed
     for char in text:
         print(char, end="", flush=True)
-        sleep(0.02)
+        sleep(pacing)
+        if char=="." or char=="!" or char=="?": # add pauses after punctuation
+            sleep(0.08)
+        elif char=="," or char==";":
+            sleep(0.04)
 
 def display(text:str)->None:
     printText(text)
@@ -14,7 +21,7 @@ def pause() -> None:
 
 def getAnswer(text: str) -> str:
     printText(text)
-    return input("\n> ")
+    return input("\n> ") #avoid skipping inputs/swallowing enters
 
 
 def choices(choiceList:list,outputs:list)->int:
