@@ -32,7 +32,7 @@ def menu() -> dict:
 
     display("Choisissez votre classe : ")
     display("1 - Mage   2 - Chevalier   3 - Archer")
-    choixPossibles: list = ["1","2"]
+    choixPossibles: list = ["1","2","3"]
     choix: int = "-1"
     while choix not in choixPossibles:
         choix = input("> ")
