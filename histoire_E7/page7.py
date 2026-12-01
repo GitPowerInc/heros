@@ -5,13 +5,20 @@ def page7(gameState: dict) -> int:
     printText("Press any key to open.")
     input(">")
 
-    if gameState["class"]=="archer":
+    if gameState["class"]=="knight":
         gameState["inventory"].append("Wooden Sword")
-        res = 7
-    elif choice=="2":
-        print("When you stomp on the plant, it starts moving and tries to attack you.")
-        res = 13
+        res = 8
+    elif gameState["class"]=="wizard":
+        gameState["inventory"].append("Wooden Stick")
+        res = 8
+    elif gameState["class"]=="archer":
+        gameState["inventory"].append("Wooden Bow")
+        res = 8
     else:
         print("Invalid choice.")
+
+    display(f"Hurray, you have found a {gameState["inventory"][0]}!")
+
+
 
     return res
