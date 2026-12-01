@@ -9,10 +9,18 @@ def display(text:str)->None:
     printText(text)
     input()
 
+def pause() -> None:
+    input()
+
+def getAnswer(text: str) -> str:
+    printText(text)
+    return input("\n> ")
+
+
 def choices(choiceList:list,outputs:list)->int:
-    strChoices:str=""
-    res=None
-    while res == None:    
+    res:int=0 #int from the start = good practice for handling specific cases
+    while res == 0:    
+        strChoices:str=""
         for i in range(len(choiceList)):
             if i != 0:
                 strChoices += "     "
@@ -21,8 +29,8 @@ def choices(choiceList:list,outputs:list)->int:
         userChoice = input("\n> ")
         for i in range(len(choiceList)):
             if userChoice == str(i+1):
-                res=i
-        if res == None:
+                res=i+1
+        if res == 0:
             display("Invalid choice.")
         else:
             display(outputs[res])
