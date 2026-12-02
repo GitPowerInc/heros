@@ -1,20 +1,10 @@
+from OUTILS.item import *
+
 #randomized stats
 
 enemy_dict = {
     "goblin": {
-        "common": {
-            "HP": 8,
-            "phyStrength": 1.5,
-            "magicStrengh": 0.5,
-            "phyDefense": 1,
-            "magicDefense": 0.2,
-            "phyDodge": 0.05,
-            "magicDodge": 0.03,
-            "goldGiven": 2,
-            "drop": ["goblin's tooth", "small gem"],
-            "dropProba": 0.6,
-            "specialAbilities": []
-        },
+        "common": {"HP": 8, "phyStrength": 1.5, "magicStrengh": 0.5, "phyDefense": 1, "magicDefense": 0.2, "phyDodge": 0.05, "magicDodge": 0.03, "goldGiven": 2, "drop": ["goblin's tooth", "small gem"], "dropProba": 0.6, "specialAbilities": []},
         "uncommon": {
             "HP": 14,
             "phyStrength": 2.5,
