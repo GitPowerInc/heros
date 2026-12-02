@@ -1,5 +1,7 @@
 from random import random
-
+from OUTILS.item import items
+from OUTILS.attack import attacks
+from OUTILS.display import *
 
 """
 Fonctions annexes pour les combats.
@@ -13,12 +15,30 @@ Pour les utiliser dans une page :
 #tour par tour
 #multi-enemy
 
-def single_damage(strength, defense, spell_atk): #str depends on atk type
+def single_damage(strength:int, defense:int, spell_atk:int)->int:
+    """Calculates the damage dealt.
+
+    Args:
+        strength (int): The strengh of the player or enemy attacking.
+        May be phyStrengh ou magicStrengh depending on the attack type.
+        defense (int): The defense of the one attacked.
+        spell_atk (int): The damage specific to the attack.
+
+    Returns:
+        int: The damage inflicted.
+    """    
     dmg = spell_atk * strength * (10/(100+defense))
-    return round(dmg+0.2*dmg*random()-0.1)
+    res = round(dmg+0.2*dmg*random()-0.1)
+    return res
 print(single_damage(50,25,25))
 
-
+def chooseAttack(gameState:dict)->str:
+    availableAttacks = []
+    for availableAttack in attacks[gameState["class"]].keys:
+        if availableAttack in gameState["unlockedAttacks"]:
+            availableAttacks += availableAttack
+        
+    
 #def multi_damage():
 
 def player_turn(gameState: dict, enemies: list[dict])->None:
@@ -28,8 +48,9 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
     """    
-    
-    single_damage(strength, defense, spell_atk)
+    attack = chooseAttack(gameState)
+    gameState[]
+    single_damage(gameState, defense, spell_atk)
     
     
 
@@ -46,19 +67,8 @@ def combat(gameState: dict, enemies: list) -> bool:
     res: bool = False
     while len(enemies) != 0 and gameState["health"] > 0:
         
+    player_turn(gameState,enemies)
+    for enemy in enemies:
+        enemy_turn(gameState, enemy)
     
-    return res
-
-
-def combat_dragon(gameState: dict) -> bool:
-    """Combat contre un dragon. Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "dragon", "vie": 20, "force": 4}
-    res: bool = combat(gameState, monstre)
-    return res
-
-
-def combat_orc(gameState: dict) -> bool:
-    """Combat contre un orc. Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "orc", "vie": 8, "force": 2}
-    res: bool = combat(gameState, monstre)
     return res
