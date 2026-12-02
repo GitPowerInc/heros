@@ -30,16 +30,40 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
     dmg = spell_atk * strength * (10/(100+defense))
     res = round(dmg+0.2*dmg*random()-0.1)
     return res
+
 print(single_damage(50,25,25))
 
 def chooseAttack(gameState:dict)->str:
+    res = None
     availableAttacks = []
+    outputs = []
     for availableAttack in attacks[gameState["class"]].keys:
         if availableAttack in gameState["unlockedAttacks"]:
             availableAttacks += availableAttack
+            outputs += "You chose" + availableAttack
+        
+        while res == None:
+            printText("Choose an attack:")
+            i = choices(availableAttacks,outputs)
+            attack = attacks [gameState["class"]][availableAttack[i]]
+            if attack["type"] == "phy":
+                if cost > gameState["stamina"]:
+                    printText("You cannot use this attack because you don't have enough stamina")
+                else:
+                    stamina -= attack["cost"]
+                    res = attack["name"]
+            elif attack["type"] == "magic":
+                if cost > gameState["mana"]:
+                    printText("You cannot use this attack because you don't have enough mana")
+                else:
+                    mana -= attack["cost"]
+                    res = attack["name"]
+    return res
+                
+
         
     
-#def multi_damage():
+#def multi_damage(): stamina
 
 def player_turn(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of a fight
@@ -49,7 +73,6 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
         enemies (list[dict]): The list of enemies
     """    
     attack = chooseAttack(gameState)
-    gameState[]
     single_damage(gameState, defense, spell_atk)
     
     
