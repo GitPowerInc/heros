@@ -6,9 +6,8 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("Press enter to start the game.")
     printText("=== CHARACTER CREATION ===\n")
-    sleep(1)
-    printText("Greetings, adventurer. What may your name be?\n")
-    name: str = input(">")
+    sleep(0.7)
+    name: str = getAnswer("Greetings, adventurer. What may your name be?")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
         "name": name,
