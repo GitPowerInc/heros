@@ -39,8 +39,8 @@ def choices(choiceList:list,outputs:list)->int:
         
         for i in range(len(choiceList)):
             if userChoice == str(i+1):
-                res=i+1
-        if res == 0:
+                res=i
+        if res == -1:
             display("Invalid choice.")
         else:
             display(outputs[res])

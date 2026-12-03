@@ -25,9 +25,10 @@ def menu() -> dict:
         "health": 1,
         "maxHealth": 1,
         "inventory": [],
+        "stuffInventory": {},
         "maxStorage": 3,
         "gold": 0,
-        "position":(0,1,1)
+        "unlockedAttacks": ["Sword Attack"]
     }
 
     printText("Pick your class : ")
