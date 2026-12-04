@@ -1,4 +1,4 @@
-from random import random
+from random import random, randint
 from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
@@ -157,6 +157,15 @@ def combat(gameState: dict, enemies: list) -> bool:
         
         return res
 
+def hasDodged(target:dict)->bool:
+    """returns True/false"""
+    res:bool=False
+    if randint(1,100)<=target["dodge"]:
+        res = True
+    target["lastHit"] = 0
+    target["lastMissed"] = res
+    return res
+
 def appliedDmg(target:dict, amount:int)->int:
     applied:int = amount
     if applied<0:
@@ -165,5 +174,5 @@ def appliedDmg(target:dict, amount:int)->int:
     if target["health"]<0:
         target["health"] = 0
     target["lastHit"] = applied
-    target["lastMissed"] = False
+    target["lastMissed"] = False #used to print dodge in ascii
     return applied
