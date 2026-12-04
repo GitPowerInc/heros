@@ -37,35 +37,40 @@ def chooseAttack(gameState:dict)->str:
     res:int = -1
     availableAttacks = []
     outputs = []
-    for availableAttack in list(attacks[gameState["class"]].values()):
-        if availableAttack["name"] in gameState["unlockedAttacks"]:
-            availableAttacks += [availableAttack["name"]]
-            outputs += ["You chose " + availableAttack["name"]]
+    for availableAttack in list(attacks[gameState["class"]].keys()):
+        if availableAttack in gameState["unlockedAttacks"]:
+            availableAttacks += [availableAttack]
+            outputs += ["You chose " + availableAttack]
 
         while res == -1:
             printText("Choose an attack:\n")
-            i = choices(availableAttacks,outputs)
+            i = choices(availableAttacks,outputs)-1
             attack = attacks [gameState["class"]][availableAttacks[i]]
+            attackName = availableAttacks[i]
+            stamina = gameState["stamina"]
+            mana = gameState["mana"]
+            cost = attack["cost"]
+            
 
             if attack["type"] == "phy":
-                if cost > gameState["stamina"]:
+                if cost > stamina:
                     printText("You cannot use this attack because you don't have enough stamina.")
                 else:
-                    stamina -= attack["cost"]
-                    res = attack["name"]
+                    gameState["stamina"] -= cost
+                    res = attackName
 
             elif attack["type"] == "magic":
-                if cost > gameState["mana"]:
+                if cost > mana:
                     printText("You cannot use this attack because you don't have enough mana.")
                 else:
-                    mana -= attack["cost"]
-                    res = attack["name"]
+                    gameState["mana"] -= cost
+                    res = attackName
         
     return res
                 
 def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs, we will have to replace by our display functions.
     res:list=[]
-    
+    strForPrint = ""
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies. Here is the list of enemies:\n"
     for i in range(len(enemies)):
         strForPrint += str(i+1) + " - " + enemies[i]["name"] + "     "
@@ -101,7 +106,8 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
     """    
-    attack:dict = chooseAttack(gameState)
+    attackName:dict = chooseAttack(gameState)
+    attack = attacks[gameState["class"]][attackName]
     targets:list = chooseEnemies(attack["nb_targets"],enemies)
     
     if attack["type"]=="phy":
