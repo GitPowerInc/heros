@@ -40,5 +40,6 @@ def buildEnemy(name:str, rarity:str)->dict:
             "attacks": entry["attacks"],
             "sprite": entry["sprite"],
             "lastHit": 0,
+            "lastMissed": False,
         }
     return res

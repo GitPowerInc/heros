@@ -156,3 +156,14 @@ def combat(gameState: dict, enemies: list) -> bool:
                 enemy_turn(gameState, enemy)
         
         return res
+
+def appliedDmg(target:dict, amount:int)->int:
+    applied:int = amount
+    if applied<0:
+        applied = 0  
+    target["health"] = target["health"] - applied
+    if target["health"]<0:
+        target["health"] = 0
+    target["lastHit"] = applied
+    target["lastMissed"] = False
+    return applied
