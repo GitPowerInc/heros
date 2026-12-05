@@ -12,8 +12,6 @@ une information (ici True / False) et c'est la page qui choisit la suite.
 Pour les utiliser dans une page :
     from OUTILS.combat import combat_dragon
 """
-#tour par tour
-#multi-enemy
 
 def single_damage(strength:int, defense:int, spell_atk:int)->int:
     """Calculates the damage dealt.
@@ -30,8 +28,6 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
     dmg = spell_atk * strength * (10/(100+defense))
     res = round(dmg+0.2*dmg*random()-0.1)
     return res
-
-print(single_damage(50,25,25))
 
 def chooseAttack(gameState:dict)->str:
     res:int = -1
@@ -70,21 +66,20 @@ def chooseAttack(gameState:dict)->str:
                 
 def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs, we will have to replace by our display functions.
     res:list=[]
-    strForPrint = ""
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies. Here is the list of enemies:\n"
     for i in range(len(enemies)):
-        strForPrint += str(i+1) + " - " + enemies[i]["name"] + "     "
+        enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     "
     print(enemyChoicesStr)
     
     while len(res) < len(enemies) and len(res) < nb_targets:
         print()
-        lastInput:str = input("")
+        lastInput:str = input("> ")
         isCorrectInput:bool = False
         
         for i in range(len(enemies)):
             if lastInput == str(i+1):
                 isCorrectInput = True
-                if i not in inputs:
+                if i not in res:
                     res.append(i)
                 else:
                     res.remove(i)
@@ -93,11 +88,7 @@ def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs
             print("Incorrect input.")
             print(enemyChoicesStr)
 
-    return res 
-            
-    
-    
-#def multi_damage(): stamina
+    return res
 
 def player_turn(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of a fight
@@ -111,17 +102,17 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
     targets:list = chooseEnemies(attack["nb_targets"],enemies)
     
     if attack["type"]=="phy":
-        atkStrengh = gameState["phyStrengh"]
+        atkStrength = gameState["phyStrength"]
         enemyKey = "phyDefense"
     elif attack["type"]=="magic":
-        atkStrengh = gameState["magicStrengh"]
+        atkStrength = gameState["magicStrength"]
         enemyKey = "magicDefense"
         
 
     for i in targets:
         enemy = enemies[i]
-        if random.random() > enemy["dodge"]:
-            enemy["health"] -= single_damage(atkStrengh, enemy[enemyKey], attack["damage"])
+        if random() > enemy["dodge"]:
+            enemy["health"] -= single_damage(atkStrength, enemy[enemyKey], attack["damage"])
             if enemy["health"] <= 0:
                 for item in enemy["drop"].keys:
                     if item not in gameState["stuffInventory"].keys:

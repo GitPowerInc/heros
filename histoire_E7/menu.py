@@ -7,7 +7,11 @@ def menu() -> dict:
     display("Press enter to start the game.")
     printText("=== CHARACTER CREATION ===\n")
     sleep(0.7)
-    name: str = getAnswer("Greetings, adventurer. What may your name be?")
+    name:str = ""
+    while name == "":
+        name = getAnswer("Greetings, adventurer. What may your name be?")
+        if name == "":
+            display("Please enter a name that is not blank.")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
         "name": name,
