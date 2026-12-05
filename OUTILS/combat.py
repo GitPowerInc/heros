@@ -199,3 +199,37 @@ def appliedDmg(target:dict, amount:int)->int:
     target["lastHit"] = applied
     target["lastMissed"] = False #used to print dodge in ascii
     return applied
+
+def regen(gameState:dict):
+    if gameState["class"] == "knight":
+        staminaGain:int = round(gameState["maxStamina"]/10) + 3
+        gameState["stamina"] += staminaGain
+        if gameState["stamina"] > gameState["maxStamina"]:
+            gameState["stamina"] = gameState["maxStamina"]
+        print(f"You gained {staminaGain} stamina.")
+
+    elif gameState["class"] == "wizard":
+        manaGain = round(gameState["maxMana"]/10) + 3
+        gameState["mana"] += manaGain
+        if gameState["mana"] > gameState["mana"]:
+            gameState["stamina"] = gameState["maxMana"]
+        print(f"You gained {manaGain} mana.")
+
+    elif gameState["class"] == "archer":
+        staminaGain:int = round(gameState["maxStamina"]/10) + 3
+        manaGain:int = round(gameState["maxMana"]/10) + 3
+        print(f"If you regenerate stamina, you will get {staminaGain}.")
+        print(f"If you regenerate mana, you will get {manaGain}.")
+        i = getChoices(["Regenerate stamina","Regenerate mana"],[f"You gained {staminaGain} stamina.",f"You gained {manaGain} stamina."])
+        if i == 0:
+            gameState["stamina"] += staminaGain
+            if gameState["stamina"] > gameState["maxStamina"]:
+                gameState["stamina"] = gameState["maxStamina"]
+
+        elif i == 0:
+            gameState["mana"] += manaGain
+            if gameState["mana"] > gameState["maxMana"]:
+                gameState["mana"] = gameState["maxMana"]
+        
+    else:
+        print("Error: class is not supported")
