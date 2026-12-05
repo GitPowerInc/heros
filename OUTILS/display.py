@@ -28,8 +28,8 @@ def getAnswer(text: str) -> str:
 
 
 def choices(choiceList:list,outputs:list)->int:
-    res:int=0 #int from the start = good practice for handling specific cases
-    while res == 0:    
+    res:int=-1 #int from the start = good practice for handling specific cases
+    while res == -1:    
         strChoices:str=""
         for i in range(len(choiceList)):
             if i != 0:
@@ -39,8 +39,8 @@ def choices(choiceList:list,outputs:list)->int:
         
         for i in range(len(choiceList)):
             if userChoice == str(i+1):
-                res=i+1
-        if res == 0:
+                res=i
+        if res == -1:
             display("Invalid choice.")
         else:
             display(outputs[res])

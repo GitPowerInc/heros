@@ -7,7 +7,11 @@ def menu() -> dict:
     display("Press enter to start the game.")
     printText("=== CHARACTER CREATION ===\n")
     sleep(0.7)
-    name: str = getAnswer("Greetings, adventurer. What may your name be?")
+    name:str = ""
+    while name == "":
+        name = getAnswer("Greetings, adventurer. What may your name be?")
+        if name == "":
+            display("Please enter a name that is not blank.")
     classe: list = ["Knight", "Wizard", "Archer"]
     gameState: dict = {
         "name": name,
@@ -18,16 +22,20 @@ def menu() -> dict:
         "magicStrength": 1, #multiplicator of each spell
         "phyDefense": 1,
         "magicDefense": 1,
+        "dodge":5,
         "stamina": 0,
         "maxStamina": 0,
         "mana": 0,
         "maxMana": 0,
         "health": 1,
         "maxHealth": 1,
+        "lastHit": 0,
+        "lastMissed": False,
         "inventory": [],
+        "stuffInventory": {},
         "maxStorage": 3,
         "gold": 0,
-        "position":(0,1,1)
+        "unlockedAttacks": ["Sword Attack"]
     }
 
     printText("Pick your class : ")

@@ -10,7 +10,7 @@ def page1(gameState: dict) -> int:
     display("Dungeon Master: the cave door is behind me. Ten gold for you, spend it well.")
     display("Dungeon Master: are you new here? (Press Enter to show options.)")
     choice:str=getAnswer("1 - Yep!   2 - Nah, let me cook")
-
+#fix so it doesn't give money over and over again if invalid choice
     if choice=="1":
         display("Dungeon Master: then listen, it is only two pages.")
         res = 2
@@ -22,7 +22,7 @@ def page1(gameState: dict) -> int:
         res = 1                  # on reste sur cette page
 
     # gives money only if user skips the tutorial (else, will be given after)
-    if res!=1:
+    if res==2:
         gameState["gold"] += 10
         display("Dungeon Master: here, take these with you. They might be helpful in the future.")
         display(f"You now have {gameState["gold"]} gold.")
