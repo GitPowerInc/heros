@@ -1,4 +1,4 @@
-from random import random, randint
+from random import random, randint, choice
 from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
@@ -40,7 +40,7 @@ def chooseAttack(gameState:dict)->str:
 
         while res == -1:
             printText("Choose an attack:\n")
-            i = choices(availableAttacks,outputs)-1
+            i = getChoices(availableAttacks,outputs)-1
             attack = attacks [gameState["class"]][availableAttacks[i]]
             attackName = availableAttacks[i]
             stamina = gameState["stamina"]
@@ -90,7 +90,7 @@ def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs
 
     return res
 
-def player_turn(gameState: dict, enemies: list[dict])->None:
+def playerTurn(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of a fight
 
     Args:
@@ -126,9 +126,10 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
                     enemies.pop(i)
 
 
-def enemy_turn(gameState:dict, enemy:dict):
+def enemyTurn(gameState:dict, enemy:dict):
     #to do
-    pass
+    attackIndex = choice(enemy["attacks"])
+    print("")
     
 
 def combat(gameState: dict, enemies: list) -> bool:
@@ -143,10 +144,10 @@ def combat(gameState: dict, enemies: list) -> bool:
     """    
     res: bool = False
     while len(enemies) > 0 and gameState["health"] > 0:
-        player_turn(gameState,enemies)
+        playerTurn(gameState,enemies)
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:
-                enemy_turn(gameState, enemy)
+                enemyTurn(gameState, enemy)
         
         return res
 
