@@ -112,7 +112,9 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
     for i in targets:
         enemy = enemies[i]
         if random() > enemy["dodge"]:
-            enemy["health"] -= single_damage(atkStrength, enemy[enemyKey], attack["damage"])
+            damage = single_damage(atkStrength, enemy[enemyKey], attack["damage"])
+            enemy["health"] -= damage
+            print(f"You deal {damage} damage to {enemy["name"]}")
             if enemy["health"] <= 0:
                 for item in enemy["drop"].keys:
                     if item not in gameState["stuffInventory"].keys:
@@ -151,7 +153,7 @@ def combat(gameState: dict, enemies: list) -> bool:
 def hasDodged(target:dict)->bool:
     """returns True/false"""
     res:bool=False
-    if randint(1,100)<=target["dodge"]:
+    if random() < target["dodge"]: # Seems more simple to me
         res = True
     target["lastHit"] = 0
     target["lastMissed"] = res
