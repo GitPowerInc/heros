@@ -11,12 +11,12 @@ enemy_dict = {
             "maxHealth": 16,
             "phyStrength": 2,
             "magicStrength": 0,
-            "phyDefense": 1,
+            "phyDefense": 0,
             "magicDefense": 0,
             "dodge": 0,
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
-            "drop": {}
+            "drop": [{"name":"Jelly","number":3}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
     },
