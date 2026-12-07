@@ -32,7 +32,7 @@ def menu() -> dict:
         "lastHit": 0,
         "lastMissed": False,
         "inventory": [],
-        "stuffInventory": {},
+        "stuffInventory": dict(),
         "maxStorage": 3,
         "gold": 0,
         "unlockedAttacks": ["Sword Attack"]
@@ -47,7 +47,7 @@ def menu() -> dict:
     while choix not in choixPossibles:
         choix = input("\n> ")
         if choix == "1":
-            gameState["strength"] = 7
+            gameState["phyStrength"] = 7
             gameState["health"] = 20
             gameState["stamina"] = 10
             gameState["maxStamina"] = 10
@@ -55,7 +55,7 @@ def menu() -> dict:
 
         elif choix == "2":
             gameState["inventory"].append("Wooden Stick")
-            gameState["strength"] = 10
+            gameState["magicStrength"] = 10
             gameState["health"] = 12
             gameState["mana"]=10
             gameState["maxMana"]=10
@@ -64,12 +64,14 @@ def menu() -> dict:
 
         elif choix == "3":
             gameState["inventory"].append("Wooden Bow")
-            gameState["strength"] = 7
+            gameState["phyStrength"] = 7
             gameState["health"] = 20
             gameState["mana"]=6
             gameState["maxMana"]=6
+            gameState["manaRegen"] = 1
             gameState["stamina"] = 8
             gameState["maxStamina"] = 8
+            gameState["staminaRegen"] = 1
             gameState["class"] = "archer"
 
 

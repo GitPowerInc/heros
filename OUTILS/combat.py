@@ -18,7 +18,7 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
 
     Args:
         strength (int): The strengh of the player or enemy attacking.
-        May be phyStrengh ou magicStrengh depending on the attack type.
+        May be phyStrengh ou magicStrengh depending on the attack kind.
         defense (int): The defense of the one attacked.
         spell_atk (int): The damage specific to the attack.
 
@@ -36,43 +36,49 @@ def chooseAttack(gameState:dict)->str:
     for availableAttack in list(attacks[gameState["class"]].keys()):
         if availableAttack in gameState["unlockedAttacks"]:
             availableAttacks += [availableAttack]
-            outputs += ["You chose " + availableAttack]
+            outputs += ["You chose " + availableAttack + "\n"]
+        
+        availableAttacks += ["Regen mana/stamina"]
+        outputs += ["You chose to regen mana or stamina"]
 
         while res == -1:
             printText("Choose an attack:\n")
-            i = getChoices(availableAttacks,outputs)-1
-            attack = attacks [gameState["class"]][availableAttacks[i]]
+            i = getChoices(availableAttacks,outputs)
+
             attackName = availableAttacks[i]
-            stamina = gameState["stamina"]
-            mana = gameState["mana"]
-            cost = attack["cost"]
-            
+            if attackName != availableAttacks[-1]:
+                attack = attacks[gameState["class"]][availableAttacks[i]]
+                stamina = gameState["stamina"]
+                mana = gameState["mana"]
+                cost = attack["cost"]
+                
 
-            if attack["type"] == "phy":
-                if cost > stamina:
-                    printText("You cannot use this attack because you don't have enough stamina.")
-                else:
-                    gameState["stamina"] -= cost
-                    res = attackName
+                if attack["kind"] == "phy":
+                    if cost > stamina:
+                        printText("You cannot use this attack because you don't have enough stamina. You can get some with the last option.\n")
+                    else:
+                        gameState["stamina"] -= cost
+                        res = attackName
 
-            elif attack["type"] == "magic":
-                if cost > mana:
-                    printText("You cannot use this attack because you don't have enough mana.")
-                else:
-                    gameState["mana"] -= cost
-                    res = attackName
-        
+                elif attack["kind"] == "magic":
+                    if cost > mana:
+                        printText("You cannot use this attack because you don't have enough mana. You can get some with the last option.\n")
+                    else:
+                        gameState["mana"] -= cost
+                        res = attackName
+            elif attackName == availableAttacks[-1]:
+                res = attackName
+
     return res
                 
-def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs, we will have to replace by our display functions.
+def chooseEnemies(nb_targets:int, enemies:int, attackName:str)->list: # I used prints and inputs, we will have to replace by our display functions.
     res:list=[]
-    enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies. Here is the list of enemies:\n"
+    enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {attackName}. Here is the list of enemies:\n"
     for i in range(len(enemies)):
         enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     "
     print(enemyChoicesStr)
     
     while len(res) < len(enemies) and len(res) < nb_targets:
-        print()
         lastInput:str = input("> ")
         isCorrectInput:bool = False
         
@@ -97,56 +103,60 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
     """    
-    attackName:dict = chooseAttack(gameState)
-    attack = attacks[gameState["class"]][attackName]
-    targets:list = chooseEnemies(attack["nb_targets"],enemies)
-    
-    if attack["type"]=="phy":
-        atkStrength = gameState["phyStrength"]
-        enemyKey = "phyDefense"
-    elif attack["type"]=="magic":
-        atkStrength = gameState["magicStrength"]
-        enemyKey = "magicDefense"
+    attackName:str = chooseAttack(gameState)
+    if attackName == "Regen mana/stamina":
+        regen(gameState)
+    else:
+        attack = attacks[gameState["class"]][attackName]
+        targets:list = chooseEnemies(attack["nb_targets"],enemies,attackName)
         
+        if attack["kind"]=="phy":
+            atkStrength = gameState["phyStrength"]
+            enemyKey = "phyDefense"
+        elif attack["kind"]=="magic":
+            atkStrength = gameState["magicStrength"]
+            enemyKey = "magicDefense"
+            
 
-    for i in targets:
-        enemy = enemies[i]
-        if random() > enemy["dodge"]:
-            damage = single_damage(atkStrength, enemy[enemyKey], attack["damage"])
-            enemy["health"] -= damage
-            print(f"You deal {damage} damage to {enemy["name"]}")
-            if enemy["health"] <= 0:
-                for item in enemy["drop"].keys:
-                    if item not in gameState["stuffInventory"].keys:
-                        gameState["stuffInventory"][item] = 0
+        for i in targets:
+            enemy = enemies[i]
+            if random() > enemy["dodge"]:
+                damage = single_damage(atkStrength, enemy[enemyKey], attack["damage"])
+                enemy["health"] -= damage
+                print(f"You deal {damage} damage to {enemy["name"]} with {attackName}.")
+                if enemy["health"] <= 0:
+                    for item in enemy["drop"]:
+
+                        if item not in list(gameState["stuffInventory"].keys()):
+                            gameState["stuffInventory"][item["name"]] = 0
+                            
+                        nbItemBefore = gameState["stuffInventory"][item["name"]]
+                        gameState["stuffInventory"][item["name"]] += item["number"].__floor__()
+                        if item["number"]-item["number"].__floor__()>random():
+                            gameState["stuffInventory"][item["name"]] += 1
                         
-                    nbItemBefore = gameState["stuffInventory"][item]
-                    gameState["stuffInventory"][item] += enemy["drop"][item].__floor__
-                    if enemy["drop"][item]-enemy["drop"][item].__floor__>random():
-                        gameState["stuffInventory"][item] += 1
-                    
-                    print(f"You got {gameState["stuffInventory"][item]-nbItemBefore} {item}.")
-                    
-                enemies.pop(i)
+                        print(f"You got {gameState["stuffInventory"][item["name"]]-nbItemBefore} {item["name"]}.")
+                        
+                    enemies.pop(i)
 
 
 def enemyTurn(gameState:dict, enemy:dict):
     #to do
-    attackIndex = choice(enemy["attacks"])
+    attackIndex = 0
     attack = enemy["attacks"][attackIndex]
-    if random() > gameState["dodge"]:
+    if not hasDodged(gameState):
         if attack["kind"] == "phy":
             damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
         elif attack["kind"] == "magic":
             damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
         else:
             print("Issue: attack kind is neither phy nor magic.")
+        gameState["health"] -= damage
+        print(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.")
     else:
         print("You dodged your opponent's attack.")
-        
-    player["health"] -= damage
-    print(f"{enemy["name"]} deals {damage} damage to you.")
-    
+
+
 
 def combat(gameState: dict, enemies: list) -> bool:
     """Manages the whole combat.
@@ -164,6 +174,9 @@ def combat(gameState: dict, enemies: list) -> bool:
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:
                 enemyTurn(gameState, enemy)
+    
+    if gameState["health"] > 0:
+        res = True
         
         return res
 
@@ -186,15 +199,3 @@ def appliedDmg(target:dict, amount:int)->int:
     target["lastHit"] = applied
     target["lastMissed"] = False #used to print dodge in ascii
     return applied
-
-def getBox(rows:list, height:int, width:int)->list:
-    res: list=[]
-    top: int= height-len(rows) #starts printing from top and not bottom so cars aren't flying lol
-    for i in range(height):
-        if i<top:
-            res.append(" "*width)
-        else:
-            row: str= rows[i-top]
-            left: int= max(0, (width-len(row))//2)
-            res.append(" "*left + row + " "*max(0, width-left-len(row)))
-    return res
