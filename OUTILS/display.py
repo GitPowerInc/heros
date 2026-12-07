@@ -27,7 +27,7 @@ def getAnswer(text: str) -> str:
     return input("> ") #avoid skipping inputs/swallowing enters
 
 
-def getChoices(choiceList:list,outputs:list)->int:
+def choices(choiceList:list,outputs:list)->int:
     res:int=-1 #int from the start = good practice for handling specific cases
     while res == -1:    
         strChoices:str=""
