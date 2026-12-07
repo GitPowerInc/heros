@@ -1,5 +1,5 @@
 from time import sleep
-speed:float=0
+speed:float=0.025
 
 def printText(text:str)->None:
     pacing:float = speed
