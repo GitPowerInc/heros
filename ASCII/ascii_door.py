@@ -120,13 +120,13 @@ def inside(gap:int, row:int, edges:list, dust:list)->str:
 def frame(gap:int, edges:list, dust:list)->list:
     """The whole gate at one moment: twelve rows, all the same width."""
     res:list = []
-    res.append("      " + "_"*(width+4))
-    res.append("     /" + " "*(width+3) + "\\")
-    res.append("    |" + " "*(width+4) + "|")
+    res.append(" "*6 + "_"*(width+2))
+    res.append(" "*5 + "/" + " "*(width+2) + "\\")
+    res.append(" "*4 + "|" + " "*(width+4) + "|")
     for row in range(height):
-        res.append("    |  " + inside(gap, row, edges, dust) + "  |")
-    res.append("    |" + "_"*(width+4) + "|")
-    res.append("     \\" + "_"*(width+3) + "/")
+        res.append(" "*4 + "|" + " "*2 + inside(gap, row, edges, dust) + " "*2 + "|")
+    res.append(" "*4 + "|" + "_"*(width+4) + "|")
+    res.append(" "*5 + "\\" + "_"*(width+2) + "/")
     return res
 
 

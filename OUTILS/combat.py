@@ -1,4 +1,4 @@
-from random import random, randint
+from random import random, randint, choice
 from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
@@ -40,7 +40,7 @@ def chooseAttack(gameState:dict)->str:
 
         while res == -1:
             printText("Choose an attack:\n")
-            i = choices(availableAttacks,outputs)-1
+            i = getChoices(availableAttacks,outputs)-1
             attack = attacks [gameState["class"]][availableAttacks[i]]
             attackName = availableAttacks[i]
             stamina = gameState["stamina"]
@@ -90,7 +90,7 @@ def chooseEnemies(nb_targets:int, enemies:int)->list: # I used prints and inputs
 
     return res
 
-def player_turn(gameState: dict, enemies: list[dict])->None:
+def playerTurn(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of a fight
 
     Args:
@@ -112,21 +112,40 @@ def player_turn(gameState: dict, enemies: list[dict])->None:
     for i in targets:
         enemy = enemies[i]
         if random() > enemy["dodge"]:
-            enemy["health"] -= single_damage(atkStrength, enemy[enemyKey], attack["damage"])
+            damage = single_damage(atkStrength, enemy[enemyKey], attack["damage"])
+            enemy["health"] -= damage
+            print(f"You deal {damage} damage to {enemy["name"]}")
             if enemy["health"] <= 0:
                 for item in enemy["drop"].keys:
                     if item not in gameState["stuffInventory"].keys:
                         gameState["stuffInventory"][item] = 0
+                        
+                    nbItemBefore = gameState["stuffInventory"][item]
                     gameState["stuffInventory"][item] += enemy["drop"][item].__floor__
-                    if enemy["drop"][item]-enemy["drop"][item].__floor__>random.random():
+                    if enemy["drop"][item]-enemy["drop"][item].__floor__>random():
                         gameState["stuffInventory"][item] += 1
                     
-                    enemies.pop(i)
+                    print(f"You got {gameState["stuffInventory"][item]-nbItemBefore} {item}.")
+                    
+                enemies.pop(i)
 
 
-def enemy_turn(gameState:dict, enemy:dict):
+def enemyTurn(gameState:dict, enemy:dict):
     #to do
-    pass
+    attackIndex = choice(enemy["attacks"])
+    attack = enemy["attacks"][attackIndex]
+    if random() > gameState["dodge"]:
+        if attack["kind"] == "phy":
+            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+        elif attack["kind"] == "magic":
+            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+        else:
+            print("Issue: attack kind is neither phy nor magic.")
+    else:
+        print("You dodged your opponent's attack.")
+        
+    player["health"] -= damage
+    print(f"{enemy["name"]} deals {damage} damage to you.")
     
 
 def combat(gameState: dict, enemies: list) -> bool:
@@ -141,17 +160,17 @@ def combat(gameState: dict, enemies: list) -> bool:
     """    
     res: bool = False
     while len(enemies) > 0 and gameState["health"] > 0:
-        player_turn(gameState,enemies)
+        playerTurn(gameState,enemies)
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:
-                enemy_turn(gameState, enemy)
+                enemyTurn(gameState, enemy)
         
         return res
 
 def hasDodged(target:dict)->bool:
     """returns True/false"""
     res:bool=False
-    if randint(1,100)<=target["dodge"]:
+    if random() < target["dodge"]: # Seems more simple to me
         res = True
     target["lastHit"] = 0
     target["lastMissed"] = res

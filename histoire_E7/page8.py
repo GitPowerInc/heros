@@ -1,3 +1,5 @@
+from OUTILS.display import *
+
 def page8(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
@@ -5,8 +7,10 @@ def page8(gameState: dict) -> int:
 
     choice:int=choices(["Left","Right"],["You decide to turn left.","You decide to turn right."])
 
-    if choice=="1" or choice == "2":
+    if choice == "1":
         res = 9
+    elif choice == "2":
+        res = 10
     else:
         print("Invalid choice.")
         res = 8                  # on reste sur cette page
