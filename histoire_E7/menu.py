@@ -22,7 +22,7 @@ def menu() -> dict:
         "magicStrength": 1, #multiplicator of each spell
         "phyDefense": 1,
         "magicDefense": 1,
-        "dodge":5,
+        "dodge":0.05,
         "stamina": 0,
         "maxStamina": 0,
         "mana": 0,

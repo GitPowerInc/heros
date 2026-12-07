@@ -16,6 +16,7 @@ enemy_dict = {
             "dodge": 0,
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
+            "drop": {}
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
     },

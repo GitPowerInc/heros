@@ -119,17 +119,33 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                 for item in enemy["drop"].keys:
                     if item not in gameState["stuffInventory"].keys:
                         gameState["stuffInventory"][item] = 0
+                        
+                    nbItemBefore = gameState["stuffInventory"][item]
                     gameState["stuffInventory"][item] += enemy["drop"][item].__floor__
-                    if enemy["drop"][item]-enemy["drop"][item].__floor__>random.random():
+                    if enemy["drop"][item]-enemy["drop"][item].__floor__>random():
                         gameState["stuffInventory"][item] += 1
                     
-                    enemies.pop(i)
+                    print(f"You got {gameState["stuffInventory"][item]-nbItemBefore} {item}.")
+                    
+                enemies.pop(i)
 
 
 def enemyTurn(gameState:dict, enemy:dict):
     #to do
     attackIndex = choice(enemy["attacks"])
-    print("")
+    attack = enemy["attacks"][attackIndex]
+    if random() > gameState["dodge"]:
+        if attack["kind"] == "phy":
+            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+        elif attack["kind"] == "magic":
+            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+        else:
+            print("Issue: attack kind is neither phy nor magic.")
+    else:
+        print("You dodged your opponent's attack.")
+        
+    player["health"] -= damage
+    print(f"{enemy["name"]} deals {damage} damage to you.")
     
 
 def combat(gameState: dict, enemies: list) -> bool:
