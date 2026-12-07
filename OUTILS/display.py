@@ -4,7 +4,7 @@ speed:float=0.025
 def printText(text:str)->None:
     pacing:float = speed
     if len(text)>0:
-        pacing = min(pacing, 1/len(text)) #sets speed at the min between normal faster long text speed
+        pacing = min(pacing, 0.8/len(text)) #sets speed at the min between normal faster long text speed
     for char in text:
         print(char, end="", flush=True)
         sleep(pacing)
