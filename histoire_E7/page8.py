@@ -5,7 +5,7 @@ def page8(gameState: dict) -> int:
 
     print("You are now faced with a dilemma: two paths stand before you. Which one will you pick?")
 
-    choice:int=choices(["Left","Right"],["You decide to turn left.","You decide to turn right."])
+    choice:int=getChoices(["Left","Right"],["You decide to turn left.","You decide to turn right."])
 
     if choice == "1":
         res = 9
