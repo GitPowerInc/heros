@@ -127,15 +127,15 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                 if enemy["health"] <= 0:
                     for item in enemy["drop"]:
 
-                        if item not in list(gameState["stuffInventory"].keys()):
-                            gameState["stuffInventory"][item["name"]] = 0
+                        if item not in list(gameState["consumables"].keys()):
+                            gameState["consumables"][item["name"]] = 0
                             
-                        nbItemBefore = gameState["stuffInventory"][item["name"]]
-                        gameState["stuffInventory"][item["name"]] += item["number"].__floor__()
+                        nbItemBefore = gameState["consumables"][item["name"]]
+                        gameState["consumables"][item["name"]] += item["number"].__floor__()
                         if item["number"]-item["number"].__floor__()>random():
-                            gameState["stuffInventory"][item["name"]] += 1
+                            gameState["consumables"][item["name"]] += 1
                         
-                        print(f"You got {gameState["stuffInventory"][item["name"]]-nbItemBefore} {item["name"]}.")
+                        print(f"You got {gameState["consumables"][item["name"]]-nbItemBefore} {item["name"]}.")
                         
                     enemies.pop(i)
 

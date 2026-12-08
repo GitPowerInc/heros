@@ -1,4 +1,4 @@
-from OUTILS.display import display, choices
+from OUTILS.display import display, getChoices
 
 def page15(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
@@ -8,7 +8,7 @@ def page15(gameState: dict) -> int:
     display("The second one seems to be locked, and too solid to be broken.")
     display("But with the right key, you should be able to open it.")
     
-    i=choices(["Continue passing the usual door","Try to open the locked door"],["You enter in the next room","You try to open the locked door"])
+    i=getChoices(["Continue passing the usual door","Try to open the locked door"],["You enter in the next room","You try to open the locked door"])
 
     if i==0:
         res=17
