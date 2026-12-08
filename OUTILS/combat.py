@@ -233,3 +233,15 @@ def regen(gameState:dict):
         
     else:
         print("Error: class is not supported")
+
+def getBox(rows:list, height:int, width:int)->list:
+    res: list=[]
+    top: int= height-len(rows) #starts printing from top and not bottom so cars aren't flying lol
+    for i in range(height):
+        if i<top:
+            res.append(" "*width)
+        else:
+            row: str= rows[i-top]
+            left: int= max(0, (width-len(row))//2)
+            res.append(" "*left + row + " "*max(0, width-left-len(row)))
+    return res
