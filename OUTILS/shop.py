@@ -1,62 +1,62 @@
 from random import sample
 
-shops: dict = {
+shops: list = [
 # Shop names and slotAmounts
-    1: {
+    {
         "name": "John",
         "floor": 1,
         "slots": 3,
         "reserved": ["silverKey"],
         "pool": ["sword", "bow", "staff", "armor", "healthPotion", "manaPotion"],
     },
-    2: {
+    {
         "name": "Michel",
         "floor": 2,
         "slots": 3,
         "reserved": [],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
-    3: {
+    {
         "name": "Bron the Collector",
         "floor": 2,
         "slots": 3,
         "reserved": [],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
-    4: {
+    {
         "name": "XAE-12",
         "floor": 3,
         "slots": 4,
         "reserved": [],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
-    5: {
+    {
         "name": "Aquarium",
         "floor": 3,
         "slots": 2,
         "reserved": ["divingSuit"],
         "pool": ["oxygenFlask", "harpoon", "healthPotion"],
     },
-    6: {
+    {
         "name": "the Last Airbender",
         "floor": 3,
         "slots": 4,
         "reserved": [],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
-}
+]
 
 def shop(i:int)->None:
     """Manages the shops.
 
     Args:
-        i (int): The index of the shop.
+        i (int): Shop index
     """    
 # Combinaisons, listes d'items
-    name=["John","Michel"]
+    name=shops[0]["name"]
     items=[
         ["arrows","health potion", "silver armor","blablabla"],
         []
         ]
     
-    print ("Hello, welcome to {name[i]}'s shop! What would you like to buy today?")
+    print ("Hello, welcome to {name}'s shop! What would you like to buy today?")
