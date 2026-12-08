@@ -7,9 +7,9 @@ def page8(gameState: dict) -> int:
 
     choice:int=getChoices(["Left","Right"],["You decide to turn left.","You decide to turn right."])
 
-    if choice == "1":
+    if choice == 0:
         res = 9
-    elif choice == "2":
+    elif choice == 1:
         res = 10
     else:
         print("Invalid choice.")

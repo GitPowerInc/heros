@@ -1,4 +1,4 @@
-from OUTILS.enemy import enemy_dict
+from OUTILS.enemy import enemyDict
 from OUTILS.combat import combat
 
 
@@ -7,7 +7,7 @@ def page6(gameState: dict) -> int:
 
     print("A Jelly cube is blocking the way. It cannot attack, but it will provide you with useful food.")
     
-    combat(gameState, [enemy_dict["jellycube"]["common"]])
+    combat(gameState, [enemyDict["jellycube"]["common"]])
     print("After gathering that useful food, you continue.")
     
     res = 7
