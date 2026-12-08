@@ -32,7 +32,7 @@ def menu() -> dict:
         "lastHit": 0,
         "lastMissed": False,
         "inventory": [],
-        "stuffInventory": dict(),
+        "consumables": dict(),
         "maxStorage": 3,
         "gold": 0,
         "unlockedAttacks": ["Sword Attack"]
