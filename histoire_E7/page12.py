@@ -1,21 +1,18 @@
 def page12(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
-    print("You enter in a corridor, but a 1 metre high flower is blocking it.")
-    print("You think that if you pluck it, you would make quite a lot of money,")
-    print("but you feel a dark energy emanating from it.")
-    print("You hesitate between getting it and ignoring it to continue your adventure.")
+    display("You enter in a corridor, but a 1 metre high flower is blocking it.")
+    display("You think that if you pluck it, you would make quite a lot of money,")
+    display("but you feel a dark energy emanating from it.")
+    display("You hesitate between getting it and ignoring it to continue your adventure.")
     
-    print("1 - Pluck it   2 - Stomp on it and continue")
-    choice: str = input("> ")
+    choice:int = getChoices(["1 - Pluck it","2 - Stomp on it and continue"],["The plant is attacking you!!","When you stomp on the plant, it starts moving and tries to attack you."])
 
-    if choice=="1":
-        print("The plant is attacking you!!")
+    if choice==0:
         res = 14
-    elif choice=="2":
-        print("When you stomp on the plant, it starts moving and tries to attack you.")
+    elif choice==1:
         res = 13
     else:
-        print("Invalid choice.")
+        print("Warning: unexpected choice value at page 12.")
 
     return res
