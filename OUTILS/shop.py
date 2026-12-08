@@ -3,7 +3,7 @@ from random import sample
 shops: list = [
 # Shop names and slotAmounts
     {
-        "name": "John",
+        "name": "Joe Mama",
         "floor": 1,
         "slots": 3,
         "reserved": ["silverKey"],
