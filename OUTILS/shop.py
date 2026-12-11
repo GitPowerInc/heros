@@ -58,5 +58,5 @@ def shop(i:int)->None:
         ["arrows","health potion", "silver armor","blablabla"],
         []
         ]
-    
+    #generate list of randomly picked items
     print ("Hello, welcome to {name}'s shop! What would you like to buy today?")
