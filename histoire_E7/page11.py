@@ -1,0 +1,19 @@
+from OUTILS.display import *
+
+def page11(gameState: dict) -> int:
+    res: int = 0
+
+    display("John: The shop is still in construction. It is not ready yet. Come back later.")
+    display("John: By the way, it's a good news that you managed to come here! The code works fine.")
+    display("John: I hope you like the game for the moment, even though it's still a draft.")
+    display("John: Meanwhile, you can try this function where you have to enter a number:")
+
+    choix = input("...")
+    if choix.isdigit():
+        choix = int(choix)
+    else:
+        print("tu sais pas lire ou quoi?")
+        res=-1
+    
+    return res
+    

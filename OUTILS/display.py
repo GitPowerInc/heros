@@ -2,6 +2,11 @@ from time import sleep
 speed:float=0
 
 def printText(text:str)->None:
+    """Prints a text by printing its letters one by one.
+
+    Args:
+        text (str): The text to be printed.
+    """    
     pacing:float = speed
     if len(text)>0:
         pacing = min(pacing, 1/len(text)) #sets speed at the min between normal faster long text speed
@@ -10,24 +15,42 @@ def printText(text:str)->None:
         sleep(pacing)
         if pacing>0:
             if char=="." or char=="!" or char=="?": # add pauses after punctuation
-                sleep(0.15)
+                sleep(6*speed)
             elif char=="," or char==";":
-                sleep(0.075)
+                sleep(3*speed)
 
 def display(text:str)->None:
+    """Prints a text by printing its letters one by one and waits for the user to press enter to continue.
+
+    Args:
+        text (str): The text to be printed.
+    """    
     printText(text)
-    input()
+    pause()
 
 def pause() -> None:
+    """Makes a pause where the user need to press enter.
+    This function was made for more clarity.
+    """    
     input()
 
 def getAnswer(text: str) -> str:
+    
     printText(text+"\n")
-    sleep(0.4)
+    sleep(20*speed)
     return input("> ") #avoid skipping inputs/swallowing enters
 
 
 def getChoices(choiceList:list,outputs:list)->int:
+    """Asks something to the user, prints an answer and returns which option the user chose. 
+
+    Args:
+        choiceList (list): The list of the different choices, stored as strings
+        outputs (list): The different prints possible corresponding to each possibility
+
+    Returns:
+        int: The index of the choice the user made.
+    """    
     res:int=-1 #int from the start = good practice for handling specific cases
     while res == -1:    
         strChoices:str=""
@@ -43,5 +66,7 @@ def getChoices(choiceList:list,outputs:list)->int:
         if res == -1:
             display("Invalid choice.")
         else:
-            display(outputs[res])
+            printText(outputs[res])
+            if outputs[res] != "":
+                print()
     return res

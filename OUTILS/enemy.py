@@ -3,7 +3,7 @@ import ASCII.ascii_enemies as ascii
 
 #randomized stats
 
-enemy_dict = {
+enemyDict = {
     "jellycube": {
         "common": {
             "name": "Jelly Cube",
@@ -21,17 +21,43 @@ enemy_dict = {
         },
     },
     "goblin": {
-        "common": {"name":"Mini goblin","health": 8, "maxHealth":8, "phyStrength": 0.5, "magicStrengh": 0.5, "phyDefense": 0.2, "magicDefense": 1, "dodge": 0.05, "goldGiven": 2, "drop": {"goblin's tooth":0.6}, "specialAbilities": []},
+        "common": {
+            "name": "Mini goblin",
+            "health": 8,
+            "maxHealth": 8,
+            "phyStrength": 2,
+            "magicStrength": 2,
+            "phyDefense": 3,
+            "magicDefense": 1,
+            "dodge": 0.05,
+            "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [{"name":"goblin's tooth","number":1.5}],
+            "specialAbilities": []
+        }
     },
     "skeleton": {
-        "common": {"name":"Baby skeleton","health": 8, "maxHealth":8, "phyStrength": 0.5, "magicStrengh": 0.5, "phyDefense": 1, "magicDefense": 0.2, "dodge": 0.05, "goldGiven": 2, "drop": {"rib":0.6}, "specialAbilities": []},
+        "common": {
+            "name": "Baby skeleton",
+            "health": 8,
+            "maxHealth": 8,
+            "phyStrength": 2,
+            "magicStrength": 2,
+            "phyDefense": 1,
+            "magicDefense": 3,
+            "dodge": 0.05,
+            "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [{"name":"bone","number":1.5}],
+            "specialAbilities": []
+        }
     }
 }
 
 def buildEnemy(name:str, rarity:str)->dict:
     res:dict = {} #returns empty if no corresponding enemy found
-    if name in enemy_dict and rarity in enemy_dict[name]:
-        entry:dict = enemy_dict[name][rarity]
+    if name in enemyDict and rarity in enemyDict[name]:
+        entry:dict = enemyDict[name][rarity]
         res = {
             "name": entry["name"],
             "health": entry["maxHealth"],
