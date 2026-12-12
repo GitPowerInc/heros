@@ -22,7 +22,7 @@ def page1(gameState: dict) -> int:
         res = 1                  # on reste sur cette page
 
     # gives money only if user skips the tutorial (else, will be given after)
-    if res==2:
+    if res==2 or res==4:
         gameState["gold"] += 10
         display("Dungeon Master: here, take these with you. They might be helpful in the future.")
         display(f"You now have {gameState["gold"]} gold.")

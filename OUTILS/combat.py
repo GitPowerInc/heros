@@ -2,6 +2,7 @@ from random import random, randint, choice
 from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
+from OUTILS.shop import changeAmountConsumables
 
 """
 Fonctions annexes pour les combats.
@@ -30,7 +31,7 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
     return res
 
 def chooseAttack(gameState:dict)->str:
-    res:int = -1
+    res:str = ""
     availableAttacks = []
     outputs = []
     for availableAttack in list(attacks[gameState["class"]].keys()):
@@ -41,7 +42,7 @@ def chooseAttack(gameState:dict)->str:
         availableAttacks += ["Regen mana/stamina"]
         outputs += ["You chose to regen mana or stamina"]
 
-        while res == -1:
+        while res == "":
             printText("Choose an attack:\n")
             i = getChoices(availableAttacks,outputs)
 
@@ -75,8 +76,8 @@ def chooseEnemies(nb_targets:int, enemies:int, attackName:str)->list: # I used p
     res:list=[]
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {attackName}. Here is the list of enemies:\n"
     for i in range(len(enemies)):
-        enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     "
-    print(enemyChoicesStr)
+        enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     \n"
+    printText(enemyChoicesStr)
     
     while len(res) < len(enemies) and len(res) < nb_targets:
         lastInput:str = input("> ")
@@ -91,10 +92,11 @@ def chooseEnemies(nb_targets:int, enemies:int, attackName:str)->list: # I used p
                     res.remove(i)
         
         if not isCorrectInput:
-            display("Incorrect input.")
+            display("Invalid choice.")
             printText(enemyChoicesStr)
 
     return res
+
 
 def playerTurn(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of a fight
@@ -127,17 +129,15 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                 if enemy["health"] <= 0:
                     for item in enemy["drop"]:
 
-                        if item not in list(gameState["consumables"].keys()):
-                            gameState["consumables"][item["name"]] = 0
-                            
-                        nbItemBefore = gameState["consumables"][item["name"]]
-                        gameState["consumables"][item["name"]] += item["amount"].__floor__()
+                        nbItemDropped = item["amount"].__floor__()
                         if item["amount"]-item["amount"].__floor__()>random():
-                            gameState["consumables"][item["name"]] += 1
+                            nbItemDropped += 1
+                        changeAmountConsumables(gameState, item["name"], nbItemDropped)
                         
-                        printText(f"You got {gameState["consumables"][item["name"]]-nbItemBefore} {item["name"]} from {enemy["name"]}.\n")
-                        
+                        printText(f"You got {nbItemDropped} {item["name"]} from {enemy["name"]}.\n")
                     enemies.pop(i)
+            else:
+                printText(enemy["name"] + " has dodged your attack.\n")
 
 
 def enemyTurn(gameState:dict, enemy:dict):
@@ -154,7 +154,7 @@ def enemyTurn(gameState:dict, enemy:dict):
         gameState["health"] -= damage
         printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
     else:
-        printText("You dodged your opponent's attack.")
+        printText("You dodged your opponent's attack.\n")
 
 
 
@@ -221,21 +221,21 @@ def regen(gameState:dict):
         gameState["stamina"] += staminaGain
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-        printText(f"You gained {staminaGain} stamina.")
+        printText(f"You gained {staminaGain} stamina.\n")
 
     elif gameState["class"] == "wizard":
         manaGain = round(gameState["maxMana"]/10) + 3
         gameState["mana"] += manaGain
         if gameState["mana"] > gameState["mana"]:
             gameState["stamina"] = gameState["maxMana"]
-        printText(f"You gained {manaGain} mana.")
+        printText(f"You gained {manaGain} mana.\n")
 
     elif gameState["class"] == "archer":
         staminaGain:int = round(gameState["maxStamina"]/10) + 3
         manaGain:int = round(gameState["maxMana"]/10) + 3
         printText(f"If you regenerate stamina, you will get {staminaGain}.")
         printText(f"If you regenerate mana, you will get {manaGain}.")
-        i = getChoices(["Regenerate stamina","Regenerate mana"],[f"You gained {staminaGain} stamina.",f"You gained {manaGain} stamina."])
+        i = getChoices(["Regenerate stamina","Regenerate mana"],[f"You gained {staminaGain} stamina.\n",f"You gained {manaGain} stamina.\n"])
         if i == 0:
             gameState["stamina"] += staminaGain
             if gameState["stamina"] > gameState["maxStamina"]:
@@ -247,7 +247,7 @@ def regen(gameState:dict):
                 gameState["mana"] = gameState["maxMana"]
         
     else:
-        printText("Error: class is not supported")
+        printText("Warning: invalid class entered in regen()")
 
 def getBox(rows:list, height:int, width:int)->list:
     res: list=[]

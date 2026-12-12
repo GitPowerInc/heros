@@ -6,7 +6,7 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("Press enter to start the game.")
     printText("=== CHARACTER CREATION ===\n")
-    sleep(0.7)
+    sleep(30*speed)
     name:str = ""
     while name == "":
         name = getAnswer("Greetings, adventurer. What may your name be?")
@@ -39,9 +39,9 @@ def menu() -> dict:
     }
 
     printText("Pick your class : ")
-    sleep(0.5)
+    sleep(20*speed)
     printText("1 - Knight   2 - Wizard   3 - Archer")
-    sleep(0.5)
+    sleep(20*speed)
     choixPossibles: list = ["1","2","3"]
     choix: int = "-1"
     while choix not in choixPossibles:

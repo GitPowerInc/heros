@@ -1,4 +1,6 @@
-from random import sample
+from random import random,sample
+from OUTILS.item import items, allRarities
+from OUTILS.display import *
 
 shops: list = [
 # Shop names and slotAmounts
@@ -7,6 +9,7 @@ shops: list = [
         "floor": 1,
         "slots": 3,
         "reserved": ["silverKey"],
+        "luck":[0.82, 0.15, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
         "pool": ["sword", "bow", "staff", "armor", "healthPotion", "manaPotion"],
     },
     {
@@ -14,6 +17,7 @@ shops: list = [
         "floor": 2,
         "slots": 3,
         "reserved": [],
+        "luck": [0.25, 0.6, 0.14, 0.01, 0],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
@@ -21,6 +25,7 @@ shops: list = [
         "floor": 2,
         "slots": 3,
         "reserved": [],
+        "luck": [0, 0.4, 0.4, 0.2, 0],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
@@ -28,6 +33,7 @@ shops: list = [
         "floor": 3,
         "slots": 4,
         "reserved": [],
+        "luck": [0, 0, 0.3, 0.65, 0.05],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
@@ -35,6 +41,7 @@ shops: list = [
         "floor": 3,
         "slots": 2,
         "reserved": ["divingSuit"],
+        "luck":[],
         "pool": ["oxygenFlask", "harpoon", "healthPotion"],
     },
     {
@@ -42,21 +49,181 @@ shops: list = [
         "floor": 3,
         "slots": 4,
         "reserved": [],
+        "luck": [0, 0, 0, 0.7, 0.3],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
 ]
 
-def shop(i:int)->None:
+
+def changeAmountConsumables(gameState:dict,name:str,amount:int)->bool: # not satisfied with this function name, but I can't think of a better name.
+    """Change the amount of consumables in the inventory for consumables, and if the value is negative,
+    it checks whether or not the operation is possible (you can't get a negative amount of consumables).
+
+    Args:
+        gameState (dict): The game state, where the inventory for consumables is.
+        name (str): The name of the consumable.
+        amount (int): The amount of item to give (negative if you lose them)
+
+    Returns:
+        bool: Whether or not the operation was possible.
+    """    
+    res = True
+    if name not in list(gameState["consumables"].keys()):
+        if amount < 0:
+            res = False
+        else:
+            gameState["consumables"][name] = amount
+    else:
+        if (-amount) > gameState["consumables"][name]:
+            res = False
+        else:
+            gameState["consumables"][name] += amount
+    
+    return res
+        
+    
+
+def determineItems(shopIndex:int)->list:
+    """Randomly picks items in the item pool of a shop.
+
+    Args:
+        shopIndex (int): The  index of the shop.
+
+    Returns:
+        list: The list of items picked
+    """    
+    
+    shop = shops[shopIndex]
+    res = []
+    nbRandomItems:int = shop["slots"] - len(shop["reserved"])
+    pickedItemNames:list = sample(shop["pool"], nbRandomItems)
+    pickedItemNames += shop["reserved"]
+    for name2 in pickedItemNames: # I will have to change name2 for something else, but for the moment, I do this to avoid issues and because I can't think of a better name (again).
+        if name2 in ["sword", "bow", "staff", "armor", "amulet"]:
+            itemAmount = 1
+            isConsumable = False
+            randomFloat = random()
+            sumProbabilities = 0
+            i=0
+            while randomFloat >= sumProbabilities:
+                sumProbabilities += shop["luck"][i]
+                if randomFloat < sumProbabilities:
+                    name = items[name2][allRarities[i]]["name"]
+                    price = items[name2][allRarities[i]]["price"]
+                i += 1
+        else:
+            isConsumable = True
+            
+            itemAmount:str = ""
+            while name2[0].isdigit():
+                itemAmount += name2[0]
+                name2 = name2[1:]
+
+            if itemAmount == "":
+                itemAmount = 1
+            
+            item = items[name2][list(items[name2].keys())[0]]
+            price = item["price"]
+            name = item["name"]
+
+        
+        res.append({"name":name,"price":price, "amount": int(itemAmount), "is consumable":isConsumable})
+        
+    return res
+
+
+def canBuySomething(gameState:dict, itemList:list)->bool:
+    """Checks whether or not the player has enough gold to buy something in the shop.
+
+    Args:
+        gameState (dict): _description_
+        itemList (list): _description_
+
+    Returns:
+        bool: _description_
+    """
+    res = False
+    i = 0
+    while not res and i<len(itemList):
+        if gameState["gold"] >= itemList[i]["price"]:
+            res = True
+        i += 1
+    
+    return res
+    
+
+
+def getItemChoice(gameState:dict, itemList:list)->str:
+    """Asks the user about the item they want.
+
+    Args:
+        gameState (dict): The game state
+        itemList (list): The list of items, each of them being stored as a dictionary.
+
+    Returns:
+        str: The name of the item.
+    """    
+    res = ""
+    availableItems = []
+    outputs = [""]
+    for item in itemList:
+        availableItems.append(item["name"] + " (" + str(item["price"]) + " gold)")
+        outputs.append("")
+    availableItems.append("Stop buying")
+    
+    while res == "":
+        indexChoice = getChoices(availableItems, outputs)
+        if indexChoice == len(itemList): # Condition is satisfied if the user chose to stop buying
+            if canBuySomething(gameState, itemList):
+                printText("Are you sure to stop buying? You still have enough money to buy at least one item in the shop.\n")
+                wantsToStop = bool(getChoices(["No","Yes"],2*[""]))
+                if not wantsToStop:
+                    res = ""
+                else:
+                    res = "Stop buying"
+            else:
+                res = "Stop buying"
+            
+        else:
+            item = itemList[indexChoice]
+            if item["price"]>gameState["gold"]:
+                printText(f"You cannot afford to buy a {item["name"]}.\n")
+                res = ""
+            else:
+                res = item["name"]
+
+    return res
+
+
+def shop(gameState, i:int)->None:
     """Manages the shops.
 
     Args:
+        gameState (dict): The game state, where the inventories and gold are.
         i (int): Shop index
     """    
-# Combinaisons, listes d'items
-    name=shops[0]["name"]
-    items=[
-        ["arrows","health potion", "silver armor","blablabla"],
-        []
-        ]
-    #generate list of randomly picked items
-    print ("Hello, welcome to {name}'s shop! What would you like to buy today?")
+    shopInfo:dict = shops[i]
+    name:str = shopInfo["name"]
+    itemList:list = determineItems(i)
+    loop:bool = True
+    
+    display(f"Hello, welcome to {name}'s shop! What would you like to buy today?")
+    while loop:
+        chosenItemName = getItemChoice(gameState, itemList)
+        for item in itemList:
+            if item["name"] == chosenItemName:
+                chosenItem = item
+
+        if chosenItemName == "Stop buying":
+            loop = False
+
+        else:
+            if chosenItem["is consumable"]:
+                changeAmountConsumables(gameState, chosenItemName, 1)
+                printText(f"You bought {1} {chosenItemName}")
+            else:
+                gameState["inventory"].append(chosenItemName)
+                printText(f"You bought the {chosenItemName}")
+            chosenItem["amount"] -= 1
+            if chosenItem["amount"] == 0:
+                itemList.remove(chosenItem)
