@@ -27,7 +27,5 @@ def page36(gameState: dict) -> int:
         display("You have unlocked a special attack!")
     
     gameState["Inventory"].append("Leather Jacket") #add Bulletproof vest
-    display("You have found a Leather Jacket!")
-    combat(gameState, [enemy_dict["bear"]["rare"]])
-    
+    display("You have found a Leather Jacket!")    
     return res
