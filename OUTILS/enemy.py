@@ -16,7 +16,7 @@ enemyDict = {
             "dodge": 0,
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
-            "drop": [{"name":"Jelly","number":3}],
+            "drop": [{"name":"Jelly","amount":3}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
     },
@@ -32,7 +32,7 @@ enemyDict = {
             "dodge": 0.05,
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name":"goblin's tooth","number":1.5}],
+            "drop": [{"name":"goblin's tooth","amount":1.5}],
             "specialAbilities": []
         }
     },
@@ -48,7 +48,7 @@ enemyDict = {
             "dodge": 0.05,
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name":"bone","number":1.5}],
+            "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
         }
     }
