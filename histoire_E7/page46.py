@@ -1,0 +1,18 @@
+from OUTILS.enemy import enemy_dict
+from OUTILS.combat import combat
+from OUTILS.display import *
+
+def page46(gameState: dict) -> int:
+    res: int = 37               # par défaut : cas non prévu
+
+    display("???: Oh well. Looks like you've reached the final step. You might have met my personal assistant before.")
+    display("???: But beware, I might have... AMPLIFIED him a bit. MUAHAHAHAAHA")
+
+
+    display("[BOSS ALERT] Progress: 9/9")
+    combat(gameState, [enemy_dict["knight"]["epic"]])
+    
+    display("Well, at least that's what you thought... until it magically vanishes from you view, fleeing from his boss, fleeing from this world.")
+    #ascii_knight()
+
+    return res

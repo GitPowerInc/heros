@@ -8,6 +8,6 @@ def page44(gameState: dict) -> int:
     display("???: You are getting closer...")
 
     display("Progress: 7/9")
-    combat(gameState, [enemy_dict["undead"]["epic"]]*2)
+    combat(gameState, [enemy_dict["undead"]["epic"]]*2) #add effect system
     
     return res

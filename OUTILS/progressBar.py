@@ -52,8 +52,8 @@ def bar(stat:str,gameState: dict) -> str:
 
 def showBars(gameState: dict) -> None:
     for stat in stats:
-        prog: list = getProg(stat, gameState)
-        numbers: str = str(prog[0]) + "/" + str(prog[1])
+        prog:list = getProg(stat, gameState)
+        numbers:str = str(prog[0]) + "/" + str(prog[1])
         if stat=="XP":
             if prog[1]==0:
                 numbers="max"

@@ -23,12 +23,12 @@ enemyDict = {
             "name": "Sticky Slime",
             "health": 25,
             "maxHealth": 25,
-            "phyStrength": 10,
+            "phyStrength": 7,
             "magicStrength": 0,
             "phyDefense": 0,
             "magicDefense": 0,
             "dodge": 0.25,
-            "attacks": [{"name": "Bumpier Bump", "power": 10, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "Bumpier Bump", "power": 7, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
             "drop": [{"name":"Jelly","amount":3}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
@@ -194,10 +194,24 @@ enemyDict = {
                 "phyDefense": 5,
                 "magicDefense": 5,
                 "dodge": 0,
-                "attacks": [{"name": "Crimson Slash", "power": 10, "kind": "phy", "cost": {}},{"name": "Charging Mass", "power": 7, "kind": "magic", "cost": {}}],
+                "attacks": [{"name": "Crimson Slash", "power": 10, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
                 "drop": [],
                 "specialAbilities": [] #if charging mega, wont be able to do other things
+            },
+            "epic": {
+                "name": "Dark Knight",
+                "health": 70,
+                "maxHealth": 70,
+                "phyStrength": 40,
+                "magicStrength": 0,
+                "phyDefense": 30,
+                "magicDefense": 30,
+                "dodge": 0,
+                "attacks": [{"name": "Slash Inferno", "power": 30, "kind": "magic", "cost": {}},{"name": "Brutality.", "power": 35, "kind": "phy", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"dungeon_key","amount":1}],
+                "specialAbilities": [] #immunte to weak attacks
             },
         },
         "shadow": {
@@ -311,6 +325,7 @@ enemyDict = {
                 "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
                 "specialAbilities": [] 
             },
+        },
         "undead": {
             "epic": {
                 "name": "Undead",
@@ -325,8 +340,42 @@ enemyDict = {
                 "sprite": None,
                 "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
                 "specialAbilities": ["Revival"] 
+                
             },
-        
+        },
+        "dummy": {
+            "rare": {
+                "name": "Dummy",
+                "health": 100,
+                "maxHealth": 100,
+                "phyStrength": 0,
+                "magicStrength": 0,
+                "phyDefense": 0,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Breathe", "power": 0, "kind": "magic", "cost": {}}],
+                "sprite": None,
+                "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
+                "specialAbilities": [] #immune to unspecial atk 
+                
+            },
+        },
+            "boss": {
+            "rare": {
+                "name": "BIG THIEF AUTO",
+                "health": 200,
+                "maxHealth": 200,
+                "phyStrength": 80,
+                "magicStrength": 60,
+                "phyDefense": 30,
+                "magicDefense": 30,
+                "dodge": 0.2,
+                "attacks": [{"name": "FATALITY.", "power": 30, "kind": "phy", "cost": {}}],
+                "sprite": None,
+                "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
+                "specialAbilities": [] #spawn minions every 2 turns 
+                
+            },
         },
     }
 
