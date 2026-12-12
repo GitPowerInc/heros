@@ -122,7 +122,7 @@ enemy_dict = {
             "specialAbilities": []
         }
     },
-        "weakened_plant": {
+        "weak_plant": {
             "uncommon": {
                 "name": "Evil Plant",
                 "health": 10,

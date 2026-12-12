@@ -16,5 +16,11 @@ def page11(gameState: dict) -> int:
         print("tu sais pas lire ou quoi?")
         res=-1
     
+    display("John: Ah and I almost forgot. Drink this, your health is kinda low rn.")
+    display("You drink Health Potion!")
+    display("Your health is now fully restored.")
+    gameState["health"]=gameState["maxHealth"]
+    display("Alrighty, cya later aligater!")
+    
     return res
     

@@ -6,7 +6,7 @@ def page14(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     display("You try to collect the plant. Unfortunately for you, it bites! MUAHAHAHHAHAH")
-    combat(gameState, [enemy_dict["plant"]["common"]])
+    combat(gameState, [enemy_dict["plant"]["uncommon"]])
     
     res = 15
 
