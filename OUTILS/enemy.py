@@ -16,7 +16,7 @@ enemyDict = {
             "dodge": 0,
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
-            "drop": [{"name":"Jelly","number":3}],
+            "drop": [{"name":"Jelly","amount":3}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
     },
@@ -32,7 +32,21 @@ enemyDict = {
             "dodge": 0.05,
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name":"goblin's tooth","number":1.5}],
+            "drop": [{"name":"goblin's tooth","amount":1.5}],
+            "specialAbilities": []
+        },
+        "rare": {
+            "name": "Golden goblin",
+            "health": 50,
+            "maxHealth": 50,
+            "phyStrength": 0,
+            "magicStrength": 0,
+            "phyDefense": 0,
+            "magicDefense": 1,
+            "dodge": 10,
+            "attacks": [{"name": "Snort", "power": 0, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [{"name":"goblin's tooth","amount":1.5}],
             "specialAbilities": []
         }
     },
@@ -48,9 +62,37 @@ enemyDict = {
             "dodge": 0.05,
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name":"bone","number":1.5}],
+            "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
-        }
+        },
+        "uncommon": {
+            "name": "Mini skeleton",
+            "health": 12,
+            "maxHealth": 12,
+            "phyStrength": 10,
+            "magicStrength": 0,
+            "phyDefense": 5,
+            "magicDefense": 5,
+            "dodge": 0.05,
+            "attacks": [{"name": "TBD", "power": 5, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [],
+            "specialAbilities": []
+        },
+        "rare": {
+            "name": "Ugly skeleton",
+            "health": 20,
+            "maxHealth": 20,
+            "phyStrength": 15,
+            "magicStrength": 0,
+            "phyDefense": 7,
+            "magicDefense": 7,
+            "dodge": 0.05,
+            "attacks": [{"name": "TBD", "power": 8, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [{"name":"bone","amount":1.5}],
+            "specialAbilities": []
+        },
     },
         "weakened_plant": {
             "uncommon": {
@@ -64,7 +106,7 @@ enemyDict = {
                 "dodge": 0,
                 "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name":"","number":3}],
+                "drop": [{"name":"","amount":3}],
                 "specialAbilities": []
             },
         },
@@ -80,7 +122,7 @@ enemyDict = {
                 "dodge": 0,
                 "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name":"","number":0}],
+                "drop": [{"name":"","amount":0}],
                 "specialAbilities": []
             },
         },
@@ -96,7 +138,7 @@ enemyDict = {
                 "dodge": 0,
                 "attacks": [{"name": "Death Bite", "power": 5, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name":"Jelly","number":3}],
+                "drop": [],
                 "specialAbilities": []
             },
         },
@@ -112,7 +154,7 @@ enemyDict = {
                 "dodge": 0,
                 "attacks": [{"name": "Crimson Slash", "power": 10, "kind": "phy", "cost": {}},{"name": "Charging Mass", "power": 7, "kind": "magic", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name":"Jelly","number":3}],
+                "drop": [],
                 "specialAbilities": [] #if charging mega, wont be able to do other things
             },
         },
@@ -128,8 +170,24 @@ enemyDict = {
                 "dodge": 0,
                 "attacks": [{"name": "Rabies", "power": 50, "kind": "magic", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name":"Jelly","number":3}],
+                "drop": [],
                 "specialAbilities": []
+            },
+        },
+        "witch": {
+            "rare": {
+                "name": "Shadow",
+                "health": 25,
+                "maxHealth": 25,
+                "phyStrength": 5,
+                "magicStrength": 15,
+                "phyDefense": 0,
+                "magicDefense": 7,
+                "dodge": 0,
+                "attacks": [{"name": "Medium Flame", "power": 15, "kind": "magic", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [],
+                "specialAbilities": [] #todo: spawn 2 skeletons every 2 turns
             },
         },
     }

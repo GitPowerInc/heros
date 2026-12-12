@@ -6,9 +6,9 @@ def page22(gameState: dict) -> int:
     display("In the corner of your eye, a shadow appears to swiftly pass by, before going into what looks like a narrow tunnel. What will you do?")
     i=getChoices(["Follow it.", "Do nothing. It was prolly a hallucination anyway."],["...","..."])
 
-    if choice==0:
+    if i==0:
         res = 23
-    elif choice==1:
+    elif i==1:
         res = 27
     else:
         print("Warning: unexpected choice value at page 22.")
