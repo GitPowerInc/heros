@@ -19,6 +19,20 @@ enemyDict = {
             "drop": [{"name":"Jelly","amount":3}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
+        "rare": {
+            "name": "Sticky Slime",
+            "health": 25,
+            "maxHealth": 25,
+            "phyStrength": 10,
+            "magicStrength": 0,
+            "phyDefense": 0,
+            "magicDefense": 0,
+            "dodge": 0.25,
+            "attacks": [{"name": "Bumpier Bump", "power": 10, "kind": "phy", "cost": {}}],
+            "sprite": ascii.jellyCube,
+            "drop": [{"name":"Jelly","amount":3}],
+            "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
+        },
     },
     "goblin": {
         "common": {
@@ -93,6 +107,20 @@ enemyDict = {
             "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
         },
+        "medium-rare": {
+            "name": "Uglier skeleton",
+            "health": 35,
+            "maxHealth": 35,
+            "phyStrength": 20,
+            "magicStrength": 0,
+            "phyDefense": 9,
+            "magicDefense": 9,
+            "dodge": 0.05,
+            "attacks": [{"name": "TBD", "power": 10, "kind": "phy", "cost": {}}],
+            "sprite": None,
+            "drop": [{"name":"bone","amount":1.5}],
+            "specialAbilities": []
+        }
     },
         "weakened_plant": {
             "uncommon": {
@@ -137,6 +165,20 @@ enemyDict = {
                 "magicDefense": 0,
                 "dodge": 0,
                 "attacks": [{"name": "Death Bite", "power": 5, "kind": "phy", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [],
+                "specialAbilities": []
+            },
+            "rare": {
+                "name": "Scary Zombie",
+                "health": 30,
+                "maxHealth": 30,
+                "phyStrength": 8,
+                "magicStrength": 0,
+                "phyDefense": 0,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Death Bite", "power": 10, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
                 "drop": [],
                 "specialAbilities": []
@@ -219,8 +261,72 @@ enemyDict = {
                 "attacks": [{"name": "Power Claw", "power": 15, "kind": "phy", "cost": {}}],
                 "sprite": None,
                 "drop": [],
-                "specialAbilities": [] #todo: spawn 2 skeletons every 2 turns
+                "specialAbilities": [] 
             },
+        },
+        "ninja": {
+            "epic": {
+                "name": "Mini-Ninja",
+                "health": 30,
+                "maxHealth": 30,
+                "phyStrength": 20,
+                "magicStrength": 0,
+                "phyDefense": 7,
+                "magicDefense": 10,
+                "dodge": 0.5,
+                "attacks": [{"name": "Samurai's Criss-Cross Apple Sauce", "power": 20, "kind": "magic", "cost": {}}],
+                "sprite": None,
+                "drop": [],
+                "specialAbilities": [] 
+            },
+        },
+        "pirate": {
+            "epic": {
+                "name": "Pirate",
+                "health": 50,
+                "maxHealth": 50,
+                "phyStrength": 30,
+                "magicStrength": 0,
+                "phyDefense": 5,
+                "magicDefense": 20,
+                "dodge": 0.1,
+                "attacks": [{"name": "Poisoned Salmon", "power": 30, "kind": "magic", "cost": {}}],
+                "sprite": None,
+                "drop": [{"name":"Rage Chilli","amount":1,"chance":1}],
+                "specialAbilities": [] 
+            },
+        },
+        "ghost": {
+            "epic": {
+                "name": "Ghosty",
+                "health": 25,
+                "maxHealth": 25,
+                "phyStrength": 0,
+                "magicStrength": 25,
+                "phyDefense": 1000,
+                "magicDefense": 10,
+                "dodge": 0.5,
+                "attacks": [{"name": "Haunt", "power": 20, "kind": "magic", "cost": {}}],
+                "sprite": None,
+                "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
+                "specialAbilities": [] 
+            },
+        "undead": {
+            "epic": {
+                "name": "Undead",
+                "health": 35,
+                "maxHealth": 35,
+                "phyStrength": 17,
+                "magicStrength": 0,
+                "phyDefense": 1000,
+                "magicDefense": 10,
+                "dodge": 0.5,
+                "attacks": [{"name": "Haunt", "power": 20, "kind": "magic", "cost": {}}],
+                "sprite": None,
+                "drop": [{"name":"Health Potion","amount":1,"chance":0.5}],
+                "specialAbilities": ["Revival"] 
+            },
+        
         },
     }
 
