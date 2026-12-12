@@ -1,3 +1,5 @@
+from OUTILS.display import *
+
 def page19(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
@@ -16,6 +18,10 @@ def page19(gameState: dict) -> int:
         res = 20
     else:
         print("Invalid choice.")
-        res = 4                  # on reste sur cette page
+        res = 19                  # on reste sur cette page
+
+    display("You have reached the end of floor 1. Press any key to continue:")
+
+    #print transition from floor one to 2 animation (perhaps going down some escalators with a torch, reusable for the next one)
 
     return res

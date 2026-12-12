@@ -13,3 +13,5 @@ def page6(gameState: dict) -> int:
     res = 7
 
     return res
+
+    #to do later: rename to 101 (change naming convention floor 1 stage 01 = 101)

@@ -6,7 +6,7 @@ def page11(gameState: dict) -> int:
     display("John: The shop is still in construction. It is not ready yet. Come back later.")
     display("John: By the way, it's a good news that you managed to come here! The code works fine.")
     display("John: I hope you like the game for the moment, even though it's still a draft.")
-    display("John: Meanwhile, you can try this function where you have to enter a number:")
+    display("John: In the meantime, you can try this function where you have to enter a number:")
 
     choix = input("...")
     if choix.isdigit():

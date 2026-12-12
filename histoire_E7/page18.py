@@ -1,8 +1,8 @@
 from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
+from OUTILS.display import *
 
-
-def page17(gameState: dict) -> int:
+def page18(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     display("As you near the end of the first floor, you sense an ominous feeling of danger incoming.")
