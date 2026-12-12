@@ -1,10 +1,10 @@
-from OUTILS.enemy import enemyDict
+from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
 from OUTILS.display import *
 
 def page10(gameState: dict) -> int:
     res: int = -2
-    enemyList = [enemyDict["skeleton"]["common"].copy()]
+    enemyList = [enemy_dict["skeleton"]["common"].copy()]
 
     display("You enter the next room and see a baby skeleton. Both you and the skeleton immediately prepare to fight.")
     

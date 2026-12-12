@@ -3,7 +3,7 @@ import ASCII.ascii_enemies as ascii
 
 #randomized stats
 
-enemyDict = {
+enemy_dict = {
     "jellycube": {
         "common": {
             "name": "Jelly Cube",
@@ -381,8 +381,8 @@ enemyDict = {
 
 def buildEnemy(name:str, rarity:str)->dict:
     res:dict = {} #returns empty if no corresponding enemy found
-    if name in enemyDict and rarity in enemyDict[name]:
-        entry:dict = enemyDict[name][rarity]
+    if name in enemy_dict and rarity in enemy_dict[name]:
+        entry:dict = enemy_dict[name][rarity]
         res = {
             "name": entry["name"],
             "health": entry["maxHealth"],
