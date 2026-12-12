@@ -17,8 +17,6 @@ enemy_dict = {
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
             "drop": [{"name":"Jelly","amount":3}],
-<<<<<<< HEAD
-=======
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
         "rare": {
@@ -33,7 +31,6 @@ enemy_dict = {
             "attacks": [{"name": "Bumpier Bump", "power": 7, "kind": "phy", "cost": {}}],
             "sprite": ascii.jellyCube,
             "drop": [{"name":"Jelly","amount":3}],
->>>>>>> origin/main
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
     },
@@ -50,8 +47,6 @@ enemy_dict = {
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"goblin's tooth","amount":1.5}],
-<<<<<<< HEAD
-=======
             "specialAbilities": []
         },
         "rare": {
@@ -66,7 +61,6 @@ enemy_dict = {
             "attacks": [{"name": "Snort", "power": 0, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"goblin's tooth","amount":1.5}],
->>>>>>> origin/main
             "specialAbilities": []
         }
     },
@@ -83,8 +77,6 @@ enemy_dict = {
             "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"bone","amount":1.5}],
-<<<<<<< HEAD
-=======
             "specialAbilities": []
         },
         "uncommon": {
@@ -127,7 +119,6 @@ enemy_dict = {
             "attacks": [{"name": "TBD", "power": 10, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"bone","amount":1.5}],
->>>>>>> origin/main
             "specialAbilities": []
         }
     },
