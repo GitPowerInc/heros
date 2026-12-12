@@ -8,6 +8,6 @@ def page27(gameState: dict) -> int:
     display("You continue advancing, blablabla... Oh no, a witch!")
     combat(gameState, [enemy_dict["witch"]["rare"]])
 
-    display("Good stuff, you seem to get better at this.")
+    display("Not bad, at this rate you might even be able to complete the game.")
     
     return res

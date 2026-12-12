@@ -190,6 +190,38 @@ enemyDict = {
                 "specialAbilities": [] #todo: spawn 2 skeletons every 2 turns
             },
         },
+        "bear": {
+            "rare": {
+                "name": "Wild bear",
+                "health": 40,
+                "maxHealth": 40,
+                "phyStrength": 20,
+                "magicStrength": 0,
+                "phyDefense": 7,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Power Claw", "power": 15, "kind": "phy", "cost": {}}],
+                "sprite": None,
+                "drop": [],
+                "specialAbilities": [] #todo: spawn 2 skeletons every 2 turns
+            },
+        },
+        "cloaker": {
+            "rare": {
+                "name": "The Cloaker",
+                "health": 30,
+                "maxHealth": 30,
+                "phyStrength": 20,
+                "magicStrength": 0,
+                "phyDefense": 7,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Power Claw", "power": 15, "kind": "phy", "cost": {}}],
+                "sprite": None,
+                "drop": [],
+                "specialAbilities": [] #todo: spawn 2 skeletons every 2 turns
+            },
+        },
     }
 
 def buildEnemy(name:str, rarity:str)->dict:
