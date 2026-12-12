@@ -51,8 +51,72 @@ enemyDict = {
             "drop": [{"name":"bone","number":1.5}],
             "specialAbilities": []
         }
+    },
+        "weakened_plant": {
+            "common": {
+                "name": "Evil Plant",
+                "health": 10,
+                "maxHealth": 10,
+                "phyStrength": 4,
+                "magicStrength": 3,
+                "phyDefense": 0,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"","number":3}],
+                "specialAbilities": []
+            },
+        },
+        "plant": {
+            "common": {
+                "name": "Evil Plant",
+                "health": 15,
+                "maxHealth": 15,
+                "phyStrength": 4,
+                "magicStrength": 3,
+                "phyDefense": 0,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"","number":0}],
+                "specialAbilities": []
+            },
+        },
+        "zombie": {
+            "common": {
+                "name": "Zombie",
+                "health": 7,
+                "maxHealth": 7,
+                "phyStrength": 3,
+                "magicStrength": 1,
+                "phyDefense": 0,
+                "magicDefense": 0,
+                "dodge": 0,
+                "attacks": [{"name": "Death Bite", "power": 5, "kind": "phy", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"Jelly","number":3}],
+                "specialAbilities": []
+            },
+        },
+        "knight": {
+            "common": {
+                "name": "Corrupted Knight",
+                "health": 35,
+                "maxHealth": 35,
+                "phyStrength": 6,
+                "magicStrength": 0,
+                "phyDefense": 5,
+                "magicDefense": 5,
+                "dodge": 0,
+                "attacks": [{"name": "Crimson Slash", "power": 10, "kind": "phy", "cost": {}},{"name": "Charging Mass", "power": 7, "kind": "magic", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"Jelly","number":3}],
+                "specialAbilities": [] #if charging mega, wont be able to do other things
+            },
+        }
     }
-}
 
 def buildEnemy(name:str, rarity:str)->dict:
     res:dict = {} #returns empty if no corresponding enemy found
