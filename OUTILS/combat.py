@@ -131,8 +131,8 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                             gameState["consumables"][item["name"]] = 0
                             
                         nbItemBefore = gameState["consumables"][item["name"]]
-                        gameState["consumables"][item["name"]] += item["number"].__floor__()
-                        if item["number"]-item["number"].__floor__()>random():
+                        gameState["consumables"][item["name"]] += item["amount"].__floor__()
+                        if item["amount"]-item["amount"].__floor__()>random():
                             gameState["consumables"][item["name"]] += 1
                         
                         printText(f"You got {gameState["consumables"][item["name"]]-nbItemBefore} {item["name"]} from {enemy["name"]}.\n")

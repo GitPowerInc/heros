@@ -20,7 +20,7 @@ def page19(gameState: dict) -> int:
         print("Invalid choice.")
         res = 19                  # on reste sur cette page
 
-    display("You have reached the end of floor 1. Press any key to continue:")
+    display("Bravo, you have reached the end of floor 1! Press any key to continue:")
 
     #print transition from floor one to 2 animation (perhaps going down some escalators with a torch, reusable for the next one)
 

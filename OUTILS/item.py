@@ -60,8 +60,8 @@ items: dict = {
     },
 # ------------------------------------------------------------------- armour
     "armor": {
-        "common": {"name": "Leather Armor", "price": 14, "slot": "armor", "phyDefense": 2},
-        "uncommon": {"name": "Chainmail", "price": 35, "slot": "armor", "phyDefense": 4},
+        "common": {"name": "Leather Jacket", "price": 14, "slot": "armor", "phyDefense": 2},
+        "uncommon": {"name": "Bulletproof Vest", "price": 35, "slot": "armor", "phyDefense": 4},
         "rare": {"name": "Scale Armor", "price": 84, "slot": "armor", "phyDefense": 7},
         "epic": {"name": "Plate Armor", "price": 196, "slot": "armor", "phyDefense": 12},
         "legendary": {"name": "Dragonhide Armor", "price": 420, "slot": "armor", "phyDefense": 18},
