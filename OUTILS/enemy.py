@@ -53,7 +53,7 @@ enemyDict = {
         }
     },
         "weakened_plant": {
-            "common": {
+            "uncommon": {
                 "name": "Evil Plant",
                 "health": 10,
                 "maxHealth": 10,
@@ -69,7 +69,7 @@ enemyDict = {
             },
         },
         "plant": {
-            "common": {
+            "uncommon": {
                 "name": "Evil Plant",
                 "health": 15,
                 "maxHealth": 15,
@@ -101,7 +101,7 @@ enemyDict = {
             },
         },
         "knight": {
-            "common": {
+            "rare": {
                 "name": "Corrupted Knight",
                 "health": 35,
                 "maxHealth": 35,
@@ -115,7 +115,23 @@ enemyDict = {
                 "drop": [{"name":"Jelly","number":3}],
                 "specialAbilities": [] #if charging mega, wont be able to do other things
             },
-        }
+        },
+        "shadow": {
+            "legendary": {
+                "name": "Shadow",
+                "health": 5,
+                "maxHealth": 5,
+                "phyStrength": 10,
+                "magicStrength": 50,
+                "phyDefense": 5,
+                "magicDefense": 5,
+                "dodge": 0,
+                "attacks": [{"name": "Rabies", "power": 50, "kind": "magic", "cost": {}}],
+                "sprite": ascii.jellyCube,
+                "drop": [{"name":"Jelly","number":3}],
+                "specialAbilities": []
+            },
+        },
     }
 
 def buildEnemy(name:str, rarity:str)->dict:
