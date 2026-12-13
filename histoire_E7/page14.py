@@ -4,10 +4,14 @@ from OUTILS.display import *
 
 def page14(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
+    enemyList = [enemy_dict["plant"]["uncommon"].copy()]
 
     display("You try to collect the plant. Unfortunately for you, it bites! MUAHAHAHHAHAH")
-    combat(gameState, [enemy_dict["plant"]["uncommon"]])
-    
-    res = 15
+
+    hasWon:bool = combat(gameState, enemyList)
+    if hasWon:
+        res = 15
+    elif not hasWon:
+        res=-1
 
     return res
