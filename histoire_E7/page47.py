@@ -6,7 +6,7 @@ def page47(gameState: dict) -> int:
     res: int = 48                  # par défaut : cas non prévu
 
     display("???: Well, that's awkard. A shop was supposed to be here, but it looks like you have been catfished.")
-    display("???: Here, take these so I won't kill you right away.")
+    display("???: Here, take these so I won't end you right away.")
 
     gameState["Inventory"].append("Mighty Armor") #add Bulletproof vest
     display("You have found a Mighty Armor!")
