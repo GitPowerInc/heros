@@ -226,22 +226,26 @@ def appliedDmg(target:dict, amount:int)->int:
 
 def regen(gameState:dict):
     if gameState["class"] == "knight":
-        staminaGain:int = round(gameState["maxStamina"]/10) + 3
+        staminaGain:int = round(gameState["maxStamina"]/4)+1
         gameState["stamina"] += staminaGain
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
         printText(f"You gained {staminaGain} stamina.")
 
     elif gameState["class"] == "wizard":
-        manaGain = round(gameState["maxMana"]/10) + 3
+        manaGain = round(gameState["maxMana"]/4)+1
         gameState["mana"] += manaGain
-        if gameState["mana"] > gameState["mana"]:
-            gameState["stamina"] = gameState["maxMana"]
-        printText(f"You gained {manaGain} mana.")
+        if gameState["mana"] > gameState["maxMana"]:
+            gameState["mana"] = gameState["maxMana"]
+        staminaGain = round(gameState["maxStamina"]/6) + 1
+        gameState["stamina"] += staminaGain
+        if gameState["stamina"] > gameState["maxStamina"]:
+            gameState["stamina"] = gameState["maxStamina"]
+        printText(f"You gained {manaGain} mana and {staminaGain} stamina.\n")
 
     elif gameState["class"] == "archer":
-        staminaGain:int = round(gameState["maxStamina"]/10) + 3
-        manaGain:int = round(gameState["maxMana"]/10) + 3
+        staminaGain:int = round(gameState["maxStamina"]/4)+1
+        manaGain:int = round(gameState["maxMana"]/4) +1
         printText(f"If you regenerate stamina, you will get {staminaGain}.")
         printText(f"If you regenerate mana, you will get {manaGain}.")
         i = getChoices(["Regenerate stamina","Regenerate mana"],[f"You gained {staminaGain} stamina.",f"You gained {manaGain} stamina."])
