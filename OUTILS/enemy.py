@@ -232,7 +232,7 @@ enemy_dict = {
         },
         "witch": {
             "rare": {
-                "name": "Shadow",
+                "name": "Wicked Witch",
                 "health": 40,
                 "maxHealth": 40,
                 "phyStrength": 5,
