@@ -1,11 +1,11 @@
 import numpy as np
 maxLevel:int = 20
 
-#this is the XP that is needed to reach the next lvl!
+#this is the XP that is needed to reach the next lvl! 
 xpThresholds:list[int] = [0, 30, 60, 100, 160, 260, 360, 470, 590, 720, 860, 1010, 1170, 1340, 1500, 1670, 1850, 2030, 2200, 2280]
 
-#list of tuples, each containing their corresponding lvl's: maxHealth, maxStamina, maxMana, phyStrength, magicStrength.
-levelStats:dict = {
+#list of tuples, each containing their corresponding lvl's: maxHealth, maxStamina, maxMana, phyStrength, magicStrength. AI Slop btw
+levelStats : dict = {
     "knight": [
         (21, 10, 0, 7, 1),
         (56, 10, 0, 8, 1),
@@ -74,29 +74,44 @@ levelStats:dict = {
     ],
 }
 
-def getLevel(XP:int)->int:
+def getLevel(XP:int)->int: #uh, gets level
     level:int = 1
     while level < maxLevel and XP >= xpThresholds[level]:
         level += 1
     return level
 
-def xpNeeded(level:int)->int:
+def xpNeeded(level:int)->int: #uh, gets required xp to required
+    res:int=0
     if level < 1:
-        return 0
-    if level > maxLevel:
-        return xpThresholds[maxLevel-1]
-    return xpThresholds[level-1]
-    
+        res=0
+    elif level > maxLevel:
+        res=xpThresholds[maxLevel-1]
+    else: res=xpThresholds[level-1]
+    return res
+#asks for amount of XP and then returns 
+
 def hasLeveledUp(gameState, earnedXP):
-    currentLevel = gameState["level"]
-    newLevel = fetchLevel(gameState["XP"])
     if newLevel > currentLevel:
-        gameState["level"]=newLevel
         #gameState["skillPoints"]+= newLevel-currentLevel
         return f"You have leveled up! You are now at level {newLevel}"
     else:
         return f"You have gained {earnedXP}"
 
+def levelUp(gameState:dict, newLevel:int)->None:
+    currentLevel=gameState["level"]
+    if newLevel>maxLevel:
+        newLevel=maxLevel
+    if newLevel>currentLevel:
+        currentStats = levelStats[gameState["class"]][currentLevel-1]
+        newStats = levelStats[gameState["class"]][newLevel-1]
+
+        gameState["maxHealth"] += newStats[0] - currentStats[0]
+        gameState["maxStamina"] += newStats[1] - currentStats[1]
+        gameState["maxMana"] += newStats[2] - currentStats[2]
+        gameState["phyStrength"] += newStats[3] - currentStats[3]
+        gameState["magicStrength"] += newStats[4] - currentStats[4]
+
+        gameState["level"] = newLevel
+        gameState["health"] = gameState["maxHealth"]
         
-#asks for amount of XP and then returns 
 
