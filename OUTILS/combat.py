@@ -255,7 +255,7 @@ def regen(gameState:dict):
             if gameState["stamina"] > gameState["maxStamina"]:
                 gameState["stamina"] = gameState["maxStamina"]
 
-        elif i == 0:
+        elif i == 1:
             gameState["mana"] += manaGain
             if gameState["mana"] > gameState["maxMana"]:
                 gameState["mana"] = gameState["maxMana"]
