@@ -79,6 +79,7 @@ def menu() -> dict:
         else:
             display("Invalid choice.")
 
+    gameState["maxHealth"] = gameState["health"]
     #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :")

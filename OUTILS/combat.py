@@ -158,10 +158,10 @@ def enemyTurn(gameState:dict, enemy:dict):
         if attack["kind"] == "phy":
             damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
         elif attack["kind"] == "magic":
-            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+            damage = single_damage(enemy["magicStrength"], gameState["magicDefense"], attack["power"])
         else:
             print("Issue: attack kind is neither phy nor magic.")
-        gameState["health"] -= damage
+        realDmg:int = appliedDmg(gameState, damage)
         printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
     else:
         printText("You dodged your opponent's attack.\n")
