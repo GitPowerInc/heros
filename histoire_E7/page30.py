@@ -10,9 +10,7 @@ def page30(gameState: dict) -> int:
     display("Wow, a golden goblin!")
 
     hasWon:bool = combat(gameState, enemyList)
-    if hasWon:
-        display(f"You have gained 50 gold. You now have {gameState["gold"]}.")
-    elif not hasWon:
-        res=-1
+    if not hasWon:
+        res = -1
 
     return res

@@ -3,6 +3,7 @@ from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
+from OUTILS.levels import *
 
 """
 Fonctions annexes pour les combats.
@@ -137,15 +138,30 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
 
                 printText(f"You deal {damage} damage to {enemy["name"]} with {atkName}.\n")
                 if enemy["health"] <= 0:
-                    for item in enemy["drop"]:
-
-                        nbItemDropped = item["amount"].__floor__()
-                        if item["amount"]-item["amount"].__floor__()>random():
-                            nbItemDropped += 1
-                        changeAmountConsumables(gameState, item["name"], nbItemDropped)
-                        
-                        printText(f"You got {nbItemDropped} {item["name"]} from {enemy["name"]}.\n")
-                    enemies.pop(i)
+                    for drop in enemy["drop"]:
+                        dropType:str = drop.get("type", "item")
+                        dropChance:float = drop.get("chance", 1.0)
+                        if dropChance >= 1.0 or random() < dropChance:
+                            if dropType == "xp":
+                                earnedXP:int = drop["amount"]
+                                if earnedXP > 0:
+                                    gameState["XP"] += earnedXP
+                                    levelMessage:str = levels.hasLeveledUp(gameState, earnedXP)
+                                    printText(enemy["name"] + ": " + levelMessage + "\n")
+                            elif dropType == "gold":
+                                earnedGold:int = drop["amount"]
+                                if earnedGold > 0:
+                                    gameState["gold"] += earnedGold
+                                    printText(f"You found {earnedGold} gold from {enemy['name']}.\n")
+                            else:
+                                itemName:str = drop["name"]
+                                itemAmount:float = drop["amount"]
+                                nbItemDropped:int = itemAmount.__floor__()
+                                if itemAmount - itemAmount.__floor__() > random():
+                                    nbItemDropped += 1
+                                if nbItemDropped > 0:
+                                    changeAmountConsumables(gameState, itemName, nbItemDropped)
+                                    printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
 
