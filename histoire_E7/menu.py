@@ -35,7 +35,7 @@ def menu() -> dict:
         "consumables": {"potions":dict(),"spells":dict()},
         "maxStorage": 3,
         "gold": 0,
-        "unlockedAttacks": ["Sword Attack"]
+        "unlockedAttacks": ["Cute Punch"]
     }
 
     printText("Pick your class : ")
@@ -50,20 +50,22 @@ def menu() -> dict:
             gameState["phyStrength"] = 7
             gameState["health"] = 20
             gameState["stamina"] = 10
+            gameState["mana"]=7
+            gameState["maxMana"]=7
             gameState["maxStamina"] = 10
             gameState["class"] = "knight"
 
         elif choix == "2":
-            gameState["inventory"].append("Wooden Stick")
             gameState["magicStrength"] = 10
             gameState["health"] = 12
             gameState["mana"]=10
             gameState["maxMana"]=10
+            gameState["stamina"] = 10
+            gameState["maxStamina"] = 10
             gameState["class"] = "wizard"
 
 
         elif choix == "3":
-            gameState["inventory"].append("Wooden Bow")
             gameState["phyStrength"] = 7
             gameState["health"] = 20
             gameState["mana"]=6
@@ -73,7 +75,6 @@ def menu() -> dict:
             gameState["maxStamina"] = 8
             gameState["staminaRegen"] = 1
             gameState["class"] = "archer"
-
 
         else:
             display("Invalid choice.")
