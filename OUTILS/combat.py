@@ -195,6 +195,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         bool: True for a victory, False for a defeat.
     """    
     res: bool = False
+    startingXP: int = gameState["XP"]
     enemiesStr = ""
     for enemy in enemies:
         if enemiesStr != "":
@@ -212,10 +213,20 @@ def combat(gameState: dict, enemies: list) -> bool:
     if gameState["health"] > 0:
         res = True
         display(f"You won the combat against {enemiesStr}.")
-        gameState["stamina"] += round(gameState["maxStamina"]/10) + 3
+        earnedXP: int = gameState["XP"] - startingXP
+        printText(f"You gained {earnedXP} XP.\n")
+
+        newLevel: int = getLevel(gameState["XP"]) #handle levelUp
+        if res and newLevel > gameState["level"]:
+            levelUp(gameState, newLevel)
+            printText(f"Wowzers! You have reached level {newLevel}. Your health has been restored.\n")
+
+        gameState["stamina"] += round(gameState["maxStamina"]/10) + 3 #regens stamina anyways
+        gameState["mana"] += round(gameState["maxMana"]/10) + 3        
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-    
+        if gameState["mana"] > gameState["mana"]:
+            gameState["mana"] = gameState["mana"]
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         

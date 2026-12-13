@@ -8,11 +8,11 @@ def page19(gameState: dict) -> int:
     print("1 - End   2 - Spare")
     choice: str = input("> ")
 
-    if choice==1:
+    if choice=="1":
         print("You throw your weapon at him. A pool emerges as you leave him.")
         #set flag endedKnight to true 
         res = 20
-    elif choice==2:
+    elif choice=="2":
         print("You decide to leave him as is. He has already endured enough as it is.")
         #set flag endedKnight to false 
         res = 20

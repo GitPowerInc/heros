@@ -11,7 +11,7 @@ def page18(gameState: dict) -> int:
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
-        res = 18
+        res = 19
     elif not hasWon:
         res=-1
 
