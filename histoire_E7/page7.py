@@ -4,7 +4,7 @@ def page7(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     display("As you advance through the cave, you stumble upon a small-looking chest.")
-    null:int=getAnswer("Press any key to open.")
+    display("Press any key to open.")
 
     if gameState["class"]=="knight":
         gameState["inventory"].append("Wooden Sword")

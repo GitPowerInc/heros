@@ -13,11 +13,10 @@ def printText(text:str)->None:
     for char in text:
         print(char, end="", flush=True)
         sleep(pacing)
-        if pacing>0:
-            if char=="." or char=="!" or char=="?": # add pauses after punctuation
-                sleep(6*speed)
-            elif char=="," or char==";":
-                sleep(3*speed)
+        if char=="." or char=="!" or char=="?": # add pauses after punctuation
+            sleep(6*speed)
+        elif char=="," or char==";":
+            sleep(3*speed)
 
 def display(text:str)->None:
     """Prints a text by printing its letters one by one and waits for the user to press enter to continue.
@@ -35,6 +34,14 @@ def pause() -> None:
     input()
 
 def getAnswer(text: str) -> str:
+    """Asks something to the user and return the answer.
+
+    Args:
+        text (str): The question printed.
+
+    Returns:
+        str: The user input.
+    """    
     
     printText(text+"\n")
     sleep(20*speed)
@@ -52,12 +59,13 @@ def getChoices(choiceList:list,outputs:list)->int:
         int: The index of the choice the user made.
     """    
     res:int=-1 #int from the start = good practice for handling specific cases
-    while res == -1:    
-        strChoices:str=""
-        for i in range(len(choiceList)):
-            if i != 0:
-                strChoices += "     "
-            strChoices += str(i+1) + " - " + str(choiceList[i])
+    strChoices:str=""
+    for i in range(len(choiceList)):
+        if i != 0:
+            strChoices += "     "
+        strChoices += str(i+1) + " - " + str(choiceList[i])
+
+    while res == -1:
         userChoice = getAnswer(strChoices)
         
         for i in range(len(choiceList)):

@@ -1,10 +1,10 @@
-from OUTILS.enemy import enemyDict
+from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
 from OUTILS.display import *
 
 def page9(gameState: dict) -> int:
     res: int = -2
-    enemyList = [enemyDict["goblin"]["common"].copy()]
+    enemyList = [enemy_dict["goblin"]["common"].copy()]
 
     display("You enter the next room and see a mini goblin. Both you and the goblin immediately prepare to fight.")
     
