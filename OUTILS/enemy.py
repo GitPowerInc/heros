@@ -44,7 +44,7 @@ enemy_dict = {
             "phyDefense": 3,
             "magicDefense": 1,
             "dodge": 0.05,
-            "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "Hit", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"goblin's tooth","amount":1.5}],
             "specialAbilities": []
@@ -74,7 +74,7 @@ enemy_dict = {
             "phyDefense": 1,
             "magicDefense": 3,
             "dodge": 0.05,
-            "attacks": [{"name": "TBD", "power": 3, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "FUCK", "power": 3, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
@@ -88,7 +88,7 @@ enemy_dict = {
             "phyDefense": 5,
             "magicDefense": 5,
             "dodge": 0.05,
-            "attacks": [{"name": "TBD", "power": 5, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "SHIT", "power": 5, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [],
             "specialAbilities": []
@@ -102,7 +102,7 @@ enemy_dict = {
             "phyDefense": 7,
             "magicDefense": 7,
             "dodge": 0.05,
-            "attacks": [{"name": "TBD", "power": 8, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "FUCKSHIT", "power": 8, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
@@ -116,7 +116,7 @@ enemy_dict = {
             "phyDefense": 9,
             "magicDefense": 9,
             "dodge": 0.05,
-            "attacks": [{"name": "TBD", "power": 10, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "FUCKSHIT", "power": 10, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name":"bone","amount":1.5}],
             "specialAbilities": []
@@ -232,7 +232,7 @@ enemy_dict = {
         },
         "witch": {
             "rare": {
-                "name": "Shadow",
+                "name": "Wicked Witch",
                 "health": 25,
                 "maxHealth": 25,
                 "phyStrength": 4,
