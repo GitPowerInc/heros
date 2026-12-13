@@ -146,7 +146,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                                 earnedXP:int = drop["amount"]
                                 if earnedXP > 0:
                                     gameState["XP"] += earnedXP
-                                    levelMessage:str = levels.hasLeveledUp(gameState, earnedXP)
+                                    levelMessage:str = hasLeveledUp(gameState, earnedXP)
                                     printText(enemy["name"] + ": " + levelMessage + "\n")
                             elif dropType == "gold":
                                 earnedGold:int = drop["amount"]
