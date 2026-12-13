@@ -16,25 +16,25 @@ def menu() -> dict:
     gameState: dict = {
         "name": name,
         "class": "",
+        "lastHit": 0,
+        "lastMissed": False,
+        "maxHealth": 1,
+        "maxStamina": 0,
+        "maxMana": 0,
+        "consumables": {"potions":dict(),"spells":dict()},
+        "maxStorage": 3,
         "level": 1,
         "XP": 0,
+        "health": 1,
+        "gold": 0,
         "phyStrength": 1,
         "magicStrength": 1, #multiplicator of each spell
         "phyDefense": 1,
         "magicDefense": 1,
         "dodge":0.05,
         "stamina": 0,
-        "maxStamina": 0,
         "mana": 0,
-        "maxMana": 0,
-        "health": 1,
-        "maxHealth": 1,
-        "lastHit": 0,
-        "lastMissed": False,
         "inventory": [],
-        "consumables": {"potions":dict(),"spells":dict()},
-        "maxStorage": 3,
-        "gold": 0,
         "unlockedAttacks": ["Cute Punch"]
     }
 
@@ -67,7 +67,7 @@ def menu() -> dict:
 
         elif choix == "3":
             gameState["phyStrength"] = 7
-            gameState["health"] = 20
+            gameState["health"] = 18
             gameState["mana"]=6
             gameState["maxMana"]=6
             gameState["manaRegen"] = 1
@@ -79,9 +79,10 @@ def menu() -> dict:
         else:
             display("Invalid choice.")
 
+    gameState["maxHealth"] = gameState["health"]
     #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :")
-    for name, val in list(gameState.items())[2:]:
+    for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     return gameState

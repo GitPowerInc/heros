@@ -14,18 +14,18 @@ def printText(text:str)->None:
         print(char, end="", flush=True)
         sleep(pacing)
         if char=="." or char=="!" or char=="?": # add pauses after punctuation
-            sleep(6*speed)
+            sleep(speed/3)
         elif char=="," or char==";":
-            sleep(3*speed)
+            sleep(speed/5)
 
-def display(text:str)->None:
+def display(text:str)->str:
     """Prints a text by printing its letters one by one and waits for the user to press enter to continue.
 
     Args:
         text (str): The text to be printed.
     """    
     printText(text)
-    pause()
+    return pause()
 
 def pause() -> None:
     """Makes a pause where the user need to press enter.

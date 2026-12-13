@@ -3,6 +3,7 @@ from OUTILS.item import items
 from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
+from OUTILS.levels import *
 
 """
 Fonctions annexes pour les combats.
@@ -112,7 +113,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
     if atkName == "Regen mana/stamina":
         regen(gameState)
     else:
-        attack = attacks[attackName]
+        attack = attacks[atkName]
         targets:list = chooseEnemies(attack["nb_targets"],enemies,atkName)
         
         if attack["kind"]=="phy":
@@ -137,15 +138,30 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
 
                 printText(f"You deal {damage} damage to {enemy["name"]} with {atkName}.\n")
                 if enemy["health"] <= 0:
-                    for item in enemy["drop"]:
-
-                        nbItemDropped = item["amount"].__floor__()
-                        if item["amount"]-item["amount"].__floor__()>random():
-                            nbItemDropped += 1
-                        changeAmountConsumables(gameState, item["name"], nbItemDropped)
-                        
-                        printText(f"You got {nbItemDropped} {item["name"]} from {enemy["name"]}.\n")
-                    enemies.pop(i)
+                    for drop in enemy["drop"]:
+                        dropType:str = drop.get("type", "item")
+                        dropChance:float = drop.get("chance", 1.0)
+                        if dropChance >= 1.0 or random() < dropChance:
+                            if dropType == "xp":
+                                earnedXP:int = drop["amount"]
+                                if earnedXP > 0:
+                                    gameState["XP"] += earnedXP
+                                    levelMessage:str = hasLeveledUp(gameState, earnedXP)
+                                    printText(enemy["name"] + ": " + levelMessage + "\n")
+                            elif dropType == "gold":
+                                earnedGold:int = drop["amount"]
+                                if earnedGold > 0:
+                                    gameState["gold"] += earnedGold
+                                    printText(f"You found {earnedGold} gold from {enemy['name']}.\n")
+                            else:
+                                itemName:str = drop["name"]
+                                itemAmount:float = drop["amount"]
+                                nbItemDropped:int = itemAmount.__floor__()
+                                if itemAmount - itemAmount.__floor__() > random():
+                                    nbItemDropped += 1
+                                if nbItemDropped > 0:
+                                    changeAmountConsumables(gameState, itemName, nbItemDropped)
+                                    printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
 
@@ -158,10 +174,10 @@ def enemyTurn(gameState:dict, enemy:dict):
         if attack["kind"] == "phy":
             damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
         elif attack["kind"] == "magic":
-            damage = single_damage(enemy["phyStrength"], gameState["phyDefense"], attack["power"])
+            damage = single_damage(enemy["magicStrength"], gameState["magicDefense"], attack["power"])
         else:
             print("Issue: attack kind is neither phy nor magic.")
-        gameState["health"] -= damage
+        realDmg:int = appliedDmg(gameState, damage)
         printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
     else:
         printText("You dodged your opponent's attack.\n")
@@ -179,6 +195,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         bool: True for a victory, False for a defeat.
     """    
     res: bool = False
+    startingXP: int = gameState["XP"]
     enemiesStr = ""
     for enemy in enemies:
         if enemiesStr != "":
@@ -196,10 +213,20 @@ def combat(gameState: dict, enemies: list) -> bool:
     if gameState["health"] > 0:
         res = True
         display(f"You won the combat against {enemiesStr}.")
-        gameState["stamina"] += round(gameState["maxStamina"]/10) + 3
+        earnedXP: int = gameState["XP"] - startingXP
+        printText(f"You gained {earnedXP} XP.\n")
+
+        newLevel: int = getLevel(gameState["XP"]) #handle levelUp
+        if res and hasLeveledUp(gameState, newLevel):
+            levelUp(gameState, newLevel)
+            printText(f"Wowzers! You have reached level {newLevel}. Your health has been restored.\n")
+
+        gameState["stamina"] += round(gameState["maxStamina"]/10) + 3 #regens stamina anyways
+        gameState["mana"] += round(gameState["maxMana"]/10) + 3        
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-    
+        if gameState["mana"] > gameState["mana"]:
+            gameState["mana"] = gameState["mana"]
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         
