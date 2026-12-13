@@ -361,7 +361,7 @@ enemy_dict = {
             },
         },
             "boss": {
-            "rare": {
+            "legendary": {
                 "name": "BIG THIEF AUTO",
                 "health": 200,
                 "maxHealth": 200,
