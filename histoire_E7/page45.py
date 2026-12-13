@@ -8,6 +8,6 @@ def page45(gameState: dict) -> int:
     display("???: You are getting closer...")
 
     display("Progress: 8/9")
-    combat(gameState, [enemy_dict["slime"]["rare"]]*5)
+    combat(gameState, [enemy_dict["jellyCube"]["rare"]]*5)
     
     return res

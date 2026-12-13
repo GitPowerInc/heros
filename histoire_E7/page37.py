@@ -2,8 +2,8 @@ from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
 from OUTILS.display import *
 
-def page35(gameState: dict) -> int:
-    res: int = 35               # par défaut : cas non prévu
+def page37(gameState: dict) -> int:
+    res: int = 37               # par défaut : cas non prévu
 
     display("You find yourself in a huge room with many paths. One of them looks sinister, and another one needs a special key. Which one will you choose?")
     i=getChoices(["Go back to shop","Carry on and go down the rabbit-hole of a mini-dungeon", "Advance towards the locked door"]["","Have fun, or not.","..."])
