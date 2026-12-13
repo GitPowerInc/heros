@@ -8,12 +8,15 @@ def page7(gameState: dict) -> int:
 
     if gameState["class"]=="knight":
         gameState["inventory"].append("Wooden Sword")
+        gameState["unlockedAttacks"] = ["Sword Attack"]
         res = 8
     elif gameState["class"]=="wizard":
         gameState["inventory"].append("Wooden Stick")
+        gameState["unlockedAttacks"] = ["Stick Attack"]
         res = 8
     elif gameState["class"]=="archer":
         gameState["inventory"].append("Wooden Bow")
+        gameState["unlockedAttacks"] = ["Bow Attack"]
         res = 8
     else:
         print("Invalid choice.")
