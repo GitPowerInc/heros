@@ -217,7 +217,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         printText(f"You gained {earnedXP} XP.\n")
 
         newLevel: int = getLevel(gameState["XP"]) #handle levelUp
-        if res and newLevel > gameState["level"]:
+        if res and hasLeveledUp(gameState, newLevel):
             levelUp(gameState, newLevel)
             printText(f"Wowzers! You have reached level {newLevel}. Your health has been restored.\n")
 

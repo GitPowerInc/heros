@@ -91,12 +91,11 @@ def xpNeeded(level:int)->int: #uh, gets required xp to required
     return res
 #asks for amount of XP and then returns 
 
-def hasLeveledUp(gameState, earnedXP):
-    if newLevel > currentLevel:
-        #gameState["skillPoints"]+= newLevel-currentLevel
-        return f"You have leveled up! You are now at level {newLevel}"
-    else:
-        return f"You have gained {earnedXP}"
+def hasLeveledUp(gameState:dict, newLevel:int)->bool: #checks if has leveld up
+    res:bool = False
+    if newLevel>gameState["level"]:
+        res = True
+    return res
 
 def levelUp(gameState:dict, newLevel:int)->None:
     currentLevel=gameState["level"]
