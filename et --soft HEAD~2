@@ -1,0 +1,5 @@
+[33m8347a6d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mpages[m[33m, [m[1;31morigin/pages[m[33m)[m remove temp pages
+[33m6bcfd67[m Fixed all combat pages to follow a valid combat implementation
+[33m107950e[m Merge branch 'main' into pages
+[33md8ec528[m fixed rarity errors leading to calling non-existing enemies
+[33m38ae3ad[m Merge pull request #23 from GitPowerInc:pages
