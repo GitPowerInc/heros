@@ -113,7 +113,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
     if atkName == "Regen mana/stamina":
         regen(gameState)
     else:
-        attack = attacks[attackName]
+        attack = attacks[atkName]
         targets:list = chooseEnemies(attack["nb_targets"],enemies,atkName)
         
         if attack["kind"]=="phy":
