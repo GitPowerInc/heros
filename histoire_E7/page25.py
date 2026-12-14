@@ -8,7 +8,7 @@ def page25(gameState: dict) -> int:
     display("Well, anyway. The now-visible-squandering-squirrel slowly fades away, leaving only a sparkly trail in its place. A sign of luck, perhaps.")
 
     gameState["magicDefense"]+=15
-    gameState["dodge"]+=10
+    gameState["dodge"]+=0.1
 
     display(f"You gain 10 dodge points and 15 magic defense.")
     display("Time to get back on track!")

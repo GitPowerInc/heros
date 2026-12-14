@@ -4,14 +4,18 @@ from OUTILS.display import *
 
 def page26(gameState: dict) -> int:
     res: int = 27                  # par défaut : cas non prévu
+    enemyList = [enemy_dict["shadow"]["legendary"].copy()]
 
     display("Time to shine!")
-    combat(gameState, [enemy_dict["shadow"]["legendary"]])
 
-    display("Congratulations, you have angered the Dev Gods!")
-    display("You are now cursed with Rabies.")
+    hasWon:bool = combat(gameState, enemyList)
+    if hasWon:
+        display("Congratulations, you have angered the Dev Gods!")
+        display("You are now cursed with Rabies.")
 
-    gameState["maxHealth"]-=8
-    gameState["health"]-=8
+        gameState["maxHealth"]-=8
+        gameState["health"]-=8
+    elif not hasWon:
+        res=-1
 
     return res

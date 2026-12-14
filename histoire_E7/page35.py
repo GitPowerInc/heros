@@ -3,10 +3,16 @@ from OUTILS.combat import combat
 from OUTILS.display import *
 
 def page35(gameState: dict) -> int:
-    res: int = 35               # par défaut : cas non prévu
+    res: int = 36                  # par défaut : cas non prévu
+    enemyList = [enemy_dict["cloaker"]["rare"].copy()]
 
-    display("You encounter a wild bear. Oh man, what is it even doing here?")
+    display("It really is dark out here...")
+    display("AH, A CLOAKER!!")
 
-    combat(gameState, [enemy_dict["bear"]["rare"]])
-    
+    hasWon:bool = combat(gameState, enemyList)
+    if hasWon:
+        res = 35
+    elif not hasWon:
+        res=-1
+
     return res

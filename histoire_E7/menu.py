@@ -16,26 +16,26 @@ def menu() -> dict:
     gameState: dict = {
         "name": name,
         "class": "",
-        "level": 1,
-        "XP": 0,
-        "phyStrength": 1,
-        "magicStrength": 1, #multiplicator of each spell
-        "phyDefense": 1,
-        "magicDefense": 1,
-        "dodge":0.05,
-        "stamina": 0,
-        "maxStamina": 0,
-        "mana": 0,
-        "maxMana": 0,
-        "health": 1,
-        "maxHealth": 1,
         "lastHit": 0,
         "lastMissed": False,
-        "inventory": [],
+        "maxHealth": 1,
+        "maxStamina": 0,
+        "maxMana": 0,
         "consumables": {"potions":dict(),"spells":dict()},
         "maxStorage": 3,
+        "level": 1,
+        "XP": 0,
+        "health": 1,
         "gold": 0,
-        "unlockedAttacks": ["Sword Attack"]
+        "phyStrength": 1,
+        "magicStrength": 1, #multiplicator of each spell
+        "phyDefense": 0,
+        "magicDefense": 0,
+        "dodge":0.05,
+        "stamina": 0,
+        "mana": 0,
+        "inventory": [],
+        "unlockedAttacks": ["Cute Punch"]
     }
 
     printText("Pick your class : ")
@@ -50,22 +50,24 @@ def menu() -> dict:
             gameState["phyStrength"] = 7
             gameState["health"] = 20
             gameState["stamina"] = 10
+            gameState["mana"]=7
+            gameState["maxMana"]=7
             gameState["maxStamina"] = 10
             gameState["class"] = "knight"
 
         elif choix == "2":
-            gameState["inventory"].append("Wooden Stick")
             gameState["magicStrength"] = 10
             gameState["health"] = 12
             gameState["mana"]=10
             gameState["maxMana"]=10
+            gameState["stamina"] = 10
+            gameState["maxStamina"] = 10
             gameState["class"] = "wizard"
 
 
         elif choix == "3":
-            gameState["inventory"].append("Wooden Bow")
             gameState["phyStrength"] = 7
-            gameState["health"] = 20
+            gameState["health"] = 18
             gameState["mana"]=6
             gameState["maxMana"]=6
             gameState["manaRegen"] = 1
@@ -74,13 +76,13 @@ def menu() -> dict:
             gameState["staminaRegen"] = 1
             gameState["class"] = "archer"
 
-
         else:
             display("Invalid choice.")
 
+    gameState["maxHealth"] = gameState["health"]
     #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :")
-    for name, val in list(gameState.items())[2:]:
+    for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     return gameState
