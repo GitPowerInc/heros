@@ -1,7 +1,7 @@
 from OUTILS.display import *
 
 def page20(gameState: dict) -> int:
-    res: int = -2                  # par défaut : cas non prévu
+    res: int = 21                 # par défaut : cas non prévu
 
     display(f"Dungeon Master: Ah, {gameState["name"]}, you're still alive!")
     getChoices(["Well, duh","Right..."],["",""])
