@@ -38,66 +38,65 @@ def hasIgnored(attack:dict, ignored:str)->bool:
 
 def chooseAttack(gameState:dict)->str:
     res:str = ""
-    res:str = ""
     availableAttacks = []
     outputs = []
-    for atkName in gameState["unlockedAttacks"]:
+    for atkName in gameState["unlockedAttacks"]: 
         availableAttacks += [atkName]
         outputs += ["You chose " + atkName]
-    availableAttacks += ["Regen mana/stamina"]
+    availableAttacks += ["Regen mana/stamina"] 
     outputs += ["You chose to regen mana or stamina"]
 
     while res == "":
-        printText("Choose an attack:\n")
+        printText("Choose an attack:\n") 
         i = getChoices(availableAttacks,outputs)
 
-        atkName = availableAttacks[i]
+        atkName = availableAttacks[i] 
         if atkName != availableAttacks[-1]:
             attack = attacks[atkName]
             stamina = gameState["stamina"]
             mana = gameState["mana"]
-            cost = attack["cost"]
+            cost = attack["cost"] 
 
-            if attack["kind"] == "phy":
+            if attack["kind"] == "phy": 
                 if cost > stamina:
                     printText("You cannot use this attack because you don't have enough stamina. You can get some with the last option.\n")
                 else:
-                    gameState["stamina"] -= cost
+                    gameState["stamina"] -= cost 
                     res = atkName
 
-            elif attack["kind"] == "magic":
-                if cost > mana:
+            elif attack["kind"] == "magic": 
+                if cost > mana: 
                     printText("You cannot use this attack because you don't have enough mana. You can get some with the last option.\n")
-                else:
+                else: 
                     gameState["mana"] -= cost
                     res = atkName
-        elif atkName == availableAttacks[-1]:
+        elif atkName == availableAttacks[-1]: 
             res = atkName
 
     return res
                 
-def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions.
-    res:list=[]
+def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions. -- fixed
+    res:list=[] 
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {atkName}. Here is the list of enemies:\n"
     for i in range(len(enemies)):
         enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     \n"
-    printText(enemyChoicesStr)
+    printText(enemyChoicesStr) 
     
     while len(res) < len(enemies) and len(res) < nb_targets:
         lastInput:str = input("> ")
         isCorrectInput:bool = False
-        
+         
         for i in range(len(enemies)):
-            if lastInput == str(i+1):
+            if lastInput == str(i+1): 
                 isCorrectInput = True
-                if i not in res:
+                if i not in res: 
                     res.append(i)
-                else:
-                    res.remove(i)
-        
+                else: 
+                    res.remove(i) 
+         
         if not isCorrectInput:
-            display("Invalid choice.")
-            printText(enemyChoicesStr)
+            display("Invalid choice.") 
+            printText(enemyChoicesStr) 
 
     return res
 
@@ -141,17 +140,17 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                     for drop in enemy["drop"]:
                         dropType:str = drop.get("type", "item")
                         dropChance:float = drop.get("chance", 1.0)
-                        if dropChance >= 1.0 or random() < dropChance:
-                            if dropType == "xp":
-                                earnedXP:int = drop["amount"]
-                                if earnedXP > 0:
-                                    gameState["XP"] += earnedXP
-                                    printText(f"You earned {earnedXP} XP from {enemy['name']}.\n")
-                            elif dropType == "gold":
+                        if dropChance >= 1.0 or random()<dropChance:
+                            if dropType=="xp":
+                                earnedXP:int=drop["amount"]
+                                if earnedXP>0:
+                                    gameState["XP"]+=earnedXP
+                                    printText(f"{enemy['name']} dropped {earnedXP}.\n")
+                            elif dropType=="gold":
                                 earnedGold:int = drop["amount"]
-                                if earnedGold > 0:
-                                    gameState["gold"] += earnedGold
-                                    printText(f"You earned {earnedGold} gold from {enemy['name']}.\n")
+                                if earnedGold>0:
+                                    gameState["gold"]+=earnedGold
+                                    printText(f"{enemy['name']} dropped {earnedGold} gold.\n")
                             else:
                                 itemName:str = drop["name"]
                                 itemAmount:float = drop["amount"]
@@ -168,7 +167,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
 
 def enemyTurn(gameState:dict, enemy:dict):
     #to do
-    attackIndex = 0
+    attackIndex = randint(0,len(enemy["attacks"]))-1 #tentative
     attack = enemy["attacks"][attackIndex]
     if not hasDodged(gameState):
         if attack["kind"] == "phy":
@@ -224,8 +223,8 @@ def combat(gameState: dict, enemies: list) -> bool:
         gameState["mana"] += round(gameState["maxMana"]/10) + 3        
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-        if gameState["mana"] > gameState["mana"]:
-            gameState["mana"] = gameState["mana"]
+        if gameState["maxMana"] > gameState["mana"]:
+            gameState["mana"] = gameState["maxMana"]
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         

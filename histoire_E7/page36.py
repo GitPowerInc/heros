@@ -26,6 +26,6 @@ def page36(gameState: dict) -> int:
         gameState["unlockedAttacks"].append("Mighty Punch")
         display("You have unlocked a special attack!")
     
-    gameState["Inventory"].append("Leather Jacket") #add Bulletproof vest
+    gameState["inventory"].append("Leather Jacket") #add Bulletproof vest
     display("You have found a Leather Jacket!")    
     return res
