@@ -168,7 +168,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
 
 def enemyTurn(gameState:dict, enemy:dict):
     #to do
-    attackIndex = 0
+    attackIndex = round(randint(len(enemy["attacks"]))-0.5)
     attack = enemy["attacks"][attackIndex]
     if not hasDodged(gameState):
         if attack["kind"] == "phy":
