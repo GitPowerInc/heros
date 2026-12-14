@@ -34,8 +34,10 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
         res = 1
     return res
 
+
 def hasIgnored(attack:dict, ignored:str)->bool:
     return ignored in attack.get("ignore", [])
+
 
 def chooseAttack(gameState:dict)->str:
     res:str = ""
@@ -44,8 +46,8 @@ def chooseAttack(gameState:dict)->str:
     for atkName in gameState["unlockedAttacks"]: 
         availableAttacks += [atkName]
         outputs += ["You chose " + atkName]
-    availableAttacks += ["Regen mana/stamina"] 
-    outputs += ["You chose to regen mana or stamina"]
+    availableAttacks += ["I changed my mind"]
+    outputs += [""]
 
     while res == "":
         printText("Choose an attack:\n") 
@@ -71,7 +73,7 @@ def chooseAttack(gameState:dict)->str:
                 else: 
                     gameState["mana"] -= cost
                     res = atkName
-        elif atkName == availableAttacks[-1]: 
+        else:
             res = atkName
 
     return res
@@ -102,17 +104,21 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
     return res
 
 
-def playerTurn(gameState: dict, enemies: list[dict])->None:
-    """Manages one turn of a fight
+def playerAttack(gameState: dict, enemies: list[dict])->None:
+    """Manages one turn of attacking of a fight
 
     Args:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
+    
+    Returns:
+        bool: True if the player attacked, False otherwise.
     """    
     atkName:str = chooseAttack(gameState)
-    if atkName == "Regen mana/stamina":
-        regen(gameState)
+    if atkName == "I changed my mind":
+        res = False
     else:
+        res = True
         attack = attacks[atkName]
         targets:list = chooseEnemies(attack["nb_targets"],enemies,atkName)
         
@@ -164,6 +170,151 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                     enemies.remove(enemy)
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
+    return res
+    
+    
+
+
+def playerScroll(gameState:dict, enemies:list):
+    scrollNames = []
+    for scroll in list(gameState["consumables"]["scrolls"].keys()):
+        scrollNames.append(scroll["name"])
+    scrollNames.append("I changed my mind")
+    printText("What scroll do you want to use?\n")
+    i = getChoices(scrollNames,len(scrollNames)*[""])
+    if i == len(scrollNames) -1:
+        res = False
+    else:
+        chosenScrollName = scrollNames[i]
+        chosenScroll = gameState["consumables"]["scrolls"][chosenScrollName]
+        if list(chosenPotion["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
+            healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
+            printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
+
+        elif list(chosenPotion["use"].keys)[0] == "mana":
+            earnedMana = appliedHealing(gameState, chosenPotion["use"]["health"])
+            printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
+
+        else:
+            print("Warning: effect not implemented (from playerScroll)")
+        res = True
+    return res
+
+
+def playerPotion(gameState:dict, enemies:list):
+    potionNames = []
+    for potion in list(gameState["consumables"]["potions"].keys()):
+        potionNames.append(potion["name"])
+    potionNames.append("I changed my mind")
+    printText("What potion do you want to use?\n")
+    i = getChoices(potionNames,len(potionNames)*[""])
+    if i == len(potionNames) -1:
+        res = False
+    else:
+        chosenPotionName = potionNames[i]
+        chosenPotion = gameState["consumables"]["potions"][chosenPotionName]
+        if list(chosenPotion["use"].keys)[0] == "health":
+            healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
+            printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
+
+        elif list(chosenPotion["use"].keys)[0] == "mana":
+            earnedMana = appliedHealing(gameState, chosenPotion["use"]["health"])
+            printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
+
+        else:
+            print("Warning: effect not implemented (from playerPotion)")
+        res = True
+    return res
+
+
+
+def changeEquipment(gameState:dict):
+    i = -1
+    hasFinished:bool = False
+    while not hasFinished:
+        equippableItems = []
+        if i == -1:
+            printText("Here is what is currently equipped:\n")
+            printText(f"Weapon: {gameState["equipped"]["weapon"]["name"]}\n")
+            printText(f"Armor: {gameState["equipped"]["armor"]["name"]}\n")
+            printText(f"Amulet: {gameState["equipped"]["amulet"]["name"]}\n")
+            printText("What do you want to change?\n")
+            i = getChoices(["My weapon", "My armor", "My amulet", "I'm done!"], [""]*4)
+        
+        if i == 0:
+
+            for item in gameState["inventory"]:
+                if item["slot"] == "weapon":
+                    if gameState["class"] == "knight" and item["name"] in ["Wooden Sword", "Iron Sword", "Steel Sword", "Silver Blade", "Lucky Sword"]:
+                        equippableItems.append(item)
+                    elif gameState["class"] == "wizard" and item["name"] in ["Wooden Stick", "Oat Staff", "Crystal Staff", "Runed Staff", "Recursive Staff"]:
+                        equippableItems.append(item)
+                    elif gameState["class"] == "archer" and item["name"] in ["Wooden Bow", "Recurve Bow", "Long Bow", "Windforce Bow", "Heartseeker"]:
+                        equippableItems.append(item)
+        
+        elif i == 1:
+            for item in gameState["inventory"]:
+                if item["slot"] == "armor":
+                    equippableItems.append(item)
+
+        elif i == 2:
+            for item in gameState["inventory"]:
+                if item["slot"] == "amulet":
+                    equippableItems.append(item)
+        
+        elif i == 3:
+            hasFinished = True
+
+        if not hasFinished:
+            if len(equippableItems)>0:
+                printText(f"What do you want to replace your current {equippableItems[0]["slot"]} with?\n")
+                equippableItemNames = []
+                for item in equippableItems:
+                    equippableItemNames.append(item["name"])
+                    outputs.append("You equipped " + item["name"])
+                equippableItemNames.append("I changed my mind.")
+                outputs.append("")
+                userChoice = getChoices(equippableItemNames, outputs)
+
+                if userChoice != len(equippableItems):
+                    chosenItem = equippableItems[userChoice]
+                    formerItem = gameState["equipped"][chosenItem["slot"]]
+                    gameState["equipped"][chosenItem["slot"]] = chosenItem
+                    gameState["inventory"].remove(chosenItem)
+                    if formerItem["name"] != None:
+                        gameState["inventory"].append(formerItem)
+
+                i = -1
+            else:
+                printText(f"You don't have any {["weapon","armor","amulet"][i]} you can equip.\n")
+                i = -1
+                    
+
+def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
+    optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
+    if gameState["consumables"]["scrolls"] == dict():
+        optionList.remove("Read a scroll")
+    if gameState["consumables"]["potions"] == dict():
+        optionList.remove("Use a potion")
+    hasDoneSomething = False
+    while not hasDoneSomething:
+        i = getChoices(optionList, len(optionList)*[""])
+        chosenOption = optionList[i]
+        if chosenOption == "Attack":
+            hasDoneSomething = playerAttack(gameState, enemies)
+        elif chosenOption == "Regen mana/stamina":
+            regen(gameState)
+            hasDoneSomething = True
+        elif chosenOption == "Use a potion":
+            hasDoneSomething = playerPotion(gameState, enemies)
+        elif chosenOption == "Read a scroll":
+            hasDoneSomething = playerScroll(gameState, enemies)
+        elif chosenOption == "Change equipment":
+            changeEquipment(gameState)
+            hasDoneSomething = not firstTurn
+        else:
+            print("Warning: that choice is not supported (from playerTurn)")
+            
 
 
 def enemyTurn(gameState:dict, enemy:dict):
@@ -195,17 +346,20 @@ def combat(gameState: dict, enemies: list) -> bool:
         bool: True for a victory, False for a defeat.
     """    
     res: bool = False
+    firstTurn:bool = True
     startingXP: int = gameState["XP"]
     enemiesStr = ""
     for enemy in enemies:
         if enemiesStr != "":
             enemiesStr += ", "
         enemiesStr += enemy["name"]
-    
+
     display(f"You start to fight {enemiesStr}.")
+    display("You can change your equipment without using your turn for the first turn.")
     
     while len(enemies) > 0 and gameState["health"] > 0:
-        playerTurn(gameState,enemies)
+        playerTurn(gameState,enemies, firstTurn)
+        firstTurn:bool = False
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:
                 enemyTurn(gameState, enemy)
@@ -232,6 +386,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         
     return res
 
+
 def hasDodged(target:dict)->bool:
     """returns True/false"""
     res:bool=False
@@ -240,6 +395,7 @@ def hasDodged(target:dict)->bool:
     target["lastHit"] = 0
     target["lastMissed"] = res
     return res
+
 
 def appliedDmg(target:dict, amount:int)->int:
     applied:int = amount
@@ -252,7 +408,29 @@ def appliedDmg(target:dict, amount:int)->int:
     target["lastMissed"] = False #used to print dodge in ascii
     return applied
 
+
+def appliedHealing(target:dict, amount:int)->int:
+    healthBefore = target["health"]
+    target["health"] +=  amount
+    if target["health"] > target["maxHealth"]:
+        target["health"] = target["maxHealth"]
+    return target["health"] - healthBefore
+
+
+def appliedManaGain(target:dict, amount:int)->int:
+    manaBefore = target["mana"]
+    target["mana"] +=  amount
+    if target["mana"] > target["maxMana"]:
+        target["mana"] = target["maxMana"]
+    return target["mana"] - manaBefore
+
+
 def regen(gameState:dict):
+    """Regens mana or stamina (depending on the class) if the user chose to use their turn for this.
+
+    Args:
+        gameState (dict): The game state.
+    """    
     if gameState["class"] == "knight":
         staminaGain:int = round(gameState["maxStamina"]/4)+1
         gameState["stamina"] += staminaGain
