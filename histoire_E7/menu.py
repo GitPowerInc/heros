@@ -29,8 +29,8 @@ def menu() -> dict:
         "gold": 0,
         "phyStrength": 1,
         "magicStrength": 1, #multiplicator of each spell
-        "phyDefense": 1,
-        "magicDefense": 1,
+        "phyDefense": 0,
+        "magicDefense": 0,
         "dodge":0.05,
         "stamina": 0,
         "mana": 0,
