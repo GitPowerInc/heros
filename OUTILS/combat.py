@@ -131,7 +131,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                 if hasIgnored(attack,"defense"):
                     defense = 0
                 damage = single_damage(atkStrength, defense, attack["damage"])
-                if attack["kind"]=="phy" and "baseImmune" in enemy["specialAbilities"] and not hasIgnored(attack,"Armored"):
+                if attack["kind"]=="phy" and "baseImmune" in enemy["specialAbilities"] and not hasIgnored(attack,"baseImmune"):
                     damage = 0
                 enemy["health"] -= damage
 
