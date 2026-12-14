@@ -146,13 +146,12 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                                 earnedXP:int = drop["amount"]
                                 if earnedXP > 0:
                                     gameState["XP"] += earnedXP
-                                    levelMessage:str = hasLeveledUp(gameState, earnedXP)
-                                    printText(enemy["name"] + ": " + levelMessage + "\n")
+                                    printText(f"You earned {earnedXP} XP from {enemy['name']}.\n")
                             elif dropType == "gold":
                                 earnedGold:int = drop["amount"]
                                 if earnedGold > 0:
                                     gameState["gold"] += earnedGold
-                                    printText(f"You found {earnedGold} gold from {enemy['name']}.\n")
+                                    printText(f"You earned {earnedGold} gold from {enemy['name']}.\n")
                             else:
                                 itemName:str = drop["name"]
                                 itemAmount:float = drop["amount"]
@@ -162,6 +161,7 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                                 if nbItemDropped > 0:
                                     changeAmountConsumables(gameState, itemName, nbItemDropped)
                                     printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
+                    enemies.remove(enemy)
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
 
@@ -213,9 +213,8 @@ def combat(gameState: dict, enemies: list) -> bool:
     if gameState["health"] > 0:
         res = True
         display(f"You won the combat against {enemiesStr}.")
-        earnedXP: int = gameState["XP"] - startingXP
-        printText(f"You gained {earnedXP} XP.\n")
-
+        totalXP: int = gameState["XP"] - startingXP
+        printText(f"You gained a total of {totalXP} XP.\n")
         newLevel: int = getLevel(gameState["XP"]) #handle levelUp
         if res and hasLeveledUp(gameState, newLevel):
             levelUp(gameState, newLevel)
