@@ -35,7 +35,8 @@ def menu() -> dict:
         "stamina": 0,
         "mana": 0,
         "inventory": [],
-        "unlockedAttacks": ["Cute Punch"]
+        "unlockedAttacks": ["Cute Punch"],
+        "equipped": {"weapon":{"name":None}, "armor":{"name":None},"amulet":{"name":None}}
     }
 
     printText("Pick your class : ")
