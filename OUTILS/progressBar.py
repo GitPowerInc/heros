@@ -11,8 +11,8 @@ stats:list=["health", "mana", "stamina", "XP"]
 colors:dict={
     "health": "\033[31m",  #red
     "mana": "\033[35m",  #purple
-    "stamina": "\033[34m",  #blue
-    "XP": "\033[33m",  #yellow
+    "stamina": "\033[33m",  #blue
+    "XP": "\033[34m",  #yellow
 }
 
 def getProg(stat:str,gameState: dict) -> list:
@@ -44,7 +44,7 @@ def bar(stat:str,gameState: dict) -> str:
     if stat=="XP":
         if levels.getLevel(gameState["XP"])==levels.maxLevel:
             nbPlus=barLength
-    nbPlus=max(0,min(barLength, nbPlus))
+    nbPlus=max(0,min(barLength,nbPlus))
     nbMinus:int = barLength-nbPlus
     res:str = colors[stat] + "[" + filled*nbPlus + empty*nbMinus + "]"
     res+=defaultColor
@@ -59,3 +59,11 @@ def showBars(gameState: dict) -> None:
                 numbers="max"
             numbers += "   level " + str(gameState["level"])
         print(" "*8 + bar(stat, gameState) + " " + numbers)
+
+def xpBar(gameState: dict) -> str:
+    prog:list = getProg("XP", gameState)
+    numbers:str = str(prog[0]) + "/" + str(prog[1])
+    if prog[1]==0:
+        numbers="max"
+    res:str = bar("XP",gameState) + " " + numbers + "   level " + str(gameState["level"])
+    return res
