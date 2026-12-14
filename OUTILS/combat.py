@@ -170,6 +170,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                     enemies.remove(enemy)
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
+    return res
     
     
 
@@ -228,19 +229,77 @@ def playerPotion(gameState:dict, enemies:list):
 
 
 def changeEquipment(gameState:dict):
-    
+    i = -1
+    hasFinished:bool = False
+    while not hasFinished:
+        equippableItems = []
+        if i == -1:
+            printText("Here is what is currently equipped:\n")
+            printText(f"Weapon: {gameState["equipped"]["weapon"]["name"]}\n")
+            printText(f"Armor: {gameState["equipped"]["armor"]["name"]}\n")
+            printText(f"Amulet: {gameState["equipped"]["amulet"]["name"]}\n")
+            printText("What do you want to change?\n")
+            i = getChoices(["My weapon", "My armor", "My amulet", "I'm done!"], [""]*4)
+        
+        if i == 0:
 
+            for item in gameState["inventory"]:
+                if item["slot"] == "weapon":
+                    if gameState["class"] == "knight" and item["name"] in ["Wooden Sword", "Iron Sword", "Steel Sword", "Silver Blade", "Lucky Sword"]:
+                        equippableItems.append(item)
+                    elif gameState["class"] == "wizard" and item["name"] in ["Wooden Stick", "Oat Staff", "Crystal Staff", "Runed Staff", "Recursive Staff"]:
+                        equippableItems.append(item)
+                    elif gameState["class"] == "archer" and item["name"] in ["Wooden Bow", "Recurve Bow", "Long Bow", "Windforce Bow", "Heartseeker"]:
+                        equippableItems.append(item)
+        
+        elif i == 1:
+            for item in gameState["inventory"]:
+                if item["slot"] == "armor":
+                    equippableItems.append(item)
+
+        elif i == 2:
+            for item in gameState["inventory"]:
+                if item["slot"] == "amulet":
+                    equippableItems.append(item)
+        
+        elif i == 3:
+            hasFinished = True
+
+        if not hasFinished:
+            if len(equippableItems)>0:
+                printText(f"What do you want to replace your current {equippableItems[0]["slot"]} with?\n")
+                equippableItemNames = []
+                for item in equippableItems:
+                    equippableItemNames.append(item["name"])
+                    outputs.append("You equipped " + item["name"])
+                equippableItemNames.append("I changed my mind.")
+                outputs.append("")
+                userChoice = getChoices(equippableItemNames, outputs)
+
+                if userChoice != len(equippableItems):
+                    chosenItem = equippableItems[userChoice]
+                    formerItem = gameState["equipped"][chosenItem["slot"]]
+                    gameState["equipped"][chosenItem["slot"]] = chosenItem
+                    gameState["inventory"].remove(chosenItem)
+                    if formerItem["name"] != None:
+                        gameState["inventory"].append(formerItem)
+
+                i = -1
+            else:
+                printText(f"You don't have any {["weapon","armor","amulet"][i]} you can equip.\n")
+                i = -1
+                    
 
 def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
     optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
+    if gameState["consumables"]["scrolls"] == dict():
+        optionList.remove("Read a scroll")
     if gameState["consumables"]["potions"] == dict():
-        optionList.remove("Support spell")
-    if gameState["consumables"]["potions"] == dict():
-        optionList.remove("Use a consumable")
-    i = getChoices(optionList, len(optionList)*[""])
-    chosenOption = optionList[i]
+        optionList.remove("Use a potion")
     hasDoneSomething = False
     while not hasDoneSomething:
+        i = getChoices(optionList, len(optionList)*[""])
+        chosenOption = optionList[i]
         if chosenOption == "Attack":
             hasDoneSomething = playerAttack(gameState, enemies)
         elif chosenOption == "Regen mana/stamina":
