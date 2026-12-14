@@ -7,7 +7,7 @@ def page16(gameState: dict) -> int:
     null:int=getAnswer("Press any key to open.")
 
     gameState["gold"]+=25
-    gameState["Silver Armor"]
+    gameState["inventory"].append("Silver Armor")
     
     display(f"You found 25 coins. You now have {gameState["gold"]} gold.")
     display(f"You found a Silver Armor! Your current inventory looks like this: {gameState["inventory"]}")
