@@ -141,17 +141,17 @@ def playerTurn(gameState: dict, enemies: list[dict])->None:
                     for drop in enemy["drop"]:
                         dropType:str = drop.get("type", "item")
                         dropChance:float = drop.get("chance", 1.0)
-                        if dropChance >= 1.0 or random() < dropChance:
-                            if dropType == "xp":
-                                earnedXP:int = drop["amount"]
-                                if earnedXP > 0:
-                                    gameState["XP"] += earnedXP
-                                    printText(f"You earned {earnedXP} XP from {enemy['name']}.\n")
-                            elif dropType == "gold":
+                        if dropChance >= 1.0 or random()<dropChance:
+                            if dropType=="xp":
+                                earnedXP:int=drop["amount"]
+                                if earnedXP>0:
+                                    gameState["XP"]+=earnedXP
+                                    printText(f"{enemy['name']} dropped {earnedXP}.\n")
+                            elif dropType=="gold":
                                 earnedGold:int = drop["amount"]
-                                if earnedGold > 0:
-                                    gameState["gold"] += earnedGold
-                                    printText(f"You earned {earnedGold} gold from {enemy['name']}.\n")
+                                if earnedGold>0:
+                                    gameState["gold"]+=earnedGold
+                                    printText(f"{enemy['name']} dropped {earnedGold} gold.\n")
                             else:
                                 itemName:str = drop["name"]
                                 itemAmount:float = drop["amount"]

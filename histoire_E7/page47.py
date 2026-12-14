@@ -8,13 +8,13 @@ def page47(gameState: dict) -> int:
     display("???: Well, that's awkard. A shop was supposed to be here, but it looks like you have been catfished.")
     display("???: Here, take these so I won't end you right away.")
 
-    gameState["Inventory"].append("Mighty Armor") #add Bulletproof vest
+    gameState["inventory"].append("Mighty Armor") #add Bulletproof vest
     display("You have found a Mighty Armor!")
     
     gameState["unlockedAttacks"].append("Super-Duper Mega Attack")
     display("You have unlocked Super-Duper Mega attack!")
 
-    gameState["Inventory"].append("Lucky Sword") #add Bulletproof vest
+    gameState["inventory"].append("Lucky Sword") #add Bulletproof vest
     display("You have found a Lucky Sword!")
     
     return res
