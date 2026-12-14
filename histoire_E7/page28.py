@@ -30,7 +30,7 @@ def page28(gameState: dict) -> int:
 
 
     else:
-        print("Warning: unexpected choice value at page 28.")
+        display("Warning: unexpected choice value at page 28.")
         res=31
     
     return res
