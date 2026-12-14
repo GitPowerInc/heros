@@ -1,7 +1,7 @@
 maxLevel:int = 20
 
 #this is the XP that is needed to reach the next lvl! 
-xpThresholds:list[int] = [0, 30, 60, 75, 105, 181, 267, 363, 469, 585, 711, 847, 993, 1149, 1315, 1491, 1677, 1873, 2079, 2295]
+xpThresholds:list[int] = [0, 30, 60, 105, 161, 220, 287, 363, 469, 585, 711, 847, 993, 1149, 1315, 1491, 1677, 1873, 2079, 2295]
 
 #list of tuples, each containing their corresponding lvl's: maxHealth, maxStamina, maxMana, phyStrength, magicStrength. AI Slop btw
 levelStats:dict = {
@@ -113,5 +113,6 @@ def levelUp(gameState:dict, newLevel:int)->None:
 
         gameState["level"] = newLevel
         gameState["health"] = gameState["maxHealth"]
+        gameState["XP"] = 0 #either this or 
         
 
