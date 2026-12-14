@@ -21,7 +21,7 @@ def menu() -> dict:
         "maxHealth": 1,
         "maxStamina": 0,
         "maxMana": 0,
-        "consumables": {"potions":dict(),"spells":dict()},
+        "consumables": {"potions":dict(),"scrolls":dict()},
         "maxStorage": 3,
         "level": 1,
         "XP": 0,
