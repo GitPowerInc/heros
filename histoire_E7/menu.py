@@ -1,6 +1,8 @@
 from OUTILS.display import *
 from random import randint, random, sample
 from time import *
+from OUTILS.progressBar import showBars
+from ASCII.ascii_heroes import character
 
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
@@ -83,7 +85,9 @@ def menu() -> dict:
     gameState["maxHealth"] = gameState["health"]
     #gameState["class"] = class[int(choix)-1]
 
-    display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :")
+    display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :") #add ascii and showBars maybe with a full on cool scene when you discover your player
     for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
+    character(gameState)
+    showBars(gameState)
     return gameState
