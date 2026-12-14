@@ -4,6 +4,7 @@ from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
+from OUTILS.progressBar import xpBar
 
 """
 Fonctions annexes pour les combats.
@@ -225,6 +226,7 @@ def combat(gameState: dict, enemies: list) -> bool:
             gameState["stamina"] = gameState["maxStamina"]
         if gameState["maxMana"] > gameState["mana"]:
             gameState["mana"] = gameState["maxMana"]
+        printText(f"{xpBar(gameState)}\n")
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         
