@@ -10,7 +10,7 @@ def page28(gameState: dict) -> int:
     #todo: ascii_painting()
     
     display("Would you like to stay in the room for a bit longer, or leave now?")
-    i=getChoices(["Stay, of course. Loving the AI slop today.","I'm outta here."])
+    i=getChoices(["Stay, of course. Loving the AI slop today.","I'm outta here."],["",""])
 
     if i==0:
         display("Looks like you've entered a loop!")
@@ -18,7 +18,7 @@ def page28(gameState: dict) -> int:
     elif i==1:
         display("Sane choice.")
         display("Now, how about some gambling?")
-        j=getChoices(["Gimme some of that, please and thank you.","Meh, I'd rather pass."]["Of course. Here are two doors: Left or Right?","..."])
+        j=getChoices(["Gimme some of that, please and thank you.","Meh, I'd rather pass."],["Of course. Here are two doors: Left or Right?","..."])
         if j==0:
             k=getChoices(["Left.","Right."],["Ohohoho, look who just got lucky!","HAHA, you lost."])
             if k==0:
