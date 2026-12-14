@@ -75,7 +75,7 @@ def chooseAttack(gameState:dict)->str:
 
     return res
                 
-def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions.
+def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions. -- fixed
     res:list=[] 
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {atkName}. Here is the list of enemies:\n"
     for i in range(len(enemies)):
