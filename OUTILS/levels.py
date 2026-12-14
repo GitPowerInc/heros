@@ -113,6 +113,6 @@ def levelUp(gameState:dict, newLevel:int)->None:
 
         gameState["level"] = newLevel
         gameState["health"] = gameState["maxHealth"]
-        gameState["XP"] = 0 #either this or 
+        #gameState["XP"] = 0 #either this or 
         
 

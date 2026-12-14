@@ -38,33 +38,34 @@ baseCapacity: int = 3
 items: dict = {
 # ------------------------------------------------------------------ weapons
     "sword": {
-        "common": {"name": "Wooden Sword", "price": 12, "slot": "weapon", "spellAtk": 12},
-        "uncommon": {"name": "Iron Sword", "price": 30, "slot": "weapon", "spellAtk": 14},
-        "rare": {"name": "Steel Sword", "price": 72, "slot": "weapon", "spellAtk": 17},
-        "epic": {"name": "Silver Blade", "price": 168, "slot": "weapon", "spellAtk": 21},
-        "legendary": {"name": "Lucky Sword", "price": 360, "slot": "weapon", "spellAtk": 25},
+        "common": {"name": "Wooden Sword", "price": 12, "slot": "weapon", "spellAtk": 2},
+        "uncommon": {"name": "Iron Sword", "price": 30, "slot": "weapon", "spellAtk": 4},
+        "rare": {"name": "Steel Sword", "price": 72, "slot": "weapon", "spellAtk": 6},
+        "epic": {"name": "Silver Blade", "price": 168, "slot": "weapon", "spellAtk": 9},
+        "legendary": {"name": "Lucky Sword", "price": 360, "slot": "weapon", "spellAtk": 12},
     },
     "bow": {
-        "common": {"name": "Wooden Bow", "price": 14, "slot": "weapon", "spellAtk": 12},
-        "uncommon": {"name": "Recurve Bow", "price": 35, "slot": "weapon", "spellAtk": 14},
-        "rare": {"name": "Long Bow", "price": 84, "slot": "weapon", "spellAtk": 17},
-        "epic": {"name": "Windforce Bow", "price": 196, "slot": "weapon", "spellAtk": 21},
-        "legendary": {"name": "Heartseeker", "price": 420, "slot": "weapon", "spellAtk": 25},
+        "common": {"name": "Wooden Bow", "price": 14, "slot": "weapon", "spellAtk": 2},
+        "uncommon": {"name": "Recurve Bow", "price": 35, "slot": "weapon", "spellAtk": 4},
+        "rare": {"name": "Long Bow", "price": 84, "slot": "weapon", "spellAtk": 6},
+        "epic": {"name": "Windforce Bow", "price": 196, "slot": "weapon", "spellAtk": 9},
+        "legendary": {"name": "Heartseeker", "price": 420, "slot": "weapon", "spellAtk": 12},
     },
     "staff": {
-        "common": {"name": "Wooden Stick", "price": 12, "slot": "weapon", "spellAtk": 11, "maxMana": 10},
-        "uncommon": {"name": "Oat Staff", "price": 30, "slot": "weapon", "spellAtk": 13, "maxMana": 20},
-        "rare": {"name": "Crystal Staff", "price": 72, "slot": "weapon", "spellAtk": 16, "maxMana": 35},
-        "epic": {"name": "Runed Staff", "price": 168, "slot": "weapon", "spellAtk": 20, "maxMana": 55},
-        "legendary": {"name": "Recursive Staff", "price": 360, "slot": "weapon", "spellAtk": 24, "maxMana": 80},
+        "common": {"name": "Wooden Stick", "price": 12, "slot": "weapon", "spellAtk": 2, "maxMana": 10},
+        "uncommon": {"name": "Oat Staff", "price": 30, "slot": "weapon", "spellAtk": 4, "maxMana": 20},
+        "rare": {"name": "Crystal Staff", "price": 72, "slot": "weapon", "spellAtk": 6, "maxMana": 35},
+        "epic": {"name": "Runed Staff", "price": 168, "slot": "weapon", "spellAtk": 9, "maxMana": 55},
+        "legendary": {"name": "Recursive Staff", "price": 360, "slot": "weapon", "spellAtk": 12, "maxMana": 80},
     },
-# ------------------------------------------------------------------- armour
+# ------------------------------------------------------------------- armor
     "armor": {
         "common": {"name": "Leather Jacket", "price": 14, "slot": "armor", "phyDefense": 2},
+        "uncommon": {"name": "Silver Armor", "price": 35, "slot": "armor", "phyDefense": 4},
         "uncommon": {"name": "Bulletproof Vest", "price": 35, "slot": "armor", "phyDefense": 4},
-        "rare": {"name": "Scale Armor", "price": 84, "slot": "armor", "phyDefense": 7},
-        "epic": {"name": "Plate Armor", "price": 196, "slot": "armor", "phyDefense": 12},
-        "legendary": {"name": "Dragonhide Armor", "price": 420, "slot": "armor", "phyDefense": 18},
+        "rare": {"name": "Serpent Armor", "price": 84, "slot": "armor", "phyDefense": 7},
+        "epic": {"name": "Gaga Armor", "price": 196, "slot": "armor", "phyDefense": 12},
+        "legendary": {"name": "Bedrock Armor", "price": 420, "slot": "armor", "phyDefense": 18},
     },
     "amulet": {
         "common": {"name": "Copper Amulet", "price": 16, "slot": "amulet", "magicDefense": 2, "maxMana": 10},
@@ -89,17 +90,19 @@ items: dict = {
         "legendary": {"name": "Star Draught", "price": 240, "use": {"mana": 100}},
     },
 # -------------------------------------------------------------------- starting gear (given, not sold)
-    "woodenSword": {"common": {"name": "Wooden Sword", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the knight's first blade"}},
-    "woodenStick": {"common": {"name": "Wooden Stick", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the wizard's first focus"}},
-    "woodenBow": {"common": {"name": "Wooden Bow", "price": 0, "slot": "weapon", "spellAtk": 10, "desc": "the archer's first bow"}},
+    "woodenSword": {"common": {"name": "Wooden Sword", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the knight's first blade"}},
+    "woodenStick": {"common": {"name": "Wooden Stick", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the wizard's first focus"}},
+    "woodenBow": {"common": {"name": "Wooden Bow", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the archer's first bow"}},
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
     "antidote": {"common": {"name": "Antidote", "price": 8, "use": {"clear": "poisoned"}, "desc": "clears poison"}},
     "silverKey": {"common": {"name": "Silver Key", "price": 60, "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
     "divingSuit": {"common": {"name": "Diving Suit", "price": 90, "phyDefense": 5, "desc": "lets you dive in the lake"}},
     "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 35, "use": {"air": 1}, "desc": "one dive's worth of air"}},
-    "harpoon": {"common": {"name": "Harpoon", "price": 40, "slot": "weapon", "spellAtk": 16, "desc": "hurts the lake fish badly"}},
-    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 28, "desc": "found in the secret room (81)"}},
+    "harpoon": {"common": {"name": "Harpoon", "price": 40, "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
+    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "found in the secret room (81)"}},
     "monsterFang": {"common": {"name": "Monster Fang", "price": 8, "desc": "a trophy, sell it"}},
     "jelly": {"common": {"name": "Jelly", "price": 2, "desc": "a trophy, sell it"}},
     "pirateChili": {"common": {"name": "Pirate Chili", "price": 50, "desc": "the pirate's trophy"}},
 }
+
+

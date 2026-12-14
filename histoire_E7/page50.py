@@ -7,7 +7,7 @@ def page50(gameState: dict) -> int:
 
     getAnswer("What a great day, you stumbled upon a chest! Press any key to open.")
 
-    gameState["Inventory"].append("Lucky Sword") #add Bulletproof vest
+    gameState["inventory"].append("Lucky Sword") #add Bulletproof vest
     display("You have found a Lucky Sword!")
     
     return res

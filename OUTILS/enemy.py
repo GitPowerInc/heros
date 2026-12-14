@@ -21,8 +21,8 @@ enemy_dict = {
         },
         "rare": {
             "name": "Sticky Slime",
-            "health": 45,
-            "maxHealth": 45,
+            "health": 46,
+            "maxHealth": 46,
             "phyStrength": 7,
             "magicStrength": 0,
             "phyDefense": 0,
@@ -37,8 +37,8 @@ enemy_dict = {
     "goblin": {
         "common": {
             "name": "Mini goblin",
-            "health": 8,
-            "maxHealth": 8,
+            "health": 10,
+            "maxHealth": 10,
             "phyStrength": 10,
             "magicStrength": 4,
             "phyDefense": 3,
@@ -51,14 +51,14 @@ enemy_dict = {
         },
         "rare": {
             "name": "Golden goblin",
-            "health": 50,
-            "maxHealth": 50,
-            "phyStrength": 0,
+            "health": 39,
+            "maxHealth": 39,
+            "phyStrength": 10,
             "magicStrength": 0,
             "phyDefense": 0,
             "magicDefense": 1,
             "dodge": 0.1,
-            "attacks": [{"name": "Snort", "power": 0, "kind": "phy", "cost": {}}],
+            "attacks": [{"name": "Snort", "power": 8, "kind": "phy", "cost": {}}],
             "sprite": None,
             "drop": [{"name": "goblin's tooth", "amount": 1.5}, {"type": "xp", "amount": 25, "chance": 1.0}, {"type": "gold", "amount": 50, "chance": 1.0}],
             "specialAbilities": []
@@ -67,8 +67,8 @@ enemy_dict = {
     "skeleton": {
         "common": {
             "name": "Baby skeleton",
-            "health": 8,
-            "maxHealth": 8,
+            "health": 10,
+            "maxHealth": 10,
             "phyStrength": 5,
             "magicStrength": 6,
             "phyDefense": 1,
@@ -95,8 +95,8 @@ enemy_dict = {
         },
         "rare": {
             "name": "Ugly skeleton",
-            "health": 15,
-            "maxHealth": 15,
+            "health": 22,
+            "maxHealth": 22,
             "phyStrength": 15,
             "magicStrength": 0,
             "phyDefense": 7,
@@ -109,8 +109,8 @@ enemy_dict = {
         },
         "medium-rare": {
             "name": "Uglier skeleton",
-            "health": 80,
-            "maxHealth": 80,
+            "health": 49,
+            "maxHealth": 49,
             "phyStrength": 20,
             "magicStrength": 0,
             "phyDefense": 9,
@@ -125,8 +125,8 @@ enemy_dict = {
         "weak_plant": {
             "uncommon": {
                 "name": "Evil Plant",
-                "health": 10,
-                "maxHealth": 10,
+                "health": 12,
+                "maxHealth": 12,
                 "phyStrength": 7,
                 "magicStrength": 5,
                 "phyDefense": 0,
@@ -141,8 +141,8 @@ enemy_dict = {
         "plant": {
             "uncommon": {
                 "name": "Evil Plant",
-                "health": 12,
-                "maxHealth": 12,
+                "health": 14,
+                "maxHealth": 14,
                 "phyStrength": 4,
                 "magicStrength": 3,
                 "phyDefense": 0,
@@ -157,8 +157,8 @@ enemy_dict = {
         "zombie": {
             "common": {
                 "name": "Zombie",
-                "health": 6,
-                "maxHealth": 6,
+                "health": 9,
+                "maxHealth": 9,
                 "phyStrength": 3,
                 "magicStrength": 1,
                 "phyDefense": 0,
@@ -171,8 +171,8 @@ enemy_dict = {
             },
             "rare": {
                 "name": "Scary Zombie",
-                "health": 45,
-                "maxHealth": 45,
+                "health": 44,
+                "maxHealth": 44,
                 "phyStrength": 8,
                 "magicStrength": 0,
                 "phyDefense": 0,
@@ -187,8 +187,8 @@ enemy_dict = {
         "knight": {
             "rare": {
                 "name": "Corrupted Knight",
-                "health": 20,
-                "maxHealth": 20,
+                "health": 54,
+                "maxHealth": 54,
                 "phyStrength": 6,
                 "magicStrength": 0,
                 "phyDefense": 5,
@@ -201,10 +201,10 @@ enemy_dict = {
             },
             "epic": {
                 "name": "Dark Knight",
-                "health": 180,
-                "maxHealth": 180,
-                "phyStrength": 40,
-                "magicStrength": 0,
+                "health": 350,
+                "maxHealth": 350,
+                "phyStrength": 25,
+                "magicStrength": 30,
                 "phyDefense": 30,
                 "magicDefense": 30,
                 "dodge": 0,
@@ -220,7 +220,7 @@ enemy_dict = {
                 "health": 5,
                 "maxHealth": 5,
                 "phyStrength": 10,
-                "magicStrength": 50,
+                "magicStrength": 25,
                 "phyDefense": 5,
                 "magicDefense": 5,
                 "dodge": 0,
@@ -233,8 +233,8 @@ enemy_dict = {
         "witch": {
             "rare": {
                 "name": "Wicked Witch",
-                "health": 40,
-                "maxHealth": 40,
+                "health": 65,
+                "maxHealth": 65,
                 "phyStrength": 5,
                 "magicStrength": 15,
                 "phyDefense": 0,
@@ -249,8 +249,8 @@ enemy_dict = {
         "bear": {
             "rare": {
                 "name": "Wild bear",
-                "health": 40,
-                "maxHealth": 40,
+                "health": 112,
+                "maxHealth": 112,
                 "phyStrength": 20,
                 "magicStrength": 0,
                 "phyDefense": 7,
@@ -265,8 +265,8 @@ enemy_dict = {
         "cloaker": {
             "rare": {
                 "name": "The Cloaker",
-                "health": 40,
-                "maxHealth": 40,
+                "health": 94,
+                "maxHealth": 94,
                 "phyStrength": 20,
                 "magicStrength": 0,
                 "phyDefense": 7,
@@ -281,10 +281,10 @@ enemy_dict = {
         "ninja": {
             "epic": {
                 "name": "Mini-Ninja",
-                "health": 100,
-                "maxHealth": 100,
+                "health": 52,
+                "maxHealth": 52,
                 "phyStrength": 20,
-                "magicStrength": 0,
+                "magicStrength": 12,
                 "phyDefense": 7,
                 "magicDefense": 10,
                 "dodge": 0.5,
@@ -297,10 +297,10 @@ enemy_dict = {
         "pirate": {
             "epic": {
                 "name": "Pirate",
-                "health": 200,
-                "maxHealth": 200,
+                "health": 293,
+                "maxHealth": 293,
                 "phyStrength": 30,
-                "magicStrength": 0,
+                "magicStrength": 16,
                 "phyDefense": 5,
                 "magicDefense": 20,
                 "dodge": 0.1,
@@ -313,10 +313,10 @@ enemy_dict = {
         "ghost": {
             "epic": {
                 "name": "Ghosty",
-                "health": 100,
-                "maxHealth": 100,
+                "health": 51,
+                "maxHealth": 51,
                 "phyStrength": 0,
-                "magicStrength": 25,
+                "magicStrength": 14,
                 "phyDefense": 1000,
                 "magicDefense": 10,
                 "dodge": 0.5,
@@ -329,10 +329,10 @@ enemy_dict = {
         "undead": {
             "epic": {
                 "name": "Undead",
-                "health": 100,
-                "maxHealth": 100,
+                "health": 51,
+                "maxHealth": 51,
                 "phyStrength": 17,
-                "magicStrength": 0,
+                "magicStrength": 14,
                 "phyDefense": 1000,
                 "magicDefense": 10,
                 "dodge": 0.5,
@@ -346,8 +346,8 @@ enemy_dict = {
         "dummy": {
             "rare": {
                 "name": "Dummy",
-                "health": 100,
-                "maxHealth": 100,
+                "health": 255,
+                "maxHealth": 255,
                 "phyStrength": 0,
                 "magicStrength": 0,
                 "phyDefense": 0,
@@ -363,8 +363,8 @@ enemy_dict = {
             "boss": {
             "legendary": {
                 "name": "BIG THIEF AUTO",
-                "health": 480,
-                "maxHealth": 480,
+                "health": 597,
+                "maxHealth": 597,
                 "phyStrength": 80,
                 "magicStrength": 60,
                 "phyDefense": 30,
