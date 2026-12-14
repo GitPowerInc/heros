@@ -10,7 +10,7 @@ def page45(gameState: dict) -> int:
 
     display("Progress: 8/9")
 
-    for i in range(5):
+    for i in range(4):
         enemyList.append(enemy_dict["jellycube"]["rare"].copy())
 
     hasWon:bool = combat(gameState, enemyList)
