@@ -224,8 +224,8 @@ def combat(gameState: dict, enemies: list) -> bool:
         gameState["mana"] += round(gameState["maxMana"]/10) + 3        
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-        if gameState["mana"] > gameState["mana"]:
-            gameState["mana"] = gameState["mana"]
+        if gameState["maxMana"] > gameState["mana"]:
+            gameState["mana"] = gameState["maxMana"]
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         
