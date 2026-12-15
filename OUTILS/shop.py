@@ -200,7 +200,18 @@ def getItemChoice(gameState:dict, itemList:list)->str:
                 res = (item["name"],1)
 
         if item["amount"] > 1:
-            amountBought = int(getAnswer(f"There are {item["amount"]} {item["name"]} for sale. How many do you want to buy?"))
+            correctInput = False
+            while not correctInput:
+                amountBought = getAnswer(f"There are {item["amount"]} {item["name"]} for sale. How many do you want to buy?")
+                if amountBought.isdigit():
+                    amountBought = int(amountBought)
+                    if amountBought > 0 and amountBought <= item["amount"]:
+                        correctInput = True
+                    else:
+                        display(f"Please enter a number between 1 and {item["amount"]}.")
+                else:
+                    display("Please enter an integer.")
+            
             if item["price"] * amountBought > gameState["gold"]:
                 display(f"You cannot afford to buy {amountBought} {item["name"]}. You need {item["price"]*amountBought-gameState["gold"]} more gold.")
                 res = ""
