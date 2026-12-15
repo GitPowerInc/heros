@@ -176,7 +176,6 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                                 earnedXP:int=drop["amount"]
                                 if earnedXP>0:
                                     gameState["XP"]+=earnedXP
-                                    printText(f"{enemy['name']} dropped {earnedXP}.\n")
                             elif dropType=="gold":
                                 earnedGold:int = drop["amount"]
                                 if earnedGold>0:
