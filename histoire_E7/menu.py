@@ -90,5 +90,5 @@ def menu() -> dict:
     for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     character(gameState)
-    showBars(gameState,0,True)
+    showBars(gameState,0,False)
     return gameState

@@ -68,6 +68,8 @@ def showBar(gameState:dict, stat:str="XP", spaces:int=0, horizontal:bool=True) -
     if stat=="XP":
         if prog[1]==0:
             numbers="max"
+        if not horizontal:
+            numbers = padding(numbers,5)
         numbers += "   level " + str(gameState["level"])
     else:
         if not horizontal:
@@ -77,6 +79,6 @@ def showBar(gameState:dict, stat:str="XP", spaces:int=0, horizontal:bool=True) -
 
 def showBars(gameState:dict, spaces:int=0, horizontal:bool=True) -> None:
     for stat in stats:
-        if stat!="XP":
+        if stat!="XP" or horizontal==False:
             showBar(gameState,stat,spaces,horizontal)
     print()
