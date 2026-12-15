@@ -58,6 +58,8 @@ def showBars(gameState: dict) -> None:
             if prog[1]==0:
                 numbers="max"
             numbers += "   level " + str(gameState["level"])
+        else:
+            numbers+="\t " + str(stat)
         print(" "*8 + bar(stat, gameState) + " " + numbers)
 
 def xpBar(gameState: dict) -> str:
