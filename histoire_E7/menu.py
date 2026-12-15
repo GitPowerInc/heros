@@ -32,6 +32,7 @@ def menu() -> dict:
         "mana": 0,
         "equipped": {"weapon":None, "armor":None,"amulet":None},
         "ally": None,
+        "hasSpared": False,
         "phyStrength": 1,
         "magicStrength": 1, #multiplicator of each spell
         "phyDefense": 0,

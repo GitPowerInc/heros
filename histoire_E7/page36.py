@@ -14,8 +14,8 @@ def page36(gameState: dict) -> int:
         gameState["unlockedAttacks"].append("Flamethrower")
         display("You have unlocked magic attacks!")
     elif gameState["class"]=="wizard":
-        gameState["phyStrength"]+=20
-        gameState["phyDefense"]+=20
+        gameState["phyStrength"]+=20        
+        gameState["phyDefense"]+=20 
         gameState["unlockedAttacks"].append("Mighty Punch")
         display("You have unlocked physical attacks!")
     else:
