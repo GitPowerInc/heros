@@ -76,23 +76,19 @@ items: dict = {
     },
 # ------------------------------------------------------------------- consumables
     "healthPotion": {
-        "common": {"name": "Small Potion", "price": 8, "use": {"health": 20}},
-        "uncommon": {"name": "Potion", "price": 20, "use": {"health": 40}},
-        "rare": {"name": "Greater Potion", "price": 48, "use": {"health": 70}},
-        "epic": {"name": "Elixir", "price": 112, "use": {"health": 120}},
-        "legendary": {"name": "Phoenix Tear", "price": 240, "use": {"health": 200}},
+        "common": {"name": "Small Potion", "price": 8, "kind":"potion", "use": {"health": 20}},
+        "uncommon": {"name": "Potion", "price": 20, "kind":"potion", "use": {"health": 40}},
+        "rare": {"name": "Greater Potion", "price": 48, "kind":"potion", "use": {"health": 70}},
+        "epic": {"name": "Elixir", "price": 112, "kind":"potion", "use": {"health": 120}},
+        "legendary": {"name": "Phoenix Tear", "price": 240, "kind":"potion", "use": {"health": 200}},
     },
     "manaPotion": {
-        "common": {"name": "Small Mana Potion", "price": 8, "use": {"mana": 10}},
-        "uncommon": {"name": "Mana Potion", "price": 20, "use": {"mana": 20}},
-        "rare": {"name": "Greater Mana Potion", "price": 48, "use": {"mana": 35}},
-        "epic": {"name": "Arcane Elixir", "price": 112, "use": {"mana": 60}},
-        "legendary": {"name": "Star Draught", "price": 240, "use": {"mana": 100}},
+        "common": {"name": "Small Mana Potion", "price": 8, "kind":"potion", "use": {"mana": 10}},
+        "uncommon": {"name": "Mana Potion", "price": 20, "kind":"potion", "use": {"mana": 20}},
+        "rare": {"name": "Greater Mana Potion", "price": 48, "kind":"potion", "use": {"mana": 35}},
+        "epic": {"name": "Arcane Elixir", "price": 112, "kind":"potion", "use": {"mana": 60}},
+        "legendary": {"name": "Star Draught", "price": 240, "kind":"potion", "use": {"mana": 100}},
     },
-# -------------------------------------------------------------------- starting gear (given, not sold)
-    "woodenSword": {"common": {"name": "Wooden Sword", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the knight's first blade"}},
-    "woodenStick": {"common": {"name": "Wooden Stick", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the wizard's first focus"}},
-    "woodenBow": {"common": {"name": "Wooden Bow", "price": 0, "slot": "weapon", "spellAtk": 2, "desc": "the archer's first bow"}},
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
     "antidote": {"common": {"name": "Antidote", "price": 8, "use": {"clear": "poisoned"}, "desc": "clears poison"}},
     "silverKey": {"common": {"name": "Silver Key", "price": 60, "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
@@ -100,9 +96,15 @@ items: dict = {
     "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 35, "use": {"air": 1}, "desc": "one dive's worth of air"}},
     "harpoon": {"common": {"name": "Harpoon", "price": 40, "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "found in the secret room (81)"}},
-    "monsterFang": {"common": {"name": "Monster Fang", "price": 8, "desc": "a trophy, sell it"}},
-    "jelly": {"common": {"name": "Jelly", "price": 2, "desc": "a trophy, sell it"}},
-    "pirateChili": {"common": {"name": "Pirate Chili", "price": 50, "desc": "the pirate's trophy"}},
+    "monsterFang": {"common": {"name": "Monster Fang", "price": 8, "kind":"enemy drop", "desc": "a trophy, sell it"}},
+    "jelly": {"common": {"name": "Jelly", "price": 2, "kind":"enemy drop", "desc": "a trophy, sell it"}},
+    "pirateChili": {"common": {"name": "Pirate Chili", "price": 50, "kind":"enemy drop", "desc": "the pirate's trophy"}},
 }
 
-
+def fetchItemFromName(name:str):
+    res = {}
+    for itemType in items:
+        for item in items[itemType]:
+            if items[itemType][item]["name"] == name:
+                res = items[itemType][item]
+    return res

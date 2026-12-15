@@ -9,7 +9,7 @@ shops: list = [
         "floor": 1,
         "slots": 3,
         "reserved": ["silverKey"],
-        "luck":[0.82, 0.15, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
+        "luck":[0, 0.97, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
         "pool": ["armor", "10healthPotion", "10manaPotion"],#"sword", "bow", "staff", 
     },
     {
@@ -17,7 +17,7 @@ shops: list = [
         "floor": 2,
         "slots": 3,
         "reserved": [],
-        "luck": [0.25, 0.6, 0.14, 0.01, 0],
+        "luck": [0, 0.75, 0.24, 0.01, 0],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
@@ -55,12 +55,13 @@ shops: list = [
 ]
 
 
-def changeAmountConsumables(gameState:dict,name:str,amount:int)->bool: # not satisfied with this function name, but I can't think of a better name.
+def changeAmountConsumables(gameState:dict,kind:str,name:str,amount:int)->bool: # not satisfied with this function name, but I can't think of a better name.
     """Change the amount of consumables in the inventory for consumables, and if the value is negative,
     it checks whether or not the operation is possible (you can't get a negative amount of consumables).
 
     Args:
         gameState (dict): The game state, where the inventory for consumables is.
+        kind (str): The consumable kind.
         name (str): The name of the consumable.
         amount (int): The amount of item to give (negative if you lose them)
 
@@ -68,16 +69,16 @@ def changeAmountConsumables(gameState:dict,name:str,amount:int)->bool: # not sat
         bool: Whether or not the operation was possible.
     """    
     res = True
-    if name not in list(gameState["consumables"].keys()):
+    if name not in gameState["consumables"][kind]:
         if amount < 0:
             res = False
         else:
-            gameState["consumables"][name] = amount
+            gameState["consumables"][kind][name] = amount
     else:
-        if (-amount) > gameState["consumables"][name]:
+        if (-amount) > gameState["consumables"][kind][name]:
             res = False
         else:
-            gameState["consumables"][name] += amount
+            gameState["consumables"][kind][name] += amount
     
     return res
         
@@ -125,9 +126,10 @@ def determineItems(shopIndex:int)->list:
             item = items[name2][list(items[name2].keys())[0]]
             price = item["price"]
             name = item["name"]
+            kind = item["kind"]
 
         
-        res.append({"name":name,"price":price, "amount": int(itemAmount), "is consumable":isConsumable})
+        res.append({"name":name,"price":price, "amount": int(itemAmount), "is consumable":isConsumable, "kind":kind})
         
     return res
 
@@ -231,7 +233,7 @@ def shop(gameState, i:int)->None:
 
         else:
             if chosenItem["is consumable"]:
-                changeAmountConsumables(gameState, chosenItemName, amountBought)
+                changeAmountConsumables(gameState, chosenItem["kind"], chosenItemName, amountBought)
                 printText(f"You bought {amountBought} {chosenItemName}\n")
             else:
                 gameState["inventory"].append(chosenItemName)
