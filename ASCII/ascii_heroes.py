@@ -7,8 +7,7 @@ def character(gameState:dict) -> None:
 | /_+_\ / /
 `/|__(\/ /_
 /.|/\| \X=^
-'_d  b ()
-    """)
+'_d  b ()""")
     elif gameState["class"]=="wizard":
         print(r"""
      __/\__
@@ -17,8 +16,7 @@ def character(gameState:dict) -> None:
  .'. \_()_/
   |   | . \
   |mrf| .  \
- .'. ,\_____'. 
- """)
+ .'. ,\_____'. """)
     else:
         print(r"""
        _/\~-.
@@ -27,8 +25,7 @@ def character(gameState:dict) -> None:
 <-+---)/_|\/
 ' \  / |_|.\
    `/ / | . \
-     d  b\_'.
-""")
+     d  b\_'. """)
     return None
 
 

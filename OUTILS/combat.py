@@ -4,7 +4,7 @@ from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
-from OUTILS.progressBar import xpBar
+from OUTILS.progressBar import *
 
 """
 Fonctions annexes pour les combats.
@@ -91,7 +91,7 @@ def chooseAttack(gameState:dict)->str:
     return res
                 
 def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions. -- fixed
-    """Allows to pick an enemy from possible choices.
+    """Allows to pick an enemy from possible choices while displaying each enemy's health.
 
     Args:
         nb_targets (int): How many targets are aimed by the attack.
@@ -103,8 +103,18 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
     """
     res:list=[] 
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {atkName}. Here is the list of enemies:\n"
+    nameCol:int = 0 #set specific column placements to avoid misalignment (prev version was buggy for long names so asked AI how to make smth dynamic basically)
+    healthCol:int = 0
+    for i in range(len(enemies)): #search for longest name from enemies
+        if len(enemies[i]["name"]) > nameCol:
+            nameCol = len(enemies[i]["name"])
+        health:str = str(enemies[i]["health"]) + "/" + str(enemies[i]["maxHealth"]) #tentative builds HP stat thingy
+        if len(health) > healthCol: #keeps farthest col (more spacing = more gud)
+            healthCol = len(health)
     for i in range(len(enemies)):
-        enemyChoicesStr += str(i+1) + " - " + enemies[i]["name"] + "     \n"
+        health:str = str(enemies[i]["health"]) + "/" + str(enemies[i]["maxHealth"]) #final build HP stat thingy
+        enemyChoicesStr += padding(str(i+1) + " - " + enemies[i]["name"], nameCol + 6) #1
+        enemyChoicesStr += "\033[2;32m" + padding("", healthCol - len(health)) + health + "\033[0m" + "\n"
     printText(enemyChoicesStr) 
     
     while len(res) < len(enemies) and len(res) < nb_targets:
@@ -176,7 +186,6 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                                 earnedXP:int=drop["amount"]
                                 if earnedXP>0:
                                     gameState["XP"]+=earnedXP
-                                    printText(f"{enemy['name']} dropped {earnedXP}.\n")
                             elif dropType=="gold":
                                 earnedGold:int = drop["amount"]
                                 if earnedGold>0:
@@ -387,6 +396,7 @@ def enemyTurn(gameState:dict, enemy:dict):
             print("Issue: attack kind is neither phy nor magic.")
         realDmg:int = appliedDmg(gameState, damage)
         printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
+        showBars(gameState,0)
     else:
         printText("You dodged your opponent's attack.\n")
 
@@ -395,7 +405,7 @@ def allyTurn(gameState:dict, enemies:dict):
     ally:dict = gameState["ally"]
     targetIndex:int = randint(0,len(enemies)-1)
     enemy:dict = enemies[targetIndex]
-    attack:dict = ally["attacks"][randint(0,len(ally["attacks"]-1))]
+    attack:dict = ally["attacks"][randint(0,len(ally["attacks"])-1)]
 
     if not hasDodged(gameState):
         if attack["kind"] == "phy":
@@ -456,9 +466,10 @@ def combat(gameState: dict, enemies: list) -> bool:
         gameState["mana"] += round(gameState["maxMana"]/10) + 3        
         if gameState["stamina"] > gameState["maxStamina"]:
             gameState["stamina"] = gameState["maxStamina"]
-        if gameState["maxMana"] > gameState["mana"]:
+        if gameState["mana"] > gameState["maxMana"]:
             gameState["mana"] = gameState["maxMana"]
-        printText(f"{xpBar(gameState)}\n")
+        showBar(gameState)
+        print()
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         

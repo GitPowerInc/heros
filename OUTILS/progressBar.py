@@ -1,4 +1,5 @@
 from OUTILS import levels
+from OUTILS.display import *
 # health, xp, hunger, stamina, mp
 
 #[+++++++++------] (red, blue, purple etc)
@@ -7,7 +8,7 @@ barLength:int=15
 filled:str="+"
 empty:str="-"
 defaultColor:str="\033[0m"
-stats:list=["health", "mana", "stamina", "XP"]
+stats:list=["health", "stamina", "mana", "XP"]
 colors:dict={
     "health": "\033[31m",  #red
     "mana": "\033[35m",  #purple
@@ -15,7 +16,7 @@ colors:dict={
     "XP": "\033[34m",  #yellow
 }
 
-def getProg(stat:str,gameState: dict) -> list:
+def getProg(stat:str,gameState:dict) -> list:
     """
     fetch min and max for the bar 
     """    
@@ -36,8 +37,8 @@ def getProg(stat:str,gameState: dict) -> list:
     res.append(top)
     return res
 
-def bar(stat:str,gameState: dict) -> str:
-    prog:list = getProg(stat, gameState)
+def bar(gameState:dict,stat:str) -> str:
+    prog:list = getProg(stat,gameState)
     nbPlus:int = 0
     if prog[1]>0:
         nbPlus=round(prog[0]/prog[1]*barLength)
@@ -50,22 +51,37 @@ def bar(stat:str,gameState: dict) -> str:
     res+=defaultColor
     return res
 
-def showBars(gameState: dict) -> None:
-    for stat in stats:
-        prog:list = getProg(stat, gameState)
-        numbers:str = str(prog[0]) + "/" + str(prog[1])
-        if stat=="XP":
-            if prog[1]==0:
-                numbers="max"
-            numbers += "   level " + str(gameState["level"])
-        else:
-            numbers+="\t " + str(stat)
-        print(" "*8 + bar(stat, gameState) + " " + numbers)
-
-def xpBar(gameState: dict) -> str:
-    prog:list = getProg("XP", gameState)
-    numbers:str = str(prog[0]) + "/" + str(prog[1])
-    if prog[1]==0:
-        numbers="max"
-    res:str = bar("XP",gameState) + " " + numbers + "   level " + str(gameState["level"])
+def padding(text:str,width:int)->str:
+    res:str=text
+    while len(res)<width:
+        res+=" "
     return res
+
+def showBar(gameState:dict, stat:str="XP", spaces:int=0, horizontal:bool=True) -> None:
+    if horizontal:
+        end:str="    "
+    else:
+        end:str="\n"
+
+    prog:list = getProg(stat,gameState)
+    numbers:str = f"{str(prog[0])}/{str(prog[1])}"
+    if stat=="XP":
+        if prog[1]==0:
+            numbers="max"
+        if not horizontal:
+            numbers = padding(numbers,5)
+        numbers += "   level " + str(gameState["level"])
+    else:
+        if not horizontal:
+            numbers = padding(numbers,7)
+        numbers += " " + str(stat)
+    print(" "*spaces + bar(gameState,stat) + " " + numbers , end=end)
+
+def showBars(gameState:dict, spaces:int=0, horizontal:bool=True) -> None:
+    for stat in stats:
+        if stat!="XP" or horizontal==False:
+            showBar(gameState,stat,spaces,horizontal)
+    if horizontal:
+        print()
+    else:
+        pause()
