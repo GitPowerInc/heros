@@ -91,7 +91,7 @@ def determineItems(shopIndex:int)->list:
         shopIndex (int): The  index of the shop.
 
     Returns:
-        list: The list of items picked
+        list: The list of items picked, each item being a dictionnary.
     """    
     
     shop = shops[shopIndex]
@@ -175,21 +175,13 @@ def getItemChoice(gameState:dict, itemList:list)->str:
             amountItem = " × " + str(item["amount"])
         availableItems.append(item["name"] + " (" + str(item["price"]) + " gold)" + amountItem)
         outputs.append("")
-    availableItems.append("Stop buying")
+    availableItems.append("Back")
     
     while res == "":
         printText(f"You have {gameState["gold"]} gold.\n")
         indexChoice = getChoices(availableItems, outputs)
         if indexChoice == len(itemList): # Condition is satisfied if the user chose to stop buying
-            if canBuySomething(gameState, itemList):
-                printText("Are you sure to stop buying? You still have enough money to buy at least one item in the shop.\n")
-                wantsToStop = bool(getChoices(["No","Yes"],2*[""]))
-                if not wantsToStop:
-                    res = ""
-                else:
-                    res = ("Stop buying",0)
-            else:
-                res = ("Stop buying",0)
+            res = ("Back",0)
 
         else:
             item = itemList[indexChoice]
@@ -200,7 +192,18 @@ def getItemChoice(gameState:dict, itemList:list)->str:
                 res = (item["name"],1)
 
         if item["amount"] > 1:
-            amountBought = int(getAnswer(f"There are {item["amount"]} {item["name"]} for sale. How many do you want to buy?"))
+            correctInput = False
+            while not correctInput:
+                amountBought = getAnswer(f"There are {item["amount"]} {item["name"]} for sale. How many do you want to buy?")
+                if amountBought.isdigit():
+                    amountBought = int(amountBought)
+                    if amountBought > 0 and amountBought <= item["amount"]:
+                        correctInput = True
+                    else:
+                        display(f"Please enter a number between 1 and {item["amount"]}.")
+                else:
+                    display("Please enter an integer.")
+            
             if item["price"] * amountBought > gameState["gold"]:
                 display(f"You cannot afford to buy {amountBought} {item["name"]}. You need {item["price"]*amountBought-gameState["gold"]} more gold.")
                 res = ""
@@ -208,6 +211,11 @@ def getItemChoice(gameState:dict, itemList:list)->str:
                 res = (item["name"],amountBought)
             
     return res
+
+
+def sellItem(gameState:dict):
+    # to do
+    pass
 
 
 def shop(gameState, i:int)->None:
@@ -222,26 +230,37 @@ def shop(gameState, i:int)->None:
     itemList:list = determineItems(i)
     loop:bool = True
     
-    display(f"Hello, welcome to {name}'s shop! What would you like to buy today?")
+    display(f"Hello, welcome to {name}'s shop! What would you like to do today?")
+    
     while loop:
-        chosenItemName, amountBought = getItemChoice(gameState, itemList)
-        for item in itemList:
-            if item["name"] == chosenItemName:
-                chosenItem = item
+        indexChoice = getChoices(["Buy","Sell","Leave"],[""]*3)
+        if indexChoice == 0:
+            chosenItemName, amountBought = getItemChoice(gameState, itemList)
+            if chosenItemName == "Back":
+                pass
+            else:
+                for item in itemList:
+                    if item["name"] == chosenItemName:
+                        chosenItem = item
 
-        if chosenItemName == "Stop buying":
-            loop = False
+                if chosenItem["is consumable"]:
+                    changeAmountConsumables(gameState, chosenItem["kind"], chosenItemName, amountBought)
+                    printText(f"You bought {amountBought} {chosenItemName}\n")
+                else:
+                    gameState["inventory"].append(chosenItemName)
+                    printText(f"You bought the {chosenItemName}\n")
+
+                gameState["gold"] -= chosenItem["price"]*amountBought
+                chosenItem["amount"] -= amountBought
+                if chosenItem["amount"] == 0:
+                    itemList.remove(chosenItem)
+        
+        elif indexChoice == 1:
+            sellItem(gameState)
+
+        elif indexChoice == 2:
+            printText("Are you sure to leave the shop?\n")
+            loop = bool(getChoices(["Yes","No"],[""]*2))
 
         else:
-            if chosenItem["is consumable"]:
-                changeAmountConsumables(gameState, chosenItem["kind"], chosenItemName, amountBought)
-                printText(f"You bought {amountBought} {chosenItemName}\n")
-            else:
-                gameState["inventory"].append(chosenItemName)
-                printText(f"You bought the {chosenItemName}\n")
-
-            gameState["gold"] -= chosenItem["price"]*amountBought
-            chosenItem["amount"] -= amountBought
-            if chosenItem["amount"] == 0:
-                itemList.remove(chosenItem)
-            
+            print("Warning: unexpected case (in function shop)")
