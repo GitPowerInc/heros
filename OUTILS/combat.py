@@ -86,7 +86,6 @@ def chooseAttack(gameState:dict)->str:
                     gameState["mana"] -= cost
                     res = atkName
         else:
-        else:
             res = atkName
 
     return res
