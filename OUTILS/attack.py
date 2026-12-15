@@ -1,5 +1,5 @@
 attacks={
-    "Cute Punch":{"rarity":"common", "kind":"phy", "damage":2.5,"nb_targets":1,"cost":0},
+    "Cute Punch":{"rarity":"common", "kind":"phy", "damage":2.5,"nb_targets":1,"cost":1},
     "Sword Attack":{"rarity":"common", "kind":"phy", "damage":4.5,"nb_targets":1,"cost":2},
     "Stick Attack":{"rarity":"common", "kind":"magic", "damage":4,"nb_targets":1,"cost":1.5},
     "Bow Attack":{"rarity":"common", "kind":"phy", "damage":5,"nb_targets":1,"cost":2},
