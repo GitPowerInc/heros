@@ -177,7 +177,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
 
 def playerScroll(gameState:dict, enemies:list):
     scrollNames = []
-    for scroll in list(gameState["consumables"]["scrolls"].keys()):
+    for scroll in list(gameState["consumables"]["scroll"].keys()):
         scrollNames.append(scroll["name"])
     scrollNames.append("I changed my mind")
     printText("What scroll do you want to use?\n")
@@ -186,7 +186,7 @@ def playerScroll(gameState:dict, enemies:list):
         res = False
     else:
         chosenScrollName = scrollNames[i]
-        chosenScroll = gameState["consumables"]["scrolls"][chosenScrollName]
+        chosenScroll = gameState["consumables"]["scroll"][chosenScrollName]
         if list(chosenPotion["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
             healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
             printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
@@ -203,7 +203,7 @@ def playerScroll(gameState:dict, enemies:list):
 
 def playerPotion(gameState:dict, enemies:list):
     potionNames = []
-    for potion in list(gameState["consumables"]["potions"].keys()):
+    for potion in list(gameState["consumables"]["potion"].keys()):
         potionNames.append(potion["name"])
     potionNames.append("I changed my mind")
     printText("What potion do you want to use?\n")
@@ -212,7 +212,7 @@ def playerPotion(gameState:dict, enemies:list):
         res = False
     else:
         chosenPotionName = potionNames[i]
-        chosenPotion = gameState["consumables"]["potions"][chosenPotionName]
+        chosenPotion = gameState["consumables"]["potion"][chosenPotionName]
         if list(chosenPotion["use"].keys)[0] == "health":
             healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
             printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
@@ -294,9 +294,9 @@ def changeEquipment(gameState:dict):
 
 def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
     optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
-    if gameState["consumables"]["scrolls"] == dict():
+    if gameState["consumables"]["scroll"] == dict():
         optionList.remove("Read a scroll")
-    if gameState["consumables"]["potions"] == dict():
+    if gameState["consumables"]["potion"] == dict():
         optionList.remove("Use a potion")
     hasDoneSomething = False
     while not hasDoneSomething:
