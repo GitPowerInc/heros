@@ -1,5 +1,5 @@
 from random import random, randint, choice
-from OUTILS.item import items
+from OUTILS.item import *
 from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
@@ -165,7 +165,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                                 if itemAmount - itemAmount.__floor__() > random():
                                     nbItemDropped += 1
                                 if nbItemDropped > 0:
-                                    changeAmountConsumables(gameState, itemName, nbItemDropped)
+                                    changeAmountConsumables(gameState, "enemy drop", itemName, nbItemDropped)
                                     printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
                     enemies.remove(enemy)
             else:
@@ -235,15 +235,16 @@ def changeEquipment(gameState:dict):
         equippableItems = []
         if i == -1:
             printText("Here is what is currently equipped:\n")
-            printText(f"Weapon: {gameState["equipped"]["weapon"]["name"]}\n")
-            printText(f"Armor: {gameState["equipped"]["armor"]["name"]}\n")
-            printText(f"Amulet: {gameState["equipped"]["amulet"]["name"]}\n")
+            printText(f"Weapon: {gameState["equipped"]["weapon"]}\n")
+            printText(f"Armor: {gameState["equipped"]["armor"]}\n")
+            printText(f"Amulet: {gameState["equipped"]["amulet"]}\n")
             printText("What do you want to change?\n")
             i = getChoices(["My weapon", "My armor", "My amulet", "I'm done!"], [""]*4)
         
         if i == 0:
 
-            for item in gameState["inventory"]:
+            for itemName in gameState["inventory"]:
+                item = fetchItemFromName(itemName)
                 if item["slot"] == "weapon":
                     if gameState["class"] == "knight" and item["name"] in ["Wooden Sword", "Iron Sword", "Steel Sword", "Silver Blade", "Lucky Sword"]:
                         equippableItems.append(item)
@@ -269,6 +270,7 @@ def changeEquipment(gameState:dict):
             if len(equippableItems)>0:
                 printText(f"What do you want to replace your current {equippableItems[0]["slot"]} with?\n")
                 equippableItemNames = []
+                outputs = []
                 for item in equippableItems:
                     equippableItemNames.append(item["name"])
                     outputs.append("You equipped " + item["name"])
@@ -277,11 +279,11 @@ def changeEquipment(gameState:dict):
                 userChoice = getChoices(equippableItemNames, outputs)
 
                 if userChoice != len(equippableItems):
-                    chosenItem = equippableItems[userChoice]
-                    formerItem = gameState["equipped"][chosenItem["slot"]]
-                    gameState["equipped"][chosenItem["slot"]] = chosenItem
+                    chosenItem = equippableItemNames[userChoice]
+                    formerItem = gameState["equipped"][equippableItems[0]["slot"]]
+                    gameState["equipped"][equippableItems[0]["slot"]] = chosenItem
                     gameState["inventory"].remove(chosenItem)
-                    if formerItem["name"] != None:
+                    if formerItem != None:
                         gameState["inventory"].append(formerItem)
 
                 i = -1
@@ -318,8 +320,7 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
 
 
 def enemyTurn(gameState:dict, enemy:dict):
-    #to do
-    attackIndex = randint(0,len(enemy["attacks"])-1) #tentative
+    attackIndex = randint(0,len(enemy["attacks"])-1)
     attack = enemy["attacks"][attackIndex]
     if not hasDodged(gameState):
         if attack["kind"] == "phy":
@@ -333,6 +334,25 @@ def enemyTurn(gameState:dict, enemy:dict):
     else:
         printText("You dodged your opponent's attack.\n")
 
+
+def allyTurn(gameState:dict, enemies:dict):
+    ally:dict = gameState["ally"]
+    targetIndex:int = randint(0,len(enemies)-1)
+    enemy:dict = enemies[targetIndex]
+    attack:dict = ally["attacks"][randint(0,len(ally["attacks"]-1))]
+
+    if not hasDodged(gameState):
+        if attack["kind"] == "phy":
+            damage = single_damage(ally["phyStrength"], enemy["phyDefense"], attack["power"])
+        elif attack["kind"] == "magic":
+            damage = single_damage(ally["magicStrength"], enemy["magicDefense"], attack["power"])
+        else:
+            print("Issue: attack kind is neither phy nor magic.")
+
+        realDmg:int = appliedDmg(enemy, damage)
+        printText(f"{ally["name"]} deals {damage} damage to {enemy["name"]} with {attack["name"]}.\n")
+    else:
+        printText(f"{enemy["name"]} dodged {ally["name"]}'s attack.\n")
 
 
 def combat(gameState: dict, enemies: list) -> bool:
@@ -359,6 +379,8 @@ def combat(gameState: dict, enemies: list) -> bool:
     
     while len(enemies) > 0 and gameState["health"] > 0:
         playerTurn(gameState,enemies, firstTurn)
+        if gameState["ally"] != None:
+            allyTurn(gameState, enemies)
         firstTurn:bool = False
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:

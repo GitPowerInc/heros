@@ -23,7 +23,7 @@ def menu() -> dict:
         "maxHealth": 1,
         "maxStamina": 0,
         "maxMana": 0,
-        "consumables": {"potions":dict(),"scrolls":dict()},
+        "consumables": {"potions":dict(),"scrolls":dict(), "enemy drop":dict()},
         "maxStorage": 3,
         "level": 1,
         "XP": 0,
@@ -38,7 +38,8 @@ def menu() -> dict:
         "mana": 0,
         "inventory": [],
         "unlockedAttacks": ["Cute Punch"],
-        "equipped": {"weapon":{"name":None}, "armor":{"name":None},"amulet":{"name":None}}
+        "equipped": {"weapon":None, "armor":None,"amulet":None},
+        "ally": None
     }
 
     printText("Pick your class : ")
