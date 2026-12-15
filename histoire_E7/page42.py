@@ -14,6 +14,13 @@ def page42(gameState: dict) -> int:
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
         res = 43
+        if gameState["class"]=="wizard":
+            gameState["inventory"].append("Fireball")
+        elif gameState["class"]=="knight":
+            gameState["inventory"].append("Recursive Chainsaw")
+        else:
+            gameState["inventory"].append("Arcane Bolt")
+        display("WWOOWOWOOWOW, you unlocked a multi-turn attack!")
     elif not hasWon:
         res=-1
 
