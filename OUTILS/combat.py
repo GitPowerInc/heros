@@ -35,8 +35,10 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
     return res
 
 
+
 def hasIgnored(attack:dict, ignored:str)->bool:
     return ignored in attack.get("ignore", [])
+
 
 
 def chooseAttack(gameState:dict)->str:
@@ -54,6 +56,8 @@ def chooseAttack(gameState:dict)->str:
     for atkName in gameState["unlockedAttacks"]: 
         availableAttacks += [atkName]
         outputs += ["You chose " + atkName]
+    availableAttacks += ["I changed my mind"]
+    outputs += [""]
     availableAttacks += ["I changed my mind"]
     outputs += [""]
 
@@ -81,6 +85,7 @@ def chooseAttack(gameState:dict)->str:
                 else: 
                     gameState["mana"] -= cost
                     res = atkName
+        else:
         else:
             res = atkName
 
@@ -124,6 +129,8 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
 
 def playerAttack(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of attacking of a fight
+def playerAttack(gameState: dict, enemies: list[dict])->None:
+    """Manages one turn of attacking of a fight
 
     Args:
         gameState (dict): The game state
@@ -135,7 +142,10 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
     atkName:str = chooseAttack(gameState)
     if atkName == "I changed my mind":
         res = False
+    if atkName == "I changed my mind":
+        res = False
     else:
+        res = True
         res = True
         attack = attacks[atkName]
         targets:list = chooseEnemies(attack["nb_targets"],enemies,atkName)
