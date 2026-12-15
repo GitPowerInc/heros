@@ -4,7 +4,7 @@ from OUTILS.attack import attacks
 from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
-from OUTILS.progressBar import xpBar
+from OUTILS.progressBar import showBar, showBars
 
 """
 Fonctions annexes pour les combats.
@@ -387,6 +387,7 @@ def enemyTurn(gameState:dict, enemy:dict):
             print("Issue: attack kind is neither phy nor magic.")
         realDmg:int = appliedDmg(gameState, damage)
         printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
+        showBars(gameState,0)
     else:
         printText("You dodged your opponent's attack.\n")
 
@@ -458,7 +459,8 @@ def combat(gameState: dict, enemies: list) -> bool:
             gameState["stamina"] = gameState["maxStamina"]
         if gameState["maxMana"] > gameState["mana"]:
             gameState["mana"] = gameState["maxMana"]
-        printText(f"{xpBar(gameState)}\n")
+        showBar(gameState)
+        print()
     elif gameState["health"] <= 0:
         display(f"You died to {enemiesStr}.")
         

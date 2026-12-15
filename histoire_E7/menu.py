@@ -64,8 +64,8 @@ def menu() -> dict:
             gameState["health"] = 12
             gameState["mana"]=10
             gameState["maxMana"]=10
-            gameState["stamina"] = 10
-            gameState["maxStamina"] = 10
+            gameState["stamina"] = 7
+            gameState["maxStamina"] = 7
             gameState["class"] = "wizard"
 
 
@@ -90,5 +90,5 @@ def menu() -> dict:
     for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     character(gameState)
-    showBars(gameState)
+    showBars(gameState,0,True)
     return gameState

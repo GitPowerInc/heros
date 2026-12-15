@@ -7,8 +7,8 @@ enemy_dict = {
     "jellycube": {
         "common": {
             "name": "Jelly Cube",
-            "health": 12,
-            "maxHealth": 12,
+            "health": 6,
+            "maxHealth": 6,
             "phyStrength": 2,
             "magicStrength": 0,
             "phyDefense": 0,
@@ -39,7 +39,7 @@ enemy_dict = {
             "name": "Mini goblin",
             "health": 10,
             "maxHealth": 10,
-            "phyStrength": 10,
+            "phyStrength": 6,
             "magicStrength": 4,
             "phyDefense": 3,
             "magicDefense": 1,
