@@ -91,7 +91,7 @@ items: dict = {
     },
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
     "antidote": {"common": {"name": "Antidote", "price": 8, "use": {"clear": "poisoned"}, "desc": "clears poison"}},
-    "silverKey": {"common": {"name": "Silver Key", "price": 60, "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
+    "silverKey": {"common": {"name": "Silver Key", "price": 60, "kind":"other", "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
     "divingSuit": {"common": {"name": "Diving Suit", "price": 90, "phyDefense": 5, "desc": "lets you dive in the lake"}},
     "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 35, "use": {"air": 1}, "desc": "one dive's worth of air"}},
     "harpoon": {"common": {"name": "Harpoon", "price": 40, "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},

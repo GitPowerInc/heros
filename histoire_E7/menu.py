@@ -23,7 +23,7 @@ def menu() -> dict:
         "maxHealth": 1,
         "maxStamina": 0,
         "maxMana": 0,
-        "consumables": {"potions":dict(),"scrolls":dict(), "enemy drop":dict()},
+        "consumables": {"potion":dict(),"scroll":dict(), "enemy drop":dict(), "other":dict()},
         "maxStorage": 3,
         "level": 1,
         "XP": 0,

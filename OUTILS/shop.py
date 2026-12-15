@@ -100,20 +100,22 @@ def determineItems(shopIndex:int)->list:
     pickedItemNames:list = sample(shop["pool"], nbRandomItems)
     pickedItemNames += shop["reserved"]
     for name2 in pickedItemNames: # I will have to change name2 for something else, but for the moment, I do this to avoid issues and because I can't think of a better name (again).
+        res.append(dict())
         if name2 in ["sword", "bow", "staff", "armor", "amulet"]:
             itemAmount = 1
-            isConsumable = False
+            res[-1]["is consumable"] = False
+            res[-1]["amount"] = 1
             randomFloat = random()
             sumProbabilities = 0
             i=0
             while randomFloat >= sumProbabilities:
                 sumProbabilities += shop["luck"][i]
                 if randomFloat < sumProbabilities:
-                    name = items[name2][allRarities[i]]["name"]
-                    price = items[name2][allRarities[i]]["price"]
+                    res[-1]["name"] = items[name2][allRarities[i]]["name"]
+                    res[-1]["price"] = items[name2][allRarities[i]]["price"]
                 i += 1
         else:
-            isConsumable = True
+            res[-1]["is consumable"] = True
             
             itemAmount:str = ""
             while name2[0].isdigit():
@@ -122,14 +124,13 @@ def determineItems(shopIndex:int)->list:
 
             if itemAmount == "":
                 itemAmount = 1
+                
             
             item = items[name2][list(items[name2].keys())[0]]
-            price = item["price"]
-            name = item["name"]
-            kind = item["kind"]
-
-        
-        res.append({"name":name,"price":price, "amount": int(itemAmount), "is consumable":isConsumable, "kind":kind})
+            res[-1]["amount"] = int(itemAmount)
+            res[-1]["price"] = item["price"]
+            res[-1]["name"] = item["name"]
+            res[-1]["kind"] = item["kind"]
         
     return res
 
