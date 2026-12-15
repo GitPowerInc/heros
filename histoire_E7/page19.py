@@ -11,6 +11,7 @@ def page19(gameState: dict) -> int:
     if choice=="1":
         print("You throw your weapon at him. A pool emerges as you leave him.")
         #set flag endedKnight to true 
+        gameState["hasSpared"]=True
         res = 20
     elif choice=="2":
         print("You decide to leave him as is. He has already endured enough as it is.")

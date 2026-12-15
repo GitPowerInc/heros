@@ -13,8 +13,8 @@ def page26(gameState: dict) -> int:
         display("Congratulations, you have angered the Dev Gods!")
         display("You are now cursed with Rabies.")
 
-        gameState["maxHealth"]-=8
-        gameState["health"]-=8
+        gameState["maxHealth"]//=2
+        gameState["health"]//=2
     elif not hasWon:
         res=-1
 

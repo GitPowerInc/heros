@@ -8,7 +8,7 @@ barLength:int=15
 filled:str="+"
 empty:str="-"
 defaultColor:str="\033[0m"
-stats:list=["health", "mana", "stamina", "XP"]
+stats:list=["health", "stamina", "mana", "XP"]
 colors:dict={
     "health": "\033[31m",  #red
     "mana": "\033[35m",  #purple
@@ -81,4 +81,7 @@ def showBars(gameState:dict, spaces:int=0, horizontal:bool=True) -> None:
     for stat in stats:
         if stat!="XP" or horizontal==False:
             showBar(gameState,stat,spaces,horizontal)
-    print()
+    if horizontal:
+        print()
+    else:
+        pause()

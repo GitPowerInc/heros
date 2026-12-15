@@ -28,18 +28,19 @@ def menu() -> dict:
         "level": 1,
         "XP": 0,
         "health": 1,
-        "gold": 0,
+        "stamina": 0,
+        "mana": 0,
+        "equipped": {"weapon":None, "armor":None,"amulet":None},
+        "ally": None,
+        "hasSpared": False,
         "phyStrength": 1,
         "magicStrength": 1, #multiplicator of each spell
         "phyDefense": 0,
         "magicDefense": 0,
         "dodge":0.05,
-        "stamina": 0,
-        "mana": 0,
+        "gold": 0,
         "inventory": [],
-        "unlockedAttacks": ["Cute Punch"],
-        "equipped": {"weapon":None, "armor":None,"amulet":None},
-        "ally": None
+        "unlockedAttacks": ["Cute Punch"]
     }
 
     printText("Pick your class : ")
@@ -87,7 +88,7 @@ def menu() -> dict:
     #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :") #add ascii and showBars maybe with a full on cool scene when you discover your player
-    for name, val in list(gameState.items())[9:]: #prints whatever shit you find in gameState LMAO
+    for name, val in list(gameState.items())[16:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     character(gameState)
     showBars(gameState,0,False)
