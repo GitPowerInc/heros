@@ -129,9 +129,6 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
 
 def playerAttack(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of attacking of a fight
-def playerAttack(gameState: dict, enemies: list[dict])->None:
-    """Manages one turn of attacking of a fight
-
     Args:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
@@ -496,7 +493,7 @@ def regen(gameState:dict):
 
     Args:
         gameState (dict): The game state.
-    """    
+    """  
     if gameState["class"] == "knight":
         staminaGain:int = round(gameState["maxStamina"]/4)+1
         gameState["stamina"] += staminaGain
