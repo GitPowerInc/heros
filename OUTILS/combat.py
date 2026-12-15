@@ -35,17 +35,29 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
     return res
 
 
+
 def hasIgnored(attack:dict, ignored:str)->bool:
     return ignored in attack.get("ignore", [])
 
 
+
 def chooseAttack(gameState:dict)->str:
+    """Prompts a valid attack.
+
+    Args:
+        gameState (dict): User gamestate.
+
+    Returns:
+        str: Name of the selected attack.
+    """
     res:str = ""
     availableAttacks = []
     outputs = []
     for atkName in gameState["unlockedAttacks"]: 
         availableAttacks += [atkName]
         outputs += ["You chose " + atkName]
+    availableAttacks += ["I changed my mind"]
+    outputs += [""]
     availableAttacks += ["I changed my mind"]
     outputs += [""]
 
@@ -79,6 +91,16 @@ def chooseAttack(gameState:dict)->str:
     return res
                 
 def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions. -- fixed
+    """Allows to pick an enemy from possible choices.
+
+    Args:
+        nb_targets (int): How many targets are aimed by the attack.
+        enemies (int): How many enemies there are.
+        atkName (str): Name of the selected attack.
+
+    Returns:
+        list: List of possible targets.
+    """
     res:list=[] 
     enemyChoicesStr:str = f"Who do you want to attack? You can attack {nb_targets} enemies with {atkName}. Here is the list of enemies:\n"
     for i in range(len(enemies)):
@@ -106,7 +128,6 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
 
 def playerAttack(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of attacking of a fight
-
     Args:
         gameState (dict): The game state
         enemies (list[dict]): The list of enemies
@@ -117,7 +138,10 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
     atkName:str = chooseAttack(gameState)
     if atkName == "I changed my mind":
         res = False
+    if atkName == "I changed my mind":
+        res = False
     else:
+        res = True
         res = True
         attack = attacks[atkName]
         targets:list = chooseEnemies(attack["nb_targets"],enemies,atkName)
@@ -175,7 +199,16 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
     
 
 
-def playerScroll(gameState:dict, enemies:list):
+def playerScroll(gameState:dict, enemies:list)->bool:
+    """To do
+
+    Args:
+        gameState (dict): User gameState.
+        enemies (list): List of possible enemies.
+
+    Returns:
+        _type_: _description_
+    """
     scrollNames = []
     for scroll in list(gameState["consumables"]["scrolls"].keys()):
         scrollNames.append(scroll["name"])
@@ -201,7 +234,16 @@ def playerScroll(gameState:dict, enemies:list):
     return res
 
 
-def playerPotion(gameState:dict, enemies:list):
+def playerPotion(gameState:dict, enemies:list)->bool:
+    """Picks a potion from available possibilities.
+
+    Args:
+        gameState (dict): User gameState.
+        enemies (list): Target enemy used.
+
+    Returns:
+        _type_: _description_
+    """
     potionNames = []
     for potion in list(gameState["consumables"]["potions"].keys()):
         potionNames.append(potion["name"])
@@ -228,7 +270,12 @@ def playerPotion(gameState:dict, enemies:list):
 
 
 
-def changeEquipment(gameState:dict):
+def changeEquipment(gameState:dict)->None:
+    """
+
+    Args:
+        gameState (dict): _description_
+    """
     i = -1
     hasFinished:bool = False
     while not hasFinished:
@@ -290,9 +337,17 @@ def changeEquipment(gameState:dict):
             else:
                 printText(f"You don't have any {["weapon","armor","amulet"][i]} you can equip.\n")
                 i = -1
+    return None
                     
 
-def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
+def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
+    """Allows the player to pick from list of possible combat options.
+
+    Args:
+        gameState (dict): user gameState.
+        enemies (list): list of possible target
+        firstTurn (bool): checks whether fight is in turn #1
+    """
     optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
     if gameState["consumables"]["scrolls"] == dict():
         optionList.remove("Read a scroll")
@@ -316,6 +371,7 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool):
             hasDoneSomething = not firstTurn
         else:
             print("Warning: that choice is not supported (from playerTurn)")
+    return None
             
 
 
@@ -452,7 +508,7 @@ def regen(gameState:dict):
 
     Args:
         gameState (dict): The game state.
-    """    
+    """  
     if gameState["class"] == "knight":
         staminaGain:int = round(gameState["maxStamina"]/4)+1
         gameState["stamina"] += staminaGain
