@@ -15,7 +15,7 @@ def page51(gameState: dict) -> int:
     display("A massive figures surges in.")
     display("BIG THIEF AUTO: PREPARE TO DIEEEEEEEEEEEE")
 
-    gameState["ally"]=enemy_dict["knight"]["epic"]
+    gameState["ally"]=enemy_dict["knight"]["epic"].copy()
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
