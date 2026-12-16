@@ -18,7 +18,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.75, 0.24, 0.01, 0],
-        "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
         "name": "Bron the Collector",
@@ -26,7 +26,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.4, 0.4, 0.2, 0],
-        "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
         "name": "XAE-12",
@@ -34,7 +34,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0.3, 0.65, 0.05],
-        "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
     },
     {
         "name": "Aquarium",
@@ -50,7 +50,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0, 0.7, 0.3],
-        "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
     },
 ]
 
@@ -84,10 +84,11 @@ def changeAmountConsumables(gameState:dict,kind:str,name:str,amount:int)->bool: 
         
     
 
-def determineItems(shopIndex:int)->list:
+def determineItems(gameState:dict, shopIndex:int)->list:
     """Randomly picks items in the item pool of a shop.
 
     Args:
+        gameState (dict): The game state
         shopIndex (int): The index of the shop.
 
     Returns:
@@ -101,7 +102,10 @@ def determineItems(shopIndex:int)->list:
     pickedItemNames += shop["reserved"]
     for itemName in pickedItemNames:
         res.append(dict())
-        if itemName in ["sword", "bow", "staff", "armor", "amulet"]:
+        if itemName in ["weapon", "armor", "amulet"]:
+            if itemName == "weapon":
+                i = ["knight","archer","wizard"].index(gameState["class"])
+                itemName = ["sword","bow","staff"][i]
             itemAmount = 1
             res[-1]["is consumable"] = False
             res[-1]["amount"] = 1
@@ -283,15 +287,17 @@ def shop(gameState, i:int)->None:
     name:str = shopInfo["name"]
     itemList:list = determineItems(i)
     loop:bool = True
+    indexChoice = -1
     
     display(f"Hello, welcome to {name}'s shop! What would you like to do today?")
     
     while loop:
-        indexChoice = getChoices(["Buy","Sell","Leave"],[""]*3)
+        if indexChoice == -1:
+            indexChoice = getChoices(["Buy","Sell","Leave"],[""]*3)
         if indexChoice == 0:
             chosenItemName, amountBought = getItemChoice(gameState, itemList)
             if chosenItemName == "Back":
-                pass
+                indexChoice = -1
             else:
                 for item in itemList:
                     if item["name"] == chosenItemName:
@@ -311,10 +317,12 @@ def shop(gameState, i:int)->None:
         
         elif indexChoice == 1:
             sellItem(gameState)
+            indexChoice = -1
 
         elif indexChoice == 2:
             printText("Are you sure to leave the shop?\n")
             loop = bool(getChoices(["Yes","No"],[""]*2))
+            indexChoice = -1
 
         else:
             print("Warning: unexpected case (in function shop)")

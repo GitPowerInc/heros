@@ -7,7 +7,7 @@ def page12(gameState: dict) -> int:
     display("You think that if you pluck it, you would make quite a lot of money reselling it, but you feel a dark energy emanating from it.")
     display("You hesitate between getting it and ignoring it to continue your adventure.")
     
-    choice:int = getChoices(["Pluck it","Stomp on it and continue"],["The plant is attacking you!!","When you stomp on the plant, it starts moving and tries to attack you."])
+    choice:int = getChoices(["Pluck it","Stomp on it and continue"],[""]*2)
 
     if choice==0:
         res = 14
