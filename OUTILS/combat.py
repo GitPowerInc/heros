@@ -220,11 +220,13 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
         bool: _description_
     """
     consumableNames = []
+    choices = []
     for consumable in gameState["consumables"][key]:
         consumableNames.append(consumable)
+        choices.append(consumable + f" (you have {gameState["consumables"][key][consumable]} left)")
     consumableNames.append("Back")
     printText(f"What {key} do you want to use?\n")
-    i = getChoices(consumableNames,len(consumableNames)*[""])
+    i = getChoices(choices,len(consumableNames)*[""])
     if i == len(consumableNames) -1:
         res = False
     else:
@@ -232,18 +234,23 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
         chosenConsumable = fetchItemFromName(chosenConsumableName)
         if list(chosenConsumable["use"].keys())[0] == "health":
             healedHP = appliedHealing(gameState, chosenConsumable["use"]["health"])
-            printText(f"You healed {healedHP} with {chosenConsumableName}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
+            display(f"You healed {healedHP} with {chosenConsumableName}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
 
         elif list(chosenConsumable["use"].keys())[0] == "mana":
             earnedMana = appliedManaGain(gameState, chosenConsumable["use"]["mana"])
-            printText(f"You got {earnedMana} mana with {chosenConsumableName}, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
+            display(f"You got {earnedMana} mana with {chosenConsumableName}, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
 
         elif list(chosenConsumable["use"].keys())[0] == "stamina":
             earnedStamina = appliedStaminaGain(gameState, chosenConsumable["use"]["stamina"])
-            printText(f"You got {earnedStamina} mana with {chosenConsumableName}, you now have {gameState["stamina"]}/{gameState["maxStamina"]} stamina.")
+            display(f"You got {earnedStamina} mana with {chosenConsumableName}, you now have {gameState["stamina"]}/{gameState["maxStamina"]} stamina.")
 
         else:
             print(f"Warning: effect {list(chosenConsumable["use"].keys)[0]} not implemented (from playerConsumable)")
+        
+        gameState["consumables"][key][chosenConsumableName] -= 1
+        if gameState["consumables"][key][chosenConsumableName] == 0:
+            gameState["consumables"][key].pop(chosenConsumableName)
+        
         res = True
     return res
 
