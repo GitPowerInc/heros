@@ -254,7 +254,7 @@ def playerPotion(gameState:dict, enemies:list)->bool:
     potionNames = []
     for potion in list(gameState["consumables"]["potion"].keys()):
         potionNames.append(potion["name"])
-    potionNames.append("I changed my mind")
+    potionNames.append("Back")
     printText("What potion do you want to use?\n")
     i = getChoices(potionNames,len(potionNames)*[""])
     if i == len(potionNames) -1:
