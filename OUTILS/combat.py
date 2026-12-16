@@ -514,20 +514,21 @@ def regen(gameState:dict):
     Args:
         gameState (dict): The game state.
     """  
-    manaDiv:int=4 #init to 4 so I can save a condition and also to avoid div by 0 (signé Justin Case)
-    staminaDiv:int=4
-    keys:list=["stamina,mana"] #so I can make a single loop and avoid repeating code
+    keys:dict={"stamina":4,"mana":4} #init to 4 so I can save a condition and also to avoid div by 0 (signé Justin Case)
+    keyGain:list=[]
 
     if gameState["class"] == "knight":
-        manaDiv=5 #fraction of mana that's restored
+        key["mana"]=5 #fraction of mana that's restored
     elif gameState["class"] == "wizard":
-        staminaDiv=5
+        key["stamina"]=5
 
-    for key in keys:
-        keyGain:int = round(gameState[f"max{key.capitalize()}"]/4)+1
-        gameState[key] += keyGain
+    for key in keys: #so I can make a single loop and avoid repeating code
+        keyGain.append(round(gameState[f"max{key.capitalize()}"]/keys[key])+1)
+        gameState[key] += keyGain[-1]
         if gameState[key] > gameState[f"max{key.capitalize()}"]:
-            gameState["stamina"] = gameState[f"max{key.capitalize()}"]
+            gameState[key] = gameState[f"max{key.capitalize()}"]
+    display(f"You gained {keyGain[0]} stamina and {keyGain[1]} mana.")
+
 
 def getBox(rows:list, height:int, width:int)->list:
     res: list=[]
