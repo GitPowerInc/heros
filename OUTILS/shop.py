@@ -285,7 +285,7 @@ def shop(gameState, i:int)->None:
     """    
     shopInfo:dict = shops[i]
     name:str = shopInfo["name"]
-    itemList:list = determineItems(i)
+    itemList:list = determineItems(gameState, i)
     loop:bool = True
     indexChoice = -1
     
