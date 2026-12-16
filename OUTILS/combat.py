@@ -204,8 +204,8 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
     return res
-    
-    
+
+
 
 
 def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-playerScroll, generalization of playerPotion for optimal use with all consumables
