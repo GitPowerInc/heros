@@ -9,7 +9,7 @@ def page16(gameState: dict) -> int:
     gameState["gold"]+=50
     gameState["inventory"].append("Silver Armor")
     
-    display(f"You found 50 coins. You now have {gameState["gold"]} gold.")
+    display(f"You found 50 gold. You now have {gameState["gold"]} gold.")
     display(f"You found a Silver Armor! Your current inventory looks like this: {gameState["inventory"]}")
 
 
