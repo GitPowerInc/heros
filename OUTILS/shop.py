@@ -218,21 +218,26 @@ def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
             if item["amount"] > 1:
                 correctInput = False
                 while not correctInput:
-                    amountBought = getAnswer(f"There are {item["amount"]} {item["name"]} {["for sale", "to sell"][int(isSelling)]}. How many do you want to {["nbuy", "sell"][int(isSelling)]}?")
+                    amountBought = getAnswer(f"There are {int(item["amount"])} {item["name"]} {["for sale", "to sell"][int(isSelling)]}. How many do you want to {["buy", "sell"][int(isSelling)]}?")
                     if amountBought.isdigit():
                         amountBought = int(amountBought)
-                        if amountBought > 0 and amountBought <= item["amount"]:
+                        if amountBought >= 0 and amountBought <= item["amount"]:
                             correctInput = True
                         else:
-                            display(f"Please enter a number between 1 and {item["amount"]}.")
+                            display(f"Please enter a number between 0 and {int(item["amount"])}.")
                     else:
                         display("Please enter an integer.")
                 
-                if item["price"] * amountBought > gameState["gold"]:
-                    display(f"You cannot afford to buy {amountBought} {item["name"]}. You need {item["price"]*amountBought-gameState["gold"]} more gold.")
+                if amountBought == 0:
+                    printText(f"You don't buy any {item["name"]}... at least for now.\n")
                     res = ""
+                
                 else:
-                    res = (item["name"],amountBought)
+                    if item["price"] * amountBought > gameState["gold"]:
+                        display(f"You cannot afford to buy {amountBought} {item["name"]}. You need {item["price"]*amountBought-gameState["gold"]} more gold.")
+                        res = ""
+                    else:
+                        res = (item["name"],amountBought)
             
     return res
 
