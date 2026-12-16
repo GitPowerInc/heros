@@ -219,7 +219,7 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     scrollNames = []
     for scroll in list(gameState["consumables"]["scroll"].keys()):
         scrollNames.append(scroll["name"])
-    scrollNames.append("I changed my mind")
+    scrollNames.append("Back")
     printText("What scroll do you want to use?\n")
     i = getChoices(scrollNames,len(scrollNames)*[""])
     if i == len(scrollNames) -1:
