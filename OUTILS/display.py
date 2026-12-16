@@ -72,7 +72,7 @@ def getChoices(choiceList:list,outputs:list)->int: # modify so that it print() e
             if userChoice == str(i+1):
                 res=i
         if res == -1:
-            display("Invalid choice.")
+            printText("Invalid choice.\n")
         else:
             printText(outputs[res])
             if outputs[res] != "":

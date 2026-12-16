@@ -88,7 +88,7 @@ def menu() -> dict:
     #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :") #add ascii and showBars maybe with a full on cool scene when you discover your player
-    for name, val in list(gameState.items())[16:]: #prints whatever shit you find in gameState LMAO
+    for name, val in list(gameState.items())[17:]: #prints whatever shit you find in gameState LMAO
         display(f"\t- {name.capitalize()}: {val}")
     character(gameState)
     showBars(gameState,0,False)
