@@ -7,11 +7,11 @@ def page11(gameState: dict) -> int:
     shop(gameState,0)
     
     if "Silver Key" in gameState["consumables"]["other"]:
-        display("John: Ah and I almost forgot. Take this, you might need it soon.")
+        display("Joe: Ah, and since you've bought my favorite item, let me give you a special treat. Take it, you might need it soon!")
         display("You got Dev Gods Health Potion!")
         display("You placed Dev Gods Health Potion in your bag.")
         gameState["consumables"]["potion"]["Dev Gods Health Potion"]=1
-    display("Alrighty, cya later aligater!")
+    display("Joe: Alrighty, cya later aligater!")
     
     return res
     

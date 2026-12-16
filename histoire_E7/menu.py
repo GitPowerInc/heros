@@ -45,44 +45,36 @@ def menu() -> dict:
 
     printText("Pick your class : ")
     sleep(20*speed)
-    printText("1 - Knight   2 - Wizard   3 - Archer")
-    sleep(20*speed)
-    choixPossibles: list = ["1","2","3"]
-    choix: int = "-1"
-    while choix not in choixPossibles:
-        choix = input("\n> ")
-        if choix == "1":
-            gameState["phyStrength"] = 7
-            gameState["health"] = 20
-            gameState["stamina"] = 10
-            gameState["mana"]=7
-            gameState["maxMana"]=7
-            gameState["maxStamina"] = 10
-            gameState["class"] = "knight"
+    choix: int = getChoices(["Knight", "Wizard", "Archer"],["","",""])
+    if choix == 0:
+        gameState["phyStrength"] = 7
+        gameState["health"] = 20
+        gameState["stamina"] = 10
+        gameState["mana"]=7
+        gameState["maxMana"]=7
+        gameState["maxStamina"] = 10
+        gameState["class"] = "knight"
 
-        elif choix == "2":
-            gameState["magicStrength"] = 10
-            gameState["health"] = 12
-            gameState["mana"]=10
-            gameState["maxMana"]=10
-            gameState["stamina"] = 7
-            gameState["maxStamina"] = 7
-            gameState["class"] = "wizard"
+    elif choix == 1:
+        gameState["magicStrength"] = 10
+        gameState["health"] = 12
+        gameState["mana"]=10
+        gameState["maxMana"]=10
+        gameState["stamina"] = 7
+        gameState["maxStamina"] = 7
+        gameState["class"] = "wizard"
 
 
-        elif choix == "3":
-            gameState["phyStrength"] = 7
-            gameState["health"] = 18
-            gameState["mana"]=6
-            gameState["maxMana"]=6
-            gameState["manaRegen"] = 1
-            gameState["stamina"] = 8
-            gameState["maxStamina"] = 8
-            gameState["staminaRegen"] = 1
-            gameState["class"] = "archer"
-
-        else:
-            display("Invalid choice.")
+    elif choix == 2:
+        gameState["phyStrength"] = 7
+        gameState["health"] = 18
+        gameState["mana"]=6
+        gameState["maxMana"]=6
+        gameState["manaRegen"] = 1
+        gameState["stamina"] = 8
+        gameState["maxStamina"] = 8
+        gameState["staminaRegen"] = 1
+        gameState["class"] = "archer"
 
     gameState["maxHealth"] = gameState["health"]
     #gameState["class"] = class[int(choix)-1]
