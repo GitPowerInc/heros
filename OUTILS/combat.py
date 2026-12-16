@@ -504,47 +504,26 @@ def appliedManaGain(target:dict, amount:int)->int:
 
 
 def regen(gameState:dict):
-    """Regens mana or stamina (depending on the class) if the user chose to use their turn for this.
+    """Regens mana or stamina (depending on the class) if the user chose to use their turn for this. Very spacially optimized btw.
 
     Args:
         gameState (dict): The game state.
     """  
+    keys:dict={"stamina":4,"mana":4} #init to 4 so I can save a condition and also to avoid div by 0 (signé Justin Case)
+    keyGain:list=[]
+
     if gameState["class"] == "knight":
-        staminaGain:int = round(gameState["maxStamina"]/4)+1
-        gameState["stamina"] += staminaGain
-        if gameState["stamina"] > gameState["maxStamina"]:
-            gameState["stamina"] = gameState["maxStamina"]
-        printText(f"You gained {staminaGain} stamina.\n")
-
+        key["mana"]=5 #fraction of mana that's restored
     elif gameState["class"] == "wizard":
-        manaGain = round(gameState["maxMana"]/4)+1
-        gameState["mana"] += manaGain
-        if gameState["mana"] > gameState["maxMana"]:
-            gameState["mana"] = gameState["maxMana"]
-        staminaGain = round(gameState["maxStamina"]/6) + 1
-        gameState["stamina"] += staminaGain
-        if gameState["stamina"] > gameState["maxStamina"]:
-            gameState["stamina"] = gameState["maxStamina"]
-        printText(f"You gained {manaGain} mana and {staminaGain} stamina.\n")
+        key["stamina"]=5
 
-    elif gameState["class"] == "archer":
-        staminaGain:int = round(gameState["maxStamina"]/4)+1
-        manaGain:int = round(gameState["maxMana"]/4) +1
-        printText(f"If you regenerate stamina, you will get {staminaGain}.")
-        printText(f"If you regenerate mana, you will get {manaGain}.")
-        i = getChoices(["Regenerate stamina","Regenerate mana"],[f"You gained {staminaGain} stamina.\n",f"You gained {manaGain} stamina.\n"])
-        if i == 0:
-            gameState["stamina"] += staminaGain
-            if gameState["stamina"] > gameState["maxStamina"]:
-                gameState["stamina"] = gameState["maxStamina"]
+    for key in keys: #so I can make a single loop and avoid repeating code
+        keyGain.append(round(gameState[f"max{key.capitalize()}"]/keys[key])+1)
+        gameState[key] += keyGain[-1]
+        if gameState[key] > gameState[f"max{key.capitalize()}"]:
+            gameState[key] = gameState[f"max{key.capitalize()}"]
+    display(f"You gained {keyGain[0]} stamina and {keyGain[1]} mana.")
 
-        elif i == 1:
-            gameState["mana"] += manaGain
-            if gameState["mana"] > gameState["maxMana"]:
-                gameState["mana"] = gameState["maxMana"]
-        
-    else:
-        printText("Warning: invalid class entered in regen()")
 
 def getBox(rows:list, height:int, width:int)->list:
     res: list=[]
