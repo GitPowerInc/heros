@@ -7,9 +7,9 @@ def page40(gameState: dict) -> int:
     enemyList = [enemy_dict["skeleton"]["medium-rare"].copy(), enemy_dict["skeleton"]["medium-rare"].copy()]
 
     if gameState["firstLoop"]:
-        display("Progress: 4/9")
+        display("Progress: 3/9")
     else:
-        display("Progress: 4/8")
+        display("Progress: 3/8")
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
