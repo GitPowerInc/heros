@@ -216,23 +216,23 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     Returns:
         bool: _description_
     """
-    scrollNames = []
-    for scroll in list(gameState["consumables"]["scroll"].keys()):
-        scrollNames.append(scroll["name"])
-    scrollNames.append("Back")
+    consumableNames = []
+    for consumable in list(gameState["consumables"][key].keys()):
+        consumableNames.append(scroll["name"])
+    consumableNames.append("Back")
     printText("What scroll do you want to use?\n")
-    i = getChoices(scrollNames,len(scrollNames)*[""])
-    if i == len(scrollNames) -1:
+    i = getChoices(consumableNames,len(consumableNames)*[""])
+    if i == len(consumableNames) -1:
         res = False
     else:
         chosenconsumableName = consumableNames[i]
         chosenConsumable = gameState["consumables"][key][chosenConsumableName]
-        if list(chosenPotion["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
-            healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
+        if list(chosenConsumable["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
+            healedHP = appliedHealing(gameState, chosenConsumable["use"]["health"])
             printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
 
-        elif list(chosenPotion["use"].keys)[0] == "mana":
-            earnedMana = appliedHealing(gameState, chosenPotion["use"]["health"])
+        elif list(chosenConsumable["use"].keys)[0] == "mana":
+            earnedMana = appliedHealing(gameState, chosenConsumable["use"]["health"])
             printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
 
         else:
