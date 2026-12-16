@@ -97,13 +97,13 @@ items: dict = { #rename item_dict later
         "legendary": {"name": "Stam' Draught", "price": 90, "kind":"potion", "use": {"stamina": 100}}
     },
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
-    "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
+    "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "desc": "opens the locked door on floor 1"}},
     "jelly": {"common": {"name": "Jelly", "kind":"potion", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
-    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "flag": "silverKey", "desc": "kinda useless, you can sell it though."}},
+    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "desc": "kinda useless, you can sell it though."}},
 # -------------------------------------------------------------------- floor 1 drops
 
     "rageChili": {"common": {"name": "Rage Chili", "kind":"other", "price": 50, "desc": "special attack meant to be dropped by the pirate, stored as a trophy for this version"}},
-    "dungeonKey": {"common": {"name": "Dungeon Key", "price": 12, "kind":"other", "flag": "dungeonKey", "desc": "allows escaping the mini-dungeon loop after 47"}},
+    "dungeonKey": {"common": {"name": "Dungeon Key", "price": 12, "kind":"other", "desc": "allows escaping the mini-dungeon loop after 47"}},
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
 # -------------------------------------------------------------------- floor 2 drop
 
