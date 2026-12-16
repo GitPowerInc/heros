@@ -99,7 +99,8 @@ def determineItems(gameState:dict, shopIndex:int)->list:
     res = []
     nbRandomItems:int = shop["slots"] - len(shop["reserved"])
     pickedItemNames:list = sample(shop["pool"], min(nbRandomItems,len(shop["pool"])))
-    pickedItemNames.insert(0,shop["reserved"])
+    pickedItemNames = shop["reserved"] + pickedItemNames
+    print(pickedItemNames)
     for itemName in pickedItemNames:
         sumProbabilities = 0
         i = 0
@@ -134,7 +135,7 @@ def determineItems(gameState:dict, shopIndex:int)->list:
 
             if itemAmount == "":
                 itemAmount = 1
-                
+            print(itemName)
             if len(items[itemName]) > 1:
                 item = items[itemName][rarity]
             else:
