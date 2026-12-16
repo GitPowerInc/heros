@@ -187,8 +187,8 @@ enemy_dict = {
         "knight": {
             "rare": {
                 "name": "Corrupted Knight",
-                "health": 54,
-                "maxHealth": 54,
+                "health": 67, #change HP and add potion to chest so potion use is mandatory to pass
+                "maxHealth": 67,
                 "phyStrength": 6,
                 "magicStrength": 0,
                 "phyDefense": 5,

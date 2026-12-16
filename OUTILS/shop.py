@@ -8,14 +8,14 @@ shops: list = [
         "name": "Joe Mama",
         "floor": 1,
         "slots": 6,
-        "reserved": ["silverKey",""],
+        "reserved": ["silverKey","armor","amulet"],
         "luck":[0, 0.97, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
-        "pool": ["armor", "10healthPotion", "10manaPotion"],#"sword", "bow", "staff", 
+        "pool": ["10healthPotion", "10manaPotion","sword", "bow", "staff"], #"sword", "bow", "staff", 
     },
     {
         "name": "Michel",
         "floor": 2,
-        "slots": 3,
+        "slots": 5,
         "reserved": [],
         "luck": [0, 0.75, 0.24, 0.01, 0],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
@@ -23,7 +23,7 @@ shops: list = [
     {
         "name": "Bron the Collector",
         "floor": 2,
-        "slots": 3,
+        "slots": 5,
         "reserved": [],
         "luck": [0, 0.4, 0.4, 0.2, 0],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
@@ -31,7 +31,7 @@ shops: list = [
     {
         "name": "XAE-12",
         "floor": 3,
-        "slots": 4,
+        "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0.3, 0.65, 0.05],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],
@@ -39,7 +39,7 @@ shops: list = [
     {
         "name": "Aquarium",
         "floor": 3,
-        "slots": 2,
+        "slots": 4,
         "reserved": ["divingSuit"],
         "luck":[],
         "pool": ["oxygenFlask", "harpoon", "healthPotion"],
@@ -47,7 +47,7 @@ shops: list = [
     {
         "name": "the Last Airbender",
         "floor": 3,
-        "slots": 4,
+        "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0, 0.7, 0.3],
         "pool": ["sword", "bow", "staff", "armor", "amulet", "healthPotion", "manaPotion"],

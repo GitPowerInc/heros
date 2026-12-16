@@ -9,13 +9,14 @@ def page1(gameState: dict) -> int:
     display(f"You have {gameState["health"]} health and {gameState["maxStorage"]} inventory slots.")
     display("Dungeon Master: the cave door is behind me.")
     display("Dungeon Master: are you new here? (Press Enter to show options.)")
-    choice:int=getchoices(["Yep!","Nah, let me cook"],["Dungeon Master: I'm sure you'll be fine. There's a Jelly Cube a few steps eastward, so you'll be able to test yourself there anyway.","Dungeon Master: your funeral. Or theirs."])
+    choice:int=getChoices(["Yep!","Nah, let me cook"],["Dungeon Master: I'm sure you'll be fine. There's a Jelly Cube a few steps eastward, so you'll be able to test yourself there anyway.","Dungeon Master: your funeral. Or theirs."])
 #fix so it doesn't give money over and over again if invalid choice
 
     # gives money only if user skips the tutorial (else, will be given after)
-    if res==1 or res==0:
+    if choice==1 or choice==0:
         gameState["gold"] += 10
         display("Dungeon Master: here, take these with you. They might be helpful in the future.")
         display(f"You now have {gameState["gold"]} gold.")
+        res=4
 
     return res
