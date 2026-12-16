@@ -265,7 +265,7 @@ def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
     gameState["inventory"].remove(newWeapon["name"])
     if formerWeapon != {}:
         gameState["inventory"].append(formerWeapon)
-    for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense"]:
+    for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense","maxMana","maxStamina"]:
         if stat in newWeapon:
             gameState[stat] += newWeapon[stat]
         if stat in formerWeapon:

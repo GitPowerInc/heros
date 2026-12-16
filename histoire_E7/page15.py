@@ -14,7 +14,7 @@ def page15(gameState: dict) -> int:
         res=17
     elif i==0:
         if "Silver Key" in gameState["consumables"]["other"]:
-            display("You open the door with your silver key. As you unlock the door, you feel the key in your hand slip through your hands.")
+            display("You open the door with your silver key. As you unlock the door, you feel the key slip through your hands.")
             display("As soon as it touches the ground, it becomes absorbed by some kind of blackhole or something.")
             display("Who cares though, you've already opened the door.")
             gameState["consumables"]["other"].pop("Silver Key")
