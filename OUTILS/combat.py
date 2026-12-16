@@ -291,12 +291,7 @@ def changeEquipment(gameState:dict)->None:
             for itemName in gameState["inventory"]:
                 item = fetchItemFromName(itemName)
                 if item["slot"] == "weapon":
-                    if gameState["class"] == "knight" and item["name"] in ["Wooden Sword", "Iron Sword", "Steel Sword", "Silver Blade", "Lucky Sword"]:
-                        equippableItems.append(item)
-                    elif gameState["class"] == "wizard" and item["name"] in ["Wooden Stick", "Oat Staff", "Crystal Staff", "Runed Staff", "Recursive Staff"]:
-                        equippableItems.append(item)
-                    elif gameState["class"] == "archer" and item["name"] in ["Wooden Bow", "Recurve Bow", "Long Bow", "Windforce Bow", "Heartseeker"]:
-                        equippableItems.append(item)
+                    equippableItems.append(item)
         
         elif i == 1:
             for item in gameState["inventory"]:
