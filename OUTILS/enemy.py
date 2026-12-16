@@ -120,13 +120,12 @@ enemy_dict = {
             "sprite": None,
             "drop": [{"name": "Bone", "amount": 1.5}, {"type": "xp", "amount": 76, "chance": 1.0}, {"type": "gold", "amount": 21, "chance": 1.0}],
             "specialAbilities": []
-        }
-    },
-        "weak_plant": {
+        },
+        "plant": {
             "uncommon": {
                 "name": "Evil Plant",
-                "health": 12,
-                "maxHealth": 12,
+                "health": 14,
+                "maxHealth": 14,
                 "phyStrength": 7,
                 "magicStrength": 5,
                 "phyDefense": 0,
@@ -134,25 +133,24 @@ enemy_dict = {
                 "dodge": 0,
                 "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"type": "xp", "amount": 27, "chance": 1.0}, {"type": "gold", "amount": 6, "chance": 1.0}],
+                "drop": [{"type": "xp", "amount": 30, "chance": 1.0}, {"type": "gold", "amount": 8, "chance": 1.0}],
                 "specialAbilities": []
-            },
-        },
-        "plant": {
-            "uncommon": {
+                },
+            "u-uncommon": {
                 "name": "Evil Plant",
-                "health": 14,
-                "maxHealth": 14,
-                "phyStrength": 4,
-                "magicStrength": 3,
+                "health": 12,
+                "maxHealth": 12,
+                "phyStrength": 5,
+                "magicStrength": 4,
                 "phyDefense": 0,
                 "magicDefense": 0,
                 "dodge": 0,
                 "attacks": [{"name": "Devour", "power": 5, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"type": "xp", "amount": 30, "chance": 1.0}, {"type": "gold", "amount": 8, "chance": 1.0}],
+                "drop": [{"type": "xp", "amount": 27, "chance": 1.0}, {"type": "gold", "amount": 6, "chance": 1.0}],
                 "specialAbilities": []
-            },
+                }
+            }
         },
         "zombie": {
             "common": {
