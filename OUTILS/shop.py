@@ -18,7 +18,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.75, 0.24, 0.01, 0],
-        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"],
     },
     {
         "name": "Bron the Collector",
@@ -26,7 +26,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.4, 0.4, 0.2, 0],
-        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"],
     },
     {
         "name": "XAE-12",
@@ -101,6 +101,13 @@ def determineItems(gameState:dict, shopIndex:int)->list:
     pickedItemNames:list = sample(shop["pool"], min(nbRandomItems,len(shop["pool"])))
     pickedItemNames += shop["reserved"]
     for itemName in pickedItemNames:
+        sumProbabilities = 0
+        i = 0
+        while randomFloat >= sumProbabilities:
+            sumProbabilities += shop["luck"][i]
+            if randomFloat < sumProbabilities:
+                rarity = allRarities[i]
+                
         res.append(dict())
         if itemName in ["weapon", "armor", "amulet"]:
             if itemName == "weapon":
@@ -112,12 +119,10 @@ def determineItems(gameState:dict, shopIndex:int)->list:
             randomFloat = random()
             sumProbabilities = 0
             i=0
-            while randomFloat >= sumProbabilities:
-                sumProbabilities += shop["luck"][i]
-                if randomFloat < sumProbabilities:
-                    res[-1]["name"] = items[itemName][allRarities[i]]["name"]
-                    res[-1]["price"] = items[itemName][allRarities[i]]["price"]
-                i += 1
+
+            res[-1]["name"] = items[itemName][rarity]["name"]
+            res[-1]["price"] = items[itemName][rarity]["price"]
+
         else:
             res[-1]["is consumable"] = True
             
@@ -130,7 +135,7 @@ def determineItems(gameState:dict, shopIndex:int)->list:
                 itemAmount = 1
                 
             
-            item = items[itemName][list(items[itemName].keys())[0]]
+            item = items[itemName][rarity]
             res[-1]["amount"] = int(itemAmount)
             res[-1]["price"] = item["price"]
             res[-1]["name"] = item["name"]
