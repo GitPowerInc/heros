@@ -1,5 +1,5 @@
 from OUTILS.enemy import enemy_dict
-from OUTILS.combat import combat
+from OUTILS.combat import *
 from OUTILS.display import *
 
 def page32(gameState: dict) -> int:
@@ -13,10 +13,7 @@ def page32(gameState: dict) -> int:
         gameState["health"]=gameState["maxHealth"]
         display("Your health has been fully restored.")
     else:
-        if "health_potion" in gameState["consumables"]["potion"].keys():
-            gameState["consumables"]["potion"]+=1
-        else:
-            gameState["consumables"]["potion"]=1
+        changeAmountConsumables(gameState,"potion","Health Potion",1)
         
             
     return res
