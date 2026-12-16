@@ -47,16 +47,16 @@ items: dict = { #rename item_dict later
     "bow": {
         "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
         "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 15, "magicStrength":12, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
-        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":20, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
-        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":42, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 25, "magicStrength":20, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 35, "magicStrength":42, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
         "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 50, "magicStrength":69, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]}
     },
     "staff": {
         "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 1, "phyStrength": 0, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
         "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 15, "phyStrength": 12, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},        
-        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "phyStrength": 4, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
-        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "phyStrength": 6, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
-        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "phyStrength": 60, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]}
+        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 25, "phyStrength": 18, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
+        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 40, "phyStrength": 30, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
+        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 60, "phyStrength": 60, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]}
     },
 # ------------------------------------------------------------------- purchasable armor
     "armor": {
@@ -68,11 +68,11 @@ items: dict = { #rename item_dict later
         "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 50, "magicDefense": 50}
     },
     "amulet": {
-        "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet",  "maxMana": 2, "maxStamina": 2},
-        "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "maxMana": 5, "maxStamina": 5},
-        "rare": {"name": "Gold Amulet", "price": 45, "slot": "amulet", "maxMana": 8, "maxStamina": 8},
-        "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "maxMana": 12, "maxStamina": 12},
-        "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "maxMana": 17, "maxStamina": 17}
+        "common": {"name": "Copper Amulet", "price": 12, "kind":"equipment", "slot": "amulet",  "maxMana": 2, "maxStamina": 2},
+        "uncommon": {"name": "Silver Amulet", "price": 25, "kind":"equipment", "slot": "amulet", "maxMana": 5, "maxStamina": 5},
+        "rare": {"name": "Gold Amulet", "price": 45, "kind":"equipment", "slot": "amulet", "maxMana": 8, "maxStamina": 8},
+        "epic": {"name": "Ruby Amulet", "price": 90, "kind":"equipment", "slot": "amulet", "maxMana": 12, "maxStamina": 12},
+        "legendary": {"name": "Soulstone Amulet", "price": 165, "kind":"equipment", "slot": "amulet", "maxMana": 17, "maxStamina": 17}
     },
 # ------------------------------------------------------------------- purcharable consumables
     "healthPotion": {
@@ -99,16 +99,16 @@ items: dict = { #rename item_dict later
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
     "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "desc": "opens the locked door on floor 1"}},
     "jelly": {"common": {"name": "Jelly", "kind":"potion", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
-    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "desc": "kinda useless, you can sell it though."}},
+    "bone": {"common": {"name": "Bone", "kind":"enemy drop", "price": 10, "desc": "kinda useless, you can sell it though."}},
 # -------------------------------------------------------------------- floor 1 drops
 
     "rageChili": {"common": {"name": "Rage Chili", "kind":"other", "price": 50, "desc": "special attack meant to be dropped by the pirate, stored as a trophy for this version"}},
     "dungeonKey": {"common": {"name": "Dungeon Key", "price": 12, "kind":"other", "desc": "allows escaping the mini-dungeon loop after 47"}},
-    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
+    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "kind":"equipment","slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
 # -------------------------------------------------------------------- floor 2 drop
 
     "divingSuit": {"common": {"name": "Diving Suit", "price": 60, "kind":"equipment", "slot":"armor", "phyDefense": 5, "desc": "lets you dive in the lake"}},
-    "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 20, "use": {"air": 1}, "desc": "one dive's worth of air"}},
+    "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 20, "kind":"equipment","use": {"air": 1}, "desc": "one dive's worth of air"}},
     "harpoon": {"common": {"name": "Harpoon", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
     "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 5, "desc": "a trophy, sell it"}},

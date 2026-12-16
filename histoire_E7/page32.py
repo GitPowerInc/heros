@@ -13,10 +13,10 @@ def page32(gameState: dict) -> int:
         gameState["health"]=gameState["maxHealth"]
         display("Your health has been fully restored.")
     else:
-        if "health_potion" in gameState["consumables"]["potions"].keys():
-            gameState["consumables"]["potions"]+=1
+        if "health_potion" in gameState["consumables"]["potion"].keys():
+            gameState["consumables"]["potion"]+=1
         else:
-            gameState["consumables"]["potions"]=1
+            gameState["consumables"]["potion"]=1
         
             
     return res

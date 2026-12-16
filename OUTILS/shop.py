@@ -10,7 +10,7 @@ shops: list = [
         "slots": 5,
         "reserved": ["silverKey"],
         "luck":[0.3, 0.67, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
-        "pool": ["10healthPotion", "10manaPotion","amulet","armor"], #"sword", "bow", "staff", 
+        "pool": ["10healthPotion", "10manaPotion","amulet","armor"]
     },
     {
         "name": "Michel",
@@ -18,7 +18,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.75, 0.24, 0.01, 0],
-        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"]
     },
     {
         "name": "Bron the Collector",
@@ -26,7 +26,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0.4, 0.4, 0.2, 0],
-        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "10healthPotion", "10manaPotion"]
     },
     {
         "name": "XAE-12",
@@ -34,7 +34,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0.3, 0.65, 0.05],
-        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"]
     },
     {
         "name": "Aquarium",
@@ -42,7 +42,7 @@ shops: list = [
         "slots": 4,
         "reserved": ["divingSuit"],
         "luck":[],
-        "pool": ["oxygenFlask", "harpoon", "healthPotion"],
+        "pool": ["oxygenFlask", "harpoon", "healthPotion"]
     },
     {
         "name": "the Last Airbender",
@@ -50,7 +50,7 @@ shops: list = [
         "slots": 5,
         "reserved": [],
         "luck": [0, 0, 0, 0.7, 0.3],
-        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"],
+        "pool": ["weapon", "armor", "amulet", "healthPotion", "manaPotion"]
     },
 ]
 
@@ -99,14 +99,16 @@ def determineItems(gameState:dict, shopIndex:int)->list:
     res = []
     nbRandomItems:int = shop["slots"] - len(shop["reserved"])
     pickedItemNames:list = sample(shop["pool"], min(nbRandomItems,len(shop["pool"])))
-    pickedItemNames += shop["reserved"]
+    pickedItemNames.insert(0,shop["reserved"])
     for itemName in pickedItemNames:
         sumProbabilities = 0
         i = 0
+        randomFloat = random()
         while randomFloat >= sumProbabilities:
             sumProbabilities += shop["luck"][i]
             if randomFloat < sumProbabilities:
                 rarity = allRarities[i]
+            i += 1
                 
         res.append(dict())
         if itemName in ["weapon", "armor", "amulet"]:
@@ -116,7 +118,6 @@ def determineItems(gameState:dict, shopIndex:int)->list:
             itemAmount = 1
             res[-1]["is consumable"] = False
             res[-1]["amount"] = 1
-            randomFloat = random()
             sumProbabilities = 0
             i=0
 
@@ -134,8 +135,10 @@ def determineItems(gameState:dict, shopIndex:int)->list:
             if itemAmount == "":
                 itemAmount = 1
                 
-            
-            item = items[itemName][rarity]
+            if len(items[itemName]) > 1:
+                item = items[itemName][rarity]
+            else:
+                item = items[itemName][list(items[itemName].keys())[0]]
             res[-1]["amount"] = int(itemAmount)
             res[-1]["price"] = item["price"]
             res[-1]["name"] = item["name"]
@@ -226,7 +229,7 @@ def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
 
             if item["amount"] > 1:
                 correctInput = False
-                while not correctInput:
+                while not correctInput and gameState["gold"] >= item["price"]:
                     amountBought = getAnswer(f"There are {int(item["amount"])} {item["name"]} {["for sale", "to sell"][int(isSelling)]}. How many do you want to {["buy", "sell"][int(isSelling)]}?")
                     if amountBought.isdigit():
                         amountBought = int(amountBought)
@@ -242,7 +245,7 @@ def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
                     res = ""
                 
                 else:
-                    if item["price"] * amountBought > gameState["gold"]:
+                    if item["price"] * amountBought > gameState["gold"] and not isSelling:
                         display(f"You cannot afford to buy {amountBought} {item["name"]}. You need {item["price"]*amountBought-gameState["gold"]} more gold.")
                         res = ""
                     else:
@@ -265,7 +268,7 @@ def sellItem(gameState:dict):
                 gameState["gold"] += chosenItem["price"]
 
                 gameState["inventory"].remove(chosenItemName)
-                printText(f"You sold {chosenItemName} for {chosenItem["price"]} gold.")
+                printText(f"You sold {chosenItemName} for {chosenItem["price"]*amountSold} gold.")
             else:
                 gameState["gold"] += chosenItem["price"] * amountSold
                 chosenItem["amount"] -= amountSold
@@ -281,7 +284,7 @@ def sellItem(gameState:dict):
         
 
 
-def shop(gameState, i:int)->None:
+def shop(gameState:dict, i:int)->None:
     """Manages the shops.
 
     Args:
