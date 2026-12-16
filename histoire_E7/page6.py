@@ -6,11 +6,11 @@ def page6(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
     enemyList = [enemy_dict["jellycube"]["common"].copy()]
 
-    print("A Jelly cube is blocking the way. It cannot attack, but it will provide you with useful food.")
+    display("A Jelly cube is blocking the way. It cannot attack, but it will provide you with useful food.")
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
-        print("After gathering that useful food, you continue.")
+        display("After gathering that useful food, you continue.")
         res = 7
     elif not hasWon:
         res=-1

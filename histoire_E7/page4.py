@@ -7,7 +7,7 @@ def page4(gameState: dict) -> int:
     choice:int = getChoices(["Yep!", "Uh, I'm not sure..."], ["",""])
 
     if choice==0 or choice==1:
-        print("Alright then. Bye bye!")
+        display("Alright then. Bye bye!")
         res = 5
 
     return res
