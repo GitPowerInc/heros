@@ -42,7 +42,33 @@ items: dict = { #rename item_dict later
         "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
         "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
         "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
+        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
+        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
+        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
         "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12},
+    },
+    "bow": {
+        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "spellAtk": 2},
+        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
+        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
+        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
+        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "spellAtk": 12},
+    },
+    "staff": {
+        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "spellAtk": 2, "maxMana": 10},
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},
+        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "maxMana": 35},
+        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9, "maxMana": 55},
+        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12, "maxMana": 80},
+    },
+# ------------------------------------------------------------------- armor
+    "armor": {
+        "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2},
+        "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
+        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
+        "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 7},
+        "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 12},
+        "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 18}
     },
     "bow": {
         "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "spellAtk": 2},
