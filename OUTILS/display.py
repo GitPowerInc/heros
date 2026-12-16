@@ -48,12 +48,13 @@ def getAnswer(text: str) -> str:
     return input("> ") #avoid skipping inputs/swallowing enters
 
 
-def getChoices(choiceList:list,outputs:list)->int: # modify so that it print() every 3 choices.
+def getChoices(choiceList:list,outputs:list, default:int = 0)->int: # modify so that it print() every 3 choices.
     """Asks something to the user, prints an answer and returns which option the user chose. 
 
     Args:
         choiceList (list): The list of the different choices, stored as strings
         outputs (list): The different prints possible corresponding to each possibility
+        default (int): The default choice, in case the user enters an incorrect input
 
     Returns:
         int: The index of the choice the user made.
@@ -66,6 +67,7 @@ def getChoices(choiceList:list,outputs:list)->int: # modify so that it print() e
         strChoices += str(i+1) + " - " + str(choiceList[i])
 
     while res == -1:
+        res = default
         userChoice = getAnswer(strChoices)
         
         for i in range(len(choiceList)):
