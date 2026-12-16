@@ -5,8 +5,8 @@ from OUTILS.display import *
 #[+++++++++------] (red, blue, purple etc)
 
 barLength:int=15
-filled:str="+"
-empty:str="-"
+filled:str="■"
+empty:str=" "
 defaultColor:str="\033[0m"
 stats:list=["health", "stamina", "mana", "XP"]
 colors:dict={

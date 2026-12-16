@@ -104,8 +104,8 @@ items: dict = { #rename item_dict later
     "harpoon": {"common": {"name": "Harpoon", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "found in the secret room (81)"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
-    "jelly": {"common": {"name": "Jelly", "kind":"enemy drop", "price": 2, "desc": "a trophy, sell it"}},
-    "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 3, "desc": "a trophy, sell it"}},
+    "jelly": {"common": {"name": "Jelly", "kind":"enemy drop", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
+    "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 5, "desc": "a trophy, sell it"}},
     "rageChili": {"common": {"name": "Rage Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}}
 }
 
