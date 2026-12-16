@@ -89,6 +89,7 @@ def chooseAttack(gameState:dict)->str:
     return res
                 
 def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prints and inputs, we will have to replace by our display functions. -- fixed
+    # To do: change the color of the number of HP, which would become yellow, then red when the enemy loses health.
     """Allows to pick an enemy from possible choices while displaying each enemy's health.
 
     Args:
