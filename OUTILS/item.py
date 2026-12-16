@@ -42,9 +42,6 @@ items: dict = { #rename item_dict later
         "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
         "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
         "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
-        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
-        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
-        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
         "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12},
     },
     "bow": {
