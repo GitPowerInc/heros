@@ -13,8 +13,5 @@ def page47(gameState: dict) -> int:
     
     gameState["unlockedAttacks"].append("Super-Duper Mega Attack")
     display("You have unlocked Super-Duper Mega attack!")
-
-    gameState["inventory"].append("Lucky Sword") #add Bulletproof vest
-    display("You have found a Lucky Sword!")
     
     return res
