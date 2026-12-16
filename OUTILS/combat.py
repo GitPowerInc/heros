@@ -145,9 +145,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
         bool: True if the player attacked, False otherwise.
     """    
     atkName:str = chooseAttack(gameState)
-    if atkName == "I changed my mind":
-        res = False
-    if atkName == "I changed my mind":
+    if atkName == "Back":
         res = False
     else:
         res = True
