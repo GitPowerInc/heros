@@ -257,7 +257,7 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
             display(f"You got {earnedStamina} mana with {chosenConsumableName}, you now have {gameState["stamina"]}/{gameState["maxStamina"]} stamina.")
 
         else:
-            print(f"Warning: effect {list(chosenConsumable["use"].keys)[0]} not implemented (from playerConsumable)")
+            print(f"Warning: effect {list(chosenConsumable["use"].keys())[0]} not implemented (from playerConsumable)")
         
         gameState["consumables"][key][chosenConsumableName] -= 1
         if gameState["consumables"][key][chosenConsumableName] == 0:
