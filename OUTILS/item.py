@@ -93,20 +93,27 @@ items: dict = { #rename item_dict later
         "common": {"name": "Small Stamina Potion", "price": 9, "kind":"potion", "use": {"stamina": 10}},
         "uncommon": {"name": "Stamina Potion", "price": 18, "kind":"potion", "use": {"stamina": 20}},
         "rare": {"name": "Greater Stamina Potion", "price": 32, "kind":"potion", "use": {"stamina": 35}},
-        "epic": {"name": "Arcane Elixir", "price": 54, "kind":"potion", "use": {"stamina": 60}},
-        "legendary": {"name": "Star Draught", "price": 90, "kind":"potion", "use": {"stamina": 100}}
+        "epic": {"name": "Arcamina Elixir", "price": 54, "kind":"potion", "use": {"stamina": 60}},
+        "legendary": {"name": "Stam' Draught", "price": 90, "kind":"potion", "use": {"stamina": 100}}
     },
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
-    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potions", "use": {"clear": "poisoned"}, "desc": "clears poison"}},
     "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
+    "jelly": {"common": {"name": "Jelly", "kind":"potion", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
+    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "flag": "silverKey", "desc": "kinda useless, you can sell it though."}},
+# -------------------------------------------------------------------- floor 1 drops
+
+    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
+# -------------------------------------------------------------------- floor 2 drops
+
     "divingSuit": {"common": {"name": "Diving Suit", "price": 60, "kind":"equipment", "slot":"armor", "phyDefense": 5, "desc": "lets you dive in the lake"}},
     "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 20, "use": {"air": 1}, "desc": "one dive's worth of air"}},
     "harpoon": {"common": {"name": "Harpoon", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
-    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "found in the secret room (81)"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
-    "jelly": {"common": {"name": "Jelly", "kind":"potion", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
     "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 5, "desc": "a trophy, sell it"}},
-    "rageChili": {"common": {"name": "Rage Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}}
+    "rageChili": {"common": {"name": "Rage Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}},
+    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potions", "use": {"clear": "poisoned"}, "desc": "clears poison"}}
+# -------------------------------------------------------------------- floor 3 drops + currently unreleased
+
 }
 
 def fetchItemFromName(name:str):
