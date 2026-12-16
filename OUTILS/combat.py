@@ -509,7 +509,7 @@ def appliedManaGain(target:dict, amount:int)->int:
 
 
 def regen(gameState:dict):
-    """Regens mana or stamina (depending on the class) if the user chose to use their turn for this.
+    """Regens mana or stamina (depending on the class) if the user chose to use their turn for this. Very spacially optimized btw.
 
     Args:
         gameState (dict): The game state.
