@@ -4,7 +4,7 @@ from OUTILS.display import *
 
 def page13(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
-    enemyList = [enemy_dict["weak_plant"]["uncommon"].copy()]
+    enemyList = [enemy_dict["plant"]["u-uncommon"].copy()]
 
     display("You stepped on the plant. A growl escaped from its insides.")
 

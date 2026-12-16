@@ -64,7 +64,7 @@ items: dict = { #rename item_dict later
         "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
         "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
         "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 15, "magicDefense": 13},
-        "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 30, "magicDefense": 25},
+        "epic": {"name": "Mighty Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 30, "magicDefense": 25},
         "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 50, "magicDefense": 50}
     },
     "amulet": {
@@ -97,11 +97,13 @@ items: dict = { #rename item_dict later
         "legendary": {"name": "Stam' Draught", "price": 90, "kind":"potion", "use": {"stamina": 100}}
     },
 # -------------------------------------------------------------------- single-rarity items (quest, drops)
-    "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "flag": "silverKey", "desc": "opens the locked door on floor 1"}},
+    "silverKey": {"common": {"name": "Silver Key", "price": 12, "kind":"other", "desc": "opens the locked door on floor 1"}},
     "jelly": {"common": {"name": "Jelly", "kind":"potion", "price": 2, "use": {"health": 10}, "desc": "heals a little when eaten."}},
-    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "flag": "silverKey", "desc": "kinda useless, you can sell it though."}},
+    "bone": {"common": {"name": "Bone", "kind":"other", "price": 10, "desc": "kinda useless, you can sell it though."}},
 # -------------------------------------------------------------------- floor 1 drops
 
+    "rageChili": {"common": {"name": "Rage Chili", "kind":"other", "price": 50, "desc": "special attack meant to be dropped by the pirate, stored as a trophy for this version"}},
+    "dungeonKey": {"common": {"name": "Dungeon Key", "price": 12, "kind":"other", "desc": "allows escaping the mini-dungeon loop after 47"}},
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
 # -------------------------------------------------------------------- floor 2 drop
 
@@ -110,8 +112,7 @@ items: dict = { #rename item_dict later
     "harpoon": {"common": {"name": "Harpoon", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
     "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 5, "desc": "a trophy, sell it"}},
-    "rageChili": {"common": {"name": "Rage Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}},
-    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potions", "use": {"clear": "poisoned"}, "desc": "clears poison"}}
+    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potion", "use": {"clear": "poisoned"}, "desc": "clears poison"}}
 # -------------------------------------------------------------------- floor 3 drops + currently unreleased
 
 }

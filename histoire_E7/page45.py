@@ -5,10 +5,13 @@ from OUTILS.display import *
 def page45(gameState: dict) -> int:
     res: int = 46                  # par défaut : cas non prévu
     enemyList = []
-
     display("???: You are getting closer...")
 
-    display("Progress: 8/9")
+    if gameState["firstLoop"]:
+        display("Progress: 8/9")
+    else:
+        display("Progress: 8/8")
+        res=37
 
     for i in range(4):
         enemyList.append(enemy_dict["jellycube"]["rare"].copy())

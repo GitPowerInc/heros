@@ -8,8 +8,11 @@ def page43(gameState: dict) -> int:
 
     display("???: I fear I may have underestimated you.")
 
-    display("Progress: 6/9 (nice)")
-
+    if gameState["firstLoop"]:
+        display("Progress: 6/9 (nice)")
+    else:
+        display("Progress: 6/8")
+        
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
         res = 44

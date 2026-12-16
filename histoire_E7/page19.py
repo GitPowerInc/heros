@@ -8,10 +8,10 @@ def page19(gameState: dict) -> int:
 
     if choice==0:
         #set flag endedKnight to true 
-        gameState["hasSpared"]=True
         res = 20
     elif choice==1:
         #set flag endedKnight to false 
+        gameState["hasSpared"]=True
         res = 20
 
     display("Bravo, you have reached the end of floor 1! Press any key to continue:")
