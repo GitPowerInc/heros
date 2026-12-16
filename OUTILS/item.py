@@ -38,25 +38,25 @@ baseCapacity: int = 3
 items: dict = { #rename item_dict later 
 # ------------------------------------------------------------------ purchasable weapons
     "sword": {
-        "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0},
-        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "phyStrength": 10, "magicStrength":3},
-        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "phyStrength": 20, "magicStrength":14},
-        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "phyStrength": 40, "magicStrength":40},
-        "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "phyStrength": 60, "magicStrength":67}
+        "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]},
+        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "phyStrength": 10, "magicStrength":3, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]},
+        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "phyStrength": 20, "magicStrength":14, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]},
+        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "phyStrength": 40, "magicStrength":40, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]},
+        "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "phyStrength": 60, "magicStrength":67, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]}
     },
     "bow": {
-        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0},
-        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 4, "magicStrength":12},
-        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":20},
-        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":42},
-        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 50, "magicStrength":69}
+        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 4, "magicStrength":12, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":20, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":42, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 50, "magicStrength":69, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]}
     },
     "staff": {
-        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 1, "phyStrength": 0},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "phyStrength": 2},        
-        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "phyStrength": 4},
-        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "phyStrength": 6},
-        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "phyStrength": 60}
+        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 1, "phyStrength": 0, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "phyStrength": 2, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},        
+        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "phyStrength": 4, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
+        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "phyStrength": 6, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
+        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "phyStrength": 60, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]}
     },
 # ------------------------------------------------------------------- purchasable armor
     "armor": {

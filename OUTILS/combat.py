@@ -54,9 +54,16 @@ def chooseAttack(gameState:dict)->str:
     res:str = ""
     availableAttacks = []
     outputs = []
-    for atkName in gameState["unlockedAttacks"]: 
-        availableAttacks += [atkName]
-        outputs += ["You chose " + atkName]
+    for atkName in gameState["unlockedAttacks"]:
+        if gameState["equipped"]["weapon"] != None:
+            if atkName in fetchItemFromName(gameState["equipped"]["weapon"])["possible attacks"]:
+                availableAttacks += [atkName]
+                outputs += ["You chose " + atkName]
+            
+        else:
+            availableAttacks = ["Cute Punch"]
+            outputs += ["You chose Cute Punch"]
+            
     availableAttacks += ["Back"]
     outputs += [""]
 
