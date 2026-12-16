@@ -143,13 +143,15 @@ items: dict = { #rename item_dict later
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "found in the secret room (81)"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
     "jelly": {"common": {"name": "Jelly", "kind":"enemy drop", "price": 2, "desc": "a trophy, sell it"}},
-    "pirateChili": {"common": {"name": "Pirate Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}},
+    "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 3, "desc": "a trophy, sell it"}},
+    "rageChili": {"common": {"name": "Rage Chili", "kind":"enemy drop", "price": 50, "desc": "the pirate's trophy"}},
 }
 
 def fetchItemFromName(name:str):
     res = {}
     for itemType in items:
-        for item in items[itemType]:
-            if items[itemType][item]["name"] == name:
-                res = items[itemType][item]
+        for rarity in items[itemType]:
+            if items[itemType][rarity]["name"] == name:
+                res = items[itemType][rarity]
+            
     return res

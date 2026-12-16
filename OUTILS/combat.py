@@ -58,8 +58,6 @@ def chooseAttack(gameState:dict)->str:
         outputs += ["You chose " + atkName]
     availableAttacks += ["Back"]
     outputs += [""]
-    availableAttacks += ["Back"]
-    outputs += [""]
 
     while res == "":
         printText("Choose an attack:\n") 
