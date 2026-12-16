@@ -56,9 +56,9 @@ def chooseAttack(gameState:dict)->str:
     for atkName in gameState["unlockedAttacks"]: 
         availableAttacks += [atkName]
         outputs += ["You chose " + atkName]
-    availableAttacks += ["I changed my mind"]
+    availableAttacks += ["Back"]
     outputs += [""]
-    availableAttacks += ["I changed my mind"]
+    availableAttacks += ["Back"]
     outputs += [""]
 
     while res == "":
@@ -146,9 +146,9 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
         bool: True if the player attacked, False otherwise.
     """    
     atkName:str = chooseAttack(gameState)
-    if atkName == "I changed my mind":
+    if atkName == "Back":
         res = False
-    if atkName == "I changed my mind":
+    if atkName == "Back":
         res = False
     else:
         res = True
@@ -221,7 +221,7 @@ def playerScroll(gameState:dict, enemies:list)->bool:
     scrollNames = []
     for scroll in list(gameState["consumables"]["scroll"].keys()):
         scrollNames.append(scroll["name"])
-    scrollNames.append("I changed my mind")
+    scrollNames.append("Back")
     printText("What scroll do you want to use?\n")
     i = getChoices(scrollNames,len(scrollNames)*[""])
     if i == len(scrollNames) -1:
@@ -256,7 +256,7 @@ def playerPotion(gameState:dict, enemies:list)->bool:
     potionNames = []
     for potion in list(gameState["consumables"]["potion"].keys()):
         potionNames.append(potion["name"])
-    potionNames.append("I changed my mind")
+    potionNames.append("Back")
     printText("What potion do you want to use?\n")
     i = getChoices(potionNames,len(potionNames)*[""])
     if i == len(potionNames) -1:
@@ -298,7 +298,6 @@ def changeEquipment(gameState:dict)->None:
             i = getChoices(["My weapon", "My armor", "My amulet", "I'm done!"], [""]*4)
         
         if i == 0:
-
             for itemName in gameState["inventory"]:
                 item = fetchItemFromName(itemName)
                 if item["slot"] == "weapon":
@@ -311,11 +310,13 @@ def changeEquipment(gameState:dict)->None:
         
         elif i == 1:
             for item in gameState["inventory"]:
+                item = fetchItemFromName(item)
                 if item["slot"] == "armor":
                     equippableItems.append(item)
 
         elif i == 2:
             for item in gameState["inventory"]:
+                item = fetchItemFromName(item)
                 if item["slot"] == "amulet":
                     equippableItems.append(item)
         
@@ -330,7 +331,7 @@ def changeEquipment(gameState:dict)->None:
                 for item in equippableItems:
                     equippableItemNames.append(item["name"])
                     outputs.append("You equipped " + item["name"])
-                equippableItemNames.append("I changed my mind.")
+                equippableItemNames.append("Back")
                 outputs.append("")
                 userChoice = getChoices(equippableItemNames, outputs)
 
@@ -362,6 +363,8 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
         optionList.remove("Read a scroll")
     if gameState["consumables"]["potion"] == dict():
         optionList.remove("Use a potion")
+    if not firstTurn:
+        optionList.remove("Change equipment")
     hasDoneSomething = False
     while not hasDoneSomething:
         i = getChoices(optionList, len(optionList)*[""])
@@ -377,7 +380,8 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
             hasDoneSomething = playerScroll(gameState, enemies)
         elif chosenOption == "Change equipment":
             changeEquipment(gameState)
-            hasDoneSomething = not firstTurn
+            optionList.remove("Change equipment")
+            
         else:
             print("Warning: that choice is not supported (from playerTurn)")
     return None

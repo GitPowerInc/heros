@@ -1,5 +1,5 @@
 from random import random,sample
-from OUTILS.item import items, allRarities
+from OUTILS.item import *
 from OUTILS.display import *
 
 shops: list = [
@@ -88,7 +88,7 @@ def determineItems(shopIndex:int)->list:
     """Randomly picks items in the item pool of a shop.
 
     Args:
-        shopIndex (int): The  index of the shop.
+        shopIndex (int): The index of the shop.
 
     Returns:
         list: The list of items picked, each item being a dictionnary.
@@ -97,9 +97,9 @@ def determineItems(shopIndex:int)->list:
     shop = shops[shopIndex]
     res = []
     nbRandomItems:int = shop["slots"] - len(shop["reserved"])
-    pickedItemNames:list = sample(shop["pool"], nbRandomItems)
+    pickedItemNames:list = sample(shop["pool"], min(nbRandomItems,len(shop["pool"])))
     pickedItemNames += shop["reserved"]
-    for name2 in pickedItemNames: # I will have to change name2 for something else, but for the moment, I do this to avoid issues and because I can't think of a better name (again).
+    for itemName in pickedItemNames:
         res.append(dict())
         if name2 in ["sword", "bow", "staff", "armor", "amulet"]:
             itemAmount = 1
@@ -135,6 +135,27 @@ def determineItems(shopIndex:int)->list:
     return res
 
 
+def listSellableItems(gameState:dict)->list:
+    """Lists the items the player can sell.
+
+    Args:
+        gameState (dict): The game state.
+
+    Returns:
+        list: The list of items the user can sell, each item being a dictionnary.
+    """
+    res = []
+    for itemName in gameState["inventory"]: # I will have to change name2 for something else, but for the moment, I do this to avoid issues and because I can't think of a better name (again).
+        itemDict = fetcfetchItemFromName(itemName)
+        res.append({"name":itemDict["name"], "price":itemDict["price"]//2, "amount":1})
+    for itemKind in gameState["consumables"]:
+        for itemName in  gameState["consumables"][itemKind]:
+            itemDict = fetcfetchItemFromName(itemName)
+            res.append({"name":itemDict["name"], "price":itemDict["price"]//2, "amount":gameState["consumables"][itemKind][itemName]})
+
+    return res
+
+
 def canBuySomething(gameState:dict, itemList:list)->bool:
     """Checks whether or not the player has enough gold to buy something in the shop.
 
@@ -156,12 +177,13 @@ def canBuySomething(gameState:dict, itemList:list)->bool:
     
 
 
-def getItemChoice(gameState:dict, itemList:list)->str:
+def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
     """Asks the user about the item they want.
 
     Args:
         gameState (dict): The game state
         itemList (list): The list of items, each of them being stored as a dictionary.
+        isSelling (bool): Whether or not the user sell item instead of buying.
 
     Returns:
         str: The name of the item.
@@ -185,7 +207,7 @@ def getItemChoice(gameState:dict, itemList:list)->str:
 
         else:
             item = itemList[indexChoice]
-            if item["price"]>gameState["gold"]:
+            if item["price"]>gameState["gold"] and not isSelling:
                 printText(f"You cannot afford to buy a {item["name"]}. You need {item["price"]-gameState["gold"]} more gold.\n")
                 res = ""
             else:
@@ -194,7 +216,7 @@ def getItemChoice(gameState:dict, itemList:list)->str:
         if item["amount"] > 1:
             correctInput = False
             while not correctInput:
-                amountBought = getAnswer(f"There are {item["amount"]} {item["name"]} for sale. How many do you want to buy?")
+                amountBought = getAnswer(f"There are {item["amount"]} {item["name"]} {["for sale", "to sell"][int(isSelling)]}. How many do you want to {["nbuy", "sell"][int(isSelling)]}?")
                 if amountBought.isdigit():
                     amountBought = int(amountBought)
                     if amountBought > 0 and amountBought <= item["amount"]:
@@ -214,8 +236,19 @@ def getItemChoice(gameState:dict, itemList:list)->str:
 
 
 def sellItem(gameState:dict):
-    # to do
-    pass
+    itemList = listSellableItems(gameState)
+    chosenItemName = ""
+    while not chosenItemName != "Back":
+        chosenItemName, amountSold =  getItemChoice(gameState, itemList, isSelling=True)
+        if not chosenItemName != "Back":
+            chosenItem = fetchItemFromName(chosenItme)
+            if chosenItem["kind"] == "equipment":
+                gameState["gold"] += chosenItem["price"]//2
+                itemList.remove(chosenItemName)
+                gameState["inventory"].remove(chosenItemName)
+                printText(f"You sold {chosenItemName} for {chosenItem["price"]//2} gold.")
+            
+        
 
 
 def shop(gameState, i:int)->None:
