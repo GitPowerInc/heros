@@ -224,10 +224,11 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     for consumable in gameState["consumables"][key]:
         consumableNames.append(consumable)
         choices.append(consumable + f" (you have {gameState["consumables"][key][consumable]} left)")
-    consumableNames.append("Back")
+    choices.append("Back")
+    
     printText(f"What {key} do you want to use?\n")
-    i = getChoices(choices,len(consumableNames)*[""])
-    if i == len(consumableNames) -1:
+    i = getChoices(choices,(len(consumableNames)+1)*[""])
+    if i == len(consumableNames):
         res = False
     else:
         chosenConsumableName = consumableNames[i]
