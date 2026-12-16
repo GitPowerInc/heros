@@ -201,8 +201,8 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
     return res
-    
-    
+
+
 
 
 def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-playerScroll, generalization of playerPotion for optimal use with all consumables
@@ -252,8 +252,8 @@ def playerPotion(gameState:dict, enemies:list)->bool:
         _type_: _description_
     """
     potionNames = []
-    for potion in list(gameState["consumables"]["potion"].keys()):
-        potionNames.append(potion["name"])
+    for potionName in list(gameState["consumables"]["potion"].keys()):
+        potionNames.append(potionName)
     potionNames.append("Back")
     printText("What potion do you want to use?\n")
     i = getChoices(potionNames,len(potionNames)*[""])
