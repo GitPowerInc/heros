@@ -145,8 +145,10 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
         bool: True if the player attacked, False otherwise.
     """    
     atkName:str = chooseAttack(gameState)
-    if atkName == "Back":
-        res = False 
+    if atkName == "I changed my mind":
+        res = False
+    if atkName == "I changed my mind":
+        res = False
     else:
         res = True
         res = True
@@ -216,13 +218,13 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     Returns:
         bool: _description_
     """
-    consumableNames = []
-    for consumableName in list(gameState["consumables"][key].keys()):
-        consumableNames.append(consumableName)
-    consumableNames.append("Back")
-    printText(f"What {key} do you want to use?\n")
-    i = getChoices(consumableNames,len(consumableNames)*[""])
-    if i == len(consumableNames) -1:
+    scrollNames = []
+    for scroll in list(gameState["consumables"]["scroll"].keys()):
+        scrollNames.append(scroll["name"])
+    scrollNames.append("I changed my mind")
+    printText("What scroll do you want to use?\n")
+    i = getChoices(scrollNames,len(scrollNames)*[""])
+    if i == len(scrollNames) -1:
         res = False
     else:
         chosenconsumableName = consumableNames[i]
@@ -252,9 +254,9 @@ def playerPotion(gameState:dict, enemies:list)->bool:
         _type_: _description_
     """
     potionNames = []
-    for potionName in list(gameState["consumables"]["potion"].keys()):
-        potionNames.append(potionName)
-    potionNames.append("Back")
+    for potion in list(gameState["consumables"]["potion"].keys()):
+        potionNames.append(potion["name"])
+    potionNames.append("I changed my mind")
     printText("What potion do you want to use?\n")
     i = getChoices(potionNames,len(potionNames)*[""])
     if i == len(potionNames) -1:
