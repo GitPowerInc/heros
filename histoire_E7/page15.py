@@ -8,11 +8,11 @@ def page15(gameState: dict) -> int:
     display("The second one seems to be locked, and too solid to be broken.")
     display("But with the right key, you should be able to open it.")
     
-    i=getChoices(["Continue passing the usual door","Try to open the locked door"],["You enter in the next room","You try to open the locked door"])
+    i=getChoices(["Try to open the locked door","Continue passing the usual door"],["You try to open the locked door","You enter in the next room"])
 
-    if i==0:
+    if i==1:
         res=17
-    elif i==1:
+    elif i==0:
         if "Silver Key" in gameState["consumables"]["other"]:
             display("You open the door with your silver key.")
             res=16
