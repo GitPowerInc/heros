@@ -7,8 +7,8 @@ shops: list = [
     {
         "name": "Joe Mama",
         "floor": 1,
-        "slots": 3,
-        "reserved": ["silverKey"],
+        "slots": 6,
+        "reserved": ["silverKey",""],
         "luck":[0, 0.97, 0.03, 0, 0], # probability of having respectively a common, uncommon, rare, epic or legendary item
         "pool": ["armor", "10healthPotion", "10manaPotion"],#"sword", "bow", "staff", 
     },

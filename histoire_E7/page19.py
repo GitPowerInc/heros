@@ -3,23 +3,16 @@ from OUTILS.display import *
 def page19(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
-    print("The Corrupted Knight seems to be hors de combat. Do you want to spare him, or slay him and ensure he will not come back?")
-    input("")
-    print("1 - End   2 - Spare")
-    choice: str = input("> ")
+    display("The Corrupted Knight seems to be hors de combat. Do you want to spare him, or slay him and ensure he will not come back?")
+    choice=getChoices(["End","Spare"],["You throw your weapon at him. A pool emerges as you leave him.","You decide to leave him. He has already endured enough as it is."])
 
-    if choice=="1":
-        print("You throw your weapon at him. A pool emerges as you leave him.")
+    if choice==0:
         #set flag endedKnight to true 
         gameState["hasSpared"]=True
         res = 20
-    elif choice=="2":
-        print("You decide to leave him as is. He has already endured enough as it is.")
+    elif choice==1:
         #set flag endedKnight to false 
         res = 20
-    else:
-        print("Invalid choice.")
-        res = 19                  # on reste sur cette page
 
     display("Bravo, you have reached the end of floor 1! Press any key to continue:")
 

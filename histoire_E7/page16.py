@@ -4,7 +4,7 @@ def page16(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     display("As you enter the room, you find a big, silver chest waiting for you.")
-    null:int=getAnswer("Press any key to open.")
+    null:str=getAnswer("Press any key to open.")
 
     gameState["gold"]+=25
     gameState["inventory"].append("Silver Armor")

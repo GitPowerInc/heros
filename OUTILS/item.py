@@ -39,9 +39,9 @@ items: dict = {
 # ------------------------------------------------------------------ weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 10, "slot": "weapon", "spellAtk": 2},
-        "uncommon": {"name": "Iron Sword", "price": 20, "slot": "weapon", "spellAtk": 4},
-        "rare": {"name": "Steel Sword", "price": 35, "slot": "weapon", "spellAtk": 6},
-        "epic": {"name": "Silver Blade", "price": 65, "slot": "weapon", "spellAtk": 9},
+        "uncommon": {"name": "Silver Sword", "price": 20, "slot": "weapon", "spellAtk": 4},
+        "rare": {"name": "Steelix Sword", "price": 35, "slot": "weapon", "spellAtk": 6},
+        "epic": {"name": "Blade of Heart", "price": 65, "slot": "weapon", "spellAtk": 9},
         "legendary": {"name": "Lucky Sword", "price": 125, "slot": "weapon", "spellAtk": 12},
     },
     "bow": {
@@ -62,7 +62,7 @@ items: dict = {
     "armor": {
         "common": {"name": "Leather Jacket", "price": 12, "slot": "armor", "phyDefense": 2},
         "uncommon": {"name": "Bulletproof Vest", "price": 20, "slot": "armor", "phyDefense": 4},
-        "u-uncommon": {"name": "Silver Armor", "price": 20, "slot": "armor", "phyDefense": 4},
+        "u-rare": {"name": "Silver Armor", "price": 20, "slot": "armor", "phyDefense": 6},
         "rare": {"name": "Serpent Armor", "price": 40, "slot": "armor", "phyDefense": 7},
         "epic": {"name": "Gaga Armor", "price": 75, "slot": "armor", "phyDefense": 12},
         "legendary": {"name": "Bedrock Armor", "price": 145, "slot": "armor", "phyDefense": 18},
