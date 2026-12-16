@@ -35,7 +35,7 @@ baseCapacity: int = 3
 
 
 # ------------------------------------------------------------------ catalogue
-items: dict = { #rename item_dict later
+items: dict = { #rename item_dict later 
 # ------------------------------------------------------------------ weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "spellAtk": 2},
@@ -53,7 +53,7 @@ items: dict = { #rename item_dict later
     },
     "staff": {
         "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "spellAtk": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},
+        "uncommon": {"name": "Oat Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},
         "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "maxMana": 35},
         "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9, "maxMana": 55},
         "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12, "maxMana": 80},
@@ -67,39 +67,6 @@ items: dict = { #rename item_dict later
         "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 12},
         "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 18}
     },
-    "bow": {
-        "common": {"name": "Wooden Bow", "price": 12, "slot": "weapon", "spellAtk": 2},
-        "uncommon": {"name": "BowBow", "price": 22, "slot": "weapon", "spellAtk": 4},
-        "rare": {"name": "Long Bow", "price": 40, "slot": "weapon", "spellAtk": 6},
-        "epic": {"name": "Windforce Bow", "price": 72, "slot": "weapon", "spellAtk": 9},
-        "legendary": {"name": "Heartseeker", "price": 138, "slot": "weapon", "spellAtk": 12},
-        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "spellAtk": 2},
-        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "spellAtk": 4},
-        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "spellAtk": 6},
-        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "spellAtk": 9},
-        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "spellAtk": 12},
-    },
-    "staff": {
-        "common": {"name": "Wooden Stick", "price": 10, "slot": "weapon", "spellAtk": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "slot": "weapon", "spellAtk": 4, "maxMana": 20},
-        "rare": {"name": "Crystal Staff", "price": 35, "slot": "weapon", "spellAtk": 6, "maxMana": 35},
-        "epic": {"name": "Runed Staff", "price": 65, "slot": "weapon", "spellAtk": 9, "maxMana": 55},
-        "legendary": {"name": "Recursive Staff", "price": 125, "slot": "weapon", "spellAtk": 12, "maxMana": 80},
-        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "spellAtk": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},
-        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "maxMana": 35},
-        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9, "maxMana": 55},
-        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12, "maxMana": 80},
-    },
-# ------------------------------------------------------------------- armor
-    "armor": {
-        "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2},
-        "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
-        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
-        "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 7},
-        "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 12},
-        "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 18},
-    },
     "amulet": {
         "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet", "magicDefense": 2, "maxMana": 10},
         "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "magicDefense": 4, "maxMana": 20},
@@ -109,16 +76,11 @@ items: dict = { #rename item_dict later
     },
 # ------------------------------------------------------------------- consumables
     "healthPotion": {
-        "common": {"name": "Small Health Potion", "price": 9, "kind":"potion", "use": {"health": 20}},
-        "uncommon": {"name": "Health Potion", "price": 18, "kind":"potion", "use": {"health": 40}},
-        "rare": {"name": "Greater Health Potion", "price": 32, "kind":"potion", "use": {"health": 70}},
-        "epic": {"name": "Mega Health Potion", "price": 54, "kind":"potion", "use": {"health": 120}},
-        "legendary": {"name": "Dev Gods Health Potion", "price": 90, "kind":"potion", "use": {"health": 200}},
-        "common": {"name": "Small Health Potion", "price": 9, "kind":"potion", "use": {"health": 20}},
-        "uncommon": {"name": "Health Potion", "price": 18, "kind":"potion", "use": {"health": 40}},
-        "rare": {"name": "Greater Health Potion", "price": 32, "kind":"potion", "use": {"health": 70}},
-        "epic": {"name": "Mega Health Potion", "price": 54, "kind":"potion", "use": {"health": 120}},
-        "legendary": {"name": "Dev Gods Health Potion", "price": 90, "kind":"potion", "use": {"health": 200}},
+        "common": {"name": "Small Potion", "price": 9, "kind":"potion", "use": {"health": 20}},
+        "uncommon": {"name": "Potion", "price": 18, "kind":"potion", "use": {"health": 40}},
+        "rare": {"name": "Greater Potion", "price": 32, "kind":"potion", "use": {"health": 70}},
+        "epic": {"name": "Elixir", "price": 54, "kind":"potion", "use": {"health": 120}},
+        "legendary": {"name": "Phoenix Tear", "price": 90, "kind":"potion", "use": {"health": 200}},
     },
     "manaPotion": {
         "common": {"name": "Small Mana Potion", "price": 9, "kind":"potion", "use": {"mana": 10}},

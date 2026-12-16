@@ -145,9 +145,9 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
         bool: True if the player attacked, False otherwise.
     """    
     atkName:str = chooseAttack(gameState)
-    if atkName == "Back":
+    if atkName == "I changed my mind":
         res = False
-    if atkName == "Back":
+    if atkName == "I changed my mind":
         res = False
     else:
         res = True
@@ -207,27 +207,28 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
     
 
 
-def playerScroll(gameState:dict, enemies:list)->bool:
-    """To do
+def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-playerScroll, generalization of playerPotion for optimal use with all consumables
+    """Picks a consumable from available possibilities.
 
     Args:
         gameState (dict): User gameState.
-        enemies (list): List of possible enemies.
+        enemies (list): Target enemy used.
+        key (str, optional): Key name for the consumable. Defaults to "potion".
 
     Returns:
-        _type_: _description_
+        bool: _description_
     """
     scrollNames = []
     for scroll in list(gameState["consumables"]["scroll"].keys()):
         scrollNames.append(scroll["name"])
-    scrollNames.append("Back")
+    scrollNames.append("I changed my mind")
     printText("What scroll do you want to use?\n")
     i = getChoices(scrollNames,len(scrollNames)*[""])
     if i == len(scrollNames) -1:
         res = False
     else:
-        chosenScrollName = scrollNames[i]
-        chosenScroll = gameState["consumables"]["scroll"][chosenScrollName]
+        chosenconsumableName = consumableNames[i]
+        chosenConsumable = gameState["consumables"][key][chosenConsumableName]
         if list(chosenPotion["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
             healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
             printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
@@ -237,7 +238,7 @@ def playerScroll(gameState:dict, enemies:list)->bool:
             printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
 
         else:
-            print("Warning: effect not implemented (from playerScroll)")
+            print("Warning: effect not implemented (from playerConsumable)")
         res = True
     return res
 
@@ -255,7 +256,7 @@ def playerPotion(gameState:dict, enemies:list)->bool:
     potionNames = []
     for potion in list(gameState["consumables"]["potion"].keys()):
         potionNames.append(potion["name"])
-    potionNames.append("Back")
+    potionNames.append("I changed my mind")
     printText("What potion do you want to use?\n")
     i = getChoices(potionNames,len(potionNames)*[""])
     if i == len(potionNames) -1:

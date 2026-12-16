@@ -14,6 +14,6 @@ def page12(gameState: dict) -> int:
     elif choice==1:
         res = 13
     else:
-        print("Warning: unexpected choice value at page 12.")
+        display("Warning: unexpected choice value at page 12.")
 
     return res
