@@ -112,7 +112,7 @@ items: dict = { #rename item_dict later
     "harpoon": {"common": {"name": "Harpoon", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "desc": "hurts the lake fish badly"}},
     "monsterFang": {"common": {"name": "Monster Fang", "kind":"enemy drop", "price": 8, "desc": "a trophy, sell it"}},
     "goblin's tooth": {"common": {"name": "Goblin's tooth", "kind":"enemy drop", "price": 5, "desc": "a trophy, sell it"}},
-    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potions", "use": {"clear": "poisoned"}, "desc": "clears poison"}}
+    "antidote": {"common": {"name": "Antidote", "price": 8, "kind":"potion", "use": {"clear": "poisoned"}, "desc": "clears poison"}}
 # -------------------------------------------------------------------- floor 3 drops + currently unreleased
 
 }
