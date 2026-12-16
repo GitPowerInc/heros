@@ -9,7 +9,10 @@ def page38(gameState: dict) -> int:
     display("Welcome to the dungeon. You will have to survive through a total of 9 fights.")
     display("???: Let's start with some slimes, shall we? Show me what you've got.")
 
-    display("Progress: 1/9")
+    if gameState["firstLoop"]:
+        display("Progress: 2/9")
+    else:
+        display("Progress: 2/8")
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
