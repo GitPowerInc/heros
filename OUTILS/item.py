@@ -104,7 +104,7 @@ items: dict = { #rename item_dict later
 
     "rageChili": {"common": {"name": "Rage Chili", "kind":"other", "price": 50, "desc": "special attack meant to be dropped by the pirate, stored as a trophy for this version"}},
     "dungeonKey": {"common": {"name": "Dungeon Key", "price": 12, "kind":"other", "desc": "allows escaping the mini-dungeon loop after 47"}},
-    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "kind":"equipment","slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
+    "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "kind":"equipment","slot": "weapon", "spellAtk": 12, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack","Sword Attack", "Flamethrower", "Recursive Chainsaw","Bow Attack", "Poison Arrow", "Arcane Bolt"], "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
 # -------------------------------------------------------------------- floor 2 drop
 
     "divingSuit": {"common": {"name": "Diving Suit", "price": 60, "kind":"equipment", "slot":"armor", "phyDefense": 5, "desc": "lets you dive in the lake"}},
