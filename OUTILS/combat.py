@@ -5,6 +5,7 @@ from OUTILS.display import *
 from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
 from OUTILS.progressBar import *
+from ASCII.ascii_heroes import *
 
 """
 Fonctions annexes pour les combats.
@@ -338,6 +339,8 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
         enemies (list): list of possible target
         firstTurn (bool): checks whether fight is in turn #1
     """
+    character(gameState)
+    showBars(gameState,0)
     optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
     if gameState["consumables"]["scroll"] == dict():
         optionList.remove("Read a scroll")
@@ -379,8 +382,7 @@ def enemyTurn(gameState:dict, enemy:dict):
         else:
             print("Issue: attack kind is neither phy nor magic.")
         realDmg:int = appliedDmg(gameState, damage)
-        printText(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.\n")
-        showBars(gameState,0)
+        display(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.")
     else:
         printText("You dodged your opponent's attack.\n")
 
