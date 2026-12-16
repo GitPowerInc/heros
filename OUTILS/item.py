@@ -46,14 +46,14 @@ items: dict = { #rename item_dict later
     },
     "bow": {
         "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
-        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 4, "magicStrength":12, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
+        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 15, "magicStrength":12, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
         "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":20, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
         "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":42, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]},
         "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 50, "magicStrength":69, "possible attacks": ["Bow Attack", "Poison Arrow", "Arcane Bolt", "Super-Duper Mega Attack"]}
     },
     "staff": {
         "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 1, "phyStrength": 0, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "phyStrength": 2, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},        
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 15, "phyStrength": 12, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},        
         "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "phyStrength": 4, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
         "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "phyStrength": 6, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]},
         "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "phyStrength": 60, "possible attacks": ["Stick Attack", "Mighty Punch", "Fireball", "Super-Duper Mega Attack"]}
@@ -62,17 +62,17 @@ items: dict = { #rename item_dict later
     "armor": {
         "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2, "magicDefense": 2},
         "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
-        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
+        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 5, "magicDefense": 5},
         "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 15, "magicDefense": 13},
         "epic": {"name": "Mighty Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 30, "magicDefense": 25},
         "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 50, "magicDefense": 50}
     },
     "amulet": {
-        "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet",  "maxMana": 1.5, "maxStamina": 1.5},
-        "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "maxMana": 3, "maxStamina": 3},
-        "rare": {"name": "Gold Amulet", "price": 45, "slot": "amulet", "maxMana": 5, "maxStamina": 5},
-        "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "maxMana": 7, "maxStamina": 7},
-        "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "maxMana": 10, "maxStamina": 10}
+        "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet",  "maxMana": 2, "maxStamina": 2},
+        "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "maxMana": 5, "maxStamina": 5},
+        "rare": {"name": "Gold Amulet", "price": 45, "slot": "amulet", "maxMana": 8, "maxStamina": 8},
+        "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "maxMana": 12, "maxStamina": 12},
+        "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "maxMana": 17, "maxStamina": 17}
     },
 # ------------------------------------------------------------------- purcharable consumables
     "healthPotion": {
