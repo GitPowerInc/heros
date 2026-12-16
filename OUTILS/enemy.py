@@ -218,7 +218,7 @@ enemy_dict = {
                 "health": 5,
                 "maxHealth": 5,
                 "phyStrength": 10,
-                "magicStrength": 25,
+                "magicStrength": 100,
                 "phyDefense": 5,
                 "magicDefense": 5,
                 "dodge": 0,
