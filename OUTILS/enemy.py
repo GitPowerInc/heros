@@ -46,7 +46,7 @@ enemy_dict = {
             "dodge": 0.05,
             "attacks": [{"name": "Spit", "power": 5, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name": "goblin's tooth", "amount": 1.5}, {"type": "xp", "amount": 20, "chance": 1.0}, {"type": "gold", "amount": 4, "chance": 1.0}],
+            "drop": [{"name": "Goblin's tooth", "amount": 1.5}, {"type": "xp", "amount": 20, "chance": 1.0}, {"type": "gold", "amount": 4, "chance": 1.0}],
             "specialAbilities": []
         },
         "rare": {
@@ -60,7 +60,7 @@ enemy_dict = {
             "dodge": 0.1,
             "attacks": [{"name": "Snort", "power": 8, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name": "goblin's tooth", "amount": 1.5}, {"type": "xp", "amount": 25, "chance": 1.0}, {"type": "gold", "amount": 50, "chance": 1.0}],
+            "drop": [{"name": "Goblin's tooth", "amount": 1.5}, {"type": "xp", "amount": 25, "chance": 1.0}, {"type": "gold", "amount": 50, "chance": 1.0}],
             "specialAbilities": []
         }
     },
@@ -76,7 +76,7 @@ enemy_dict = {
             "dodge": 0.05,
             "attacks": [{"name": "FUCK", "power": 5, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name": "bone", "amount": 1.5}, {"type": "xp", "amount": 17, "chance": 1.0}, {"type": "gold", "amount": 3, "chance": 1.0}],
+            "drop": [{"name": "Bone", "amount": 1.5}, {"type": "xp", "amount": 17, "chance": 1.0}, {"type": "gold", "amount": 3, "chance": 1.0}],
             "specialAbilities": []
         },
         "uncommon": {
@@ -104,7 +104,7 @@ enemy_dict = {
             "dodge": 0.05,
             "attacks": [{"name": "TFUCKSHITBD", "power": 8, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name": "bone", "amount": 1.5}, {"type": "xp", "amount": 45, "chance": 1.0}, {"type": "gold", "amount": 11, "chance": 1.0}],
+            "drop": [{"name": "Bone", "amount": 1.5}, {"type": "xp", "amount": 45, "chance": 1.0}, {"type": "gold", "amount": 11, "chance": 1.0}],
             "specialAbilities": []
         },
         "medium-rare": {
@@ -118,7 +118,7 @@ enemy_dict = {
             "dodge": 0.05,
             "attacks": [{"name": "TFUCKSHITBD", "power": 10, "kind": "phy", "cost": {}}],
             "sprite": None,
-            "drop": [{"name": "bone", "amount": 1.5}, {"type": "xp", "amount": 76, "chance": 1.0}, {"type": "gold", "amount": 21, "chance": 1.0}],
+            "drop": [{"name": "Bone", "amount": 1.5}, {"type": "xp", "amount": 76, "chance": 1.0}, {"type": "gold", "amount": 21, "chance": 1.0}],
             "specialAbilities": []
         }
     },
@@ -210,7 +210,7 @@ enemy_dict = {
                 "dodge": 0,
                 "attacks": [{"name": "Slash Inferno", "power": 30, "kind": "magic", "cost": {}},{"name": "Brutality.", "power": 35, "kind": "phy", "cost": {}}],
                 "sprite": ascii.jellyCube,
-                "drop": [{"name": "dungeon_key", "amount": 1}, {"type": "xp", "amount": 176, "chance": 1.0}, {"type": "gold", "amount": 70, "chance": 1.0}],
+                "drop": [{"name": "Dungeon Key", "amount": 1}, {"type": "xp", "amount": 176, "chance": 1.0}, {"type": "gold", "amount": 70, "chance": 1.0}],
                 "specialAbilities": [] #immunte to weak attacks
             },
         },
@@ -306,7 +306,7 @@ enemy_dict = {
                 "dodge": 0.1,
                 "attacks": [{"name": "Poisoned Salmon", "power": 30, "kind": "magic", "cost": {}}],
                 "sprite": None,
-                "drop": [{"name": "Rage Chilli", "amount": 1, "chance": 1}, {"type": "xp", "amount": 160, "chance": 1.0}, {"type": "gold", "amount": 45, "chance": 1.0}],
+                "drop": [{"name": "Rage Chili", "amount": 1, "chance": 1}, {"type": "xp", "amount": 160, "chance": 1.0}, {"type": "gold", "amount": 45, "chance": 1.0}],
                 "specialAbilities": [] 
             },
         },

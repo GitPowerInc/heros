@@ -101,7 +101,7 @@ def determineItems(shopIndex:int)->list:
     pickedItemNames += shop["reserved"]
     for itemName in pickedItemNames:
         res.append(dict())
-        if name2 in ["sword", "bow", "staff", "armor", "amulet"]:
+        if itemName in ["sword", "bow", "staff", "armor", "amulet"]:
             itemAmount = 1
             res[-1]["is consumable"] = False
             res[-1]["amount"] = 1
@@ -111,22 +111,22 @@ def determineItems(shopIndex:int)->list:
             while randomFloat >= sumProbabilities:
                 sumProbabilities += shop["luck"][i]
                 if randomFloat < sumProbabilities:
-                    res[-1]["name"] = items[name2][allRarities[i]]["name"]
-                    res[-1]["price"] = items[name2][allRarities[i]]["price"]
+                    res[-1]["name"] = items[itemName][allRarities[i]]["name"]
+                    res[-1]["price"] = items[itemName][allRarities[i]]["price"]
                 i += 1
         else:
             res[-1]["is consumable"] = True
             
             itemAmount:str = ""
-            while name2[0].isdigit():
-                itemAmount += name2[0]
-                name2 = name2[1:]
+            while itemName[0].isdigit():
+                itemAmount += itemName[0]
+                itemName = itemName[1:]
 
             if itemAmount == "":
                 itemAmount = 1
                 
             
-            item = items[name2][list(items[name2].keys())[0]]
+            item = items[itemName][list(items[itemName].keys())[0]]
             res[-1]["amount"] = int(itemAmount)
             res[-1]["price"] = item["price"]
             res[-1]["name"] = item["name"]
@@ -145,12 +145,14 @@ def listSellableItems(gameState:dict)->list:
         list: The list of items the user can sell, each item being a dictionnary.
     """
     res = []
-    for itemName in gameState["inventory"]: # I will have to change name2 for something else, but for the moment, I do this to avoid issues and because I can't think of a better name (again).
-        itemDict = fetcfetchItemFromName(itemName)
+    for itemName in gameState["inventory"]:
+        itemDict = fetchItemFromName(itemName)
         res.append({"name":itemDict["name"], "price":itemDict["price"]//2, "amount":1})
     for itemKind in gameState["consumables"]:
-        for itemName in  gameState["consumables"][itemKind]:
-            itemDict = fetcfetchItemFromName(itemName)
+        for itemName in gameState["consumables"][itemKind]:
+            itemDict = fetchItemFromName(itemName)
+            # print(itemName) # for debugging
+            # print(itemDict) # for debugging
             res.append({"name":itemDict["name"], "price":itemDict["price"]//2, "amount":gameState["consumables"][itemKind][itemName]})
 
     return res
@@ -238,16 +240,32 @@ def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
 def sellItem(gameState:dict):
     itemList = listSellableItems(gameState)
     chosenItemName = ""
-    while not chosenItemName != "Back":
+    while chosenItemName != "Back":
         chosenItemName, amountSold =  getItemChoice(gameState, itemList, isSelling=True)
-        if not chosenItemName != "Back":
-            chosenItem = fetchItemFromName(chosenItme)
+        if chosenItemName != "Back":
+            chosenItemStats = fetchItemFromName(chosenItemName)
+            for item in itemList:
+                if item["name"] == chosenItemName :
+                    itemList.remove(item)
             if chosenItem["kind"] == "equipment":
                 gameState["gold"] += chosenItem["price"]//2
-                itemList.remove(chosenItemName)
+
+
                 gameState["inventory"].remove(chosenItemName)
                 printText(f"You sold {chosenItemName} for {chosenItem["price"]//2} gold.")
-            
+            else:
+                gameState["gold"] += chosenItem["price"]//2 * amountSold
+                chosenItem["amount"] -= amountSold
+                gameState["consumables"][chosenItem["kind"]][chosenItem["name"]] -= amountSold
+                
+                if chosenItem["amount"] == 0:
+                    citemList.remove(chosenItem)
+                
+                if gameState["consumables"][chosenItem["kind"]][chosenItem["name"]] == 0:
+                    gameState["consumables"][chosenItem["kind"]].pop(chosenItem["name"])
+
+                gameState["inventory"].remove(chosenItemName)
+                printText(f"You sold {amountSold} {chosenItemName} for {chosenItem["price"]//2} gold.")
         
 
 
