@@ -513,9 +513,9 @@ def regen(gameState:dict):
     keyGain:list=[]
 
     if gameState["class"] == "knight":
-        key["mana"]=5 #fraction of mana that's restored
+        keys["mana"]=5 #fraction of mana that's restored
     elif gameState["class"] == "wizard":
-        key["stamina"]=5
+        keys["stamina"]=5
 
     for key in keys: #so I can make a single loop and avoid repeating code
         keyGain.append(round(gameState[f"max{key.capitalize()}"]/keys[key])+1)
