@@ -333,7 +333,7 @@ def changeEquipment(gameState:dict)->None:
 
                 i = -1
             else:
-                printText(f"You don't have any {["weapon","armor","amulet"][i]} you can equip.\n")
+                display(f"You don't have any {["weapon","armor","amulet"][i]} you can equip.")
                 i = -1
     return None
                     

@@ -38,41 +38,41 @@ baseCapacity: int = 3
 items: dict = { #rename item_dict later 
 # ------------------------------------------------------------------ purchasable weapons
     "sword": {
-        "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 2},
-        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "phyStrength": 4},
-        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "phyStrength": 6},
-        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "phyStrength": 9},
-        "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "phyStrength": 12}
+        "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0},
+        "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "phyStrength": 10, "magicStrength":3},
+        "rare": {"name": "Steelix Sword", "price": 35, "kind":"equipment", "slot": "weapon", "phyStrength": 20, "magicStrength":14},
+        "epic": {"name": "Blade of Heart", "price": 65, "kind":"equipment", "slot": "weapon", "phyStrength": 40, "magicStrength":40},
+        "legendary": {"name": "Lucky Sword", "price": 125, "kind":"equipment", "slot": "weapon", "phyStrength": 60, "magicStrength":67}
     },
     "bow": {
-        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 2, "magicStrength":2},
-        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 4, "magicStrength":2},
-        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":6},
-        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":9},
-        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 12, "magicStrength":12}
+        "common": {"name": "Wooden Bow", "price": 12, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0},
+        "uncommon": {"name": "BowBow", "price": 22, "kind":"equipment", "slot": "weapon", "phyStrength": 4, "magicStrength":12},
+        "rare": {"name": "Long Bow", "price": 40, "kind":"equipment", "slot": "weapon", "phyStrength": 6, "magicStrength":20},
+        "epic": {"name": "Windforce Bow", "price": 72, "kind":"equipment", "slot": "weapon", "phyStrength": 9, "magicStrength":42},
+        "legendary": {"name": "Heartseeker", "price": 138, "kind":"equipment", "slot": "weapon", "phyStrength": 50, "magicStrength":69}
     },
     "staff": {
-        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "maxMana": 20},        
-        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "maxMana": 35},
-        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "maxMana": 55},
-        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "maxMana": 80}
+        "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 1, "phyStrength": 0},
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "phyStrength": 2},        
+        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "phyStrength": 4},
+        "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "phyStrength": 6},
+        "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "phyStrength": 60}
     },
 # ------------------------------------------------------------------- purchasable armor
     "armor": {
-        "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2},
-        "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
-        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
-        "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 7},
-        "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 12},
-        "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 18}
+        "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2, "magicDefense": 2},
+        "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
+        "u-uncommon": {"name": "Silver Armor", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4, "magicDefense": 4},
+        "rare": {"name": "Serpent Armor", "price": 40, "kind":"equipment", "slot": "armor", "phyDefense": 15, "magicDefense": 13},
+        "epic": {"name": "Gaga Armor", "price": 75, "kind":"equipment", "slot": "armor", "phyDefense": 30, "magicDefense": 25},
+        "legendary": {"name": "Bedrock Armor", "price": 145, "kind":"equipment", "slot": "armor", "phyDefense": 50, "magicDefense": 50}
     },
     "amulet": {
-        "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet", "magicDefense": 2, "maxMana": 10},
-        "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "magicDefense": 4, "maxMana": 20},
-        "rare": {"name": "Gold Amulet", "price": 45, "slot": "amulet", "magicDefense": 7, "maxMana": 35},
-        "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "magicDefense": 12, "maxMana": 55},
-        "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "magicDefense": 18, "maxMana": 80}
+        "common": {"name": "Copper Amulet", "price": 12, "slot": "amulet",  "maxMana": 1.5, "maxStamina": 1.5},
+        "uncommon": {"name": "Silver Amulet", "price": 25, "slot": "amulet", "maxMana": 3, "maxStamina": 3},
+        "rare": {"name": "Gold Amulet", "price": 45, "slot": "amulet", "maxMana": 5, "maxStamina": 5},
+        "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "maxMana": 7, "maxStamina": 7},
+        "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "maxMana": 10, "maxStamina": 10}
     },
 # ------------------------------------------------------------------- purcharable consumables
     "healthPotion": {
