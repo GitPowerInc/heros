@@ -391,7 +391,7 @@ def enemyTurn(gameState:dict, enemy:dict):
         realDmg:int = appliedDmg(gameState, damage)
         display(f"{enemy["name"]} deals {damage} damage to you with {attack["name"]}.")
     else:
-        printText("You dodged your opponent's attack.\n")
+        display("You dodged your opponent's attack.")
 
 
 def allyTurn(gameState:dict, enemies:dict):
