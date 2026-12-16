@@ -10,7 +10,7 @@ def page37(gameState: dict) -> int:
 
 
     if i==2:
-        if "Dungeon Key" in gameState["inventory"]:
+        if "Dungeon Key" in gameState["consumables"]["other"]:
             display("???: Okay fine, you can leave now. But don't forget: once in the loop, always in the loop!")
             getAnswer("Press any key to open the door.")
             display("...............")
