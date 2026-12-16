@@ -36,7 +36,7 @@ baseCapacity: int = 3
 
 # ------------------------------------------------------------------ catalogue
 items: dict = { #rename item_dict later 
-# ------------------------------------------------------------------ weapons
+# ------------------------------------------------------------------ purchasable weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 2},
         "uncommon": {"name": "Silver Sword", "price": 20, "kind":"equipment", "slot": "weapon", "phyStrength": 4},
@@ -58,7 +58,7 @@ items: dict = { #rename item_dict later
         "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "maxMana": 55},
         "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "maxMana": 80}
     },
-# ------------------------------------------------------------------- armor
+# ------------------------------------------------------------------- purchasable armor
     "armor": {
         "common": {"name": "Leather Jacket", "price": 12, "kind":"equipment", "slot": "armor", "phyDefense": 2},
         "uncommon": {"name": "Bulletproof Vest", "price": 20, "kind":"equipment", "slot": "armor", "phyDefense": 4},
@@ -74,7 +74,7 @@ items: dict = { #rename item_dict later
         "epic": {"name": "Ruby Amulet", "price": 90, "slot": "amulet", "magicDefense": 12, "maxMana": 55},
         "legendary": {"name": "Soulstone Amulet", "price": 165, "slot": "amulet", "magicDefense": 18, "maxMana": 80}
     },
-# ------------------------------------------------------------------- consumables
+# ------------------------------------------------------------------- purcharable consumables
     "healthPotion": {
         "common": {"name": "Small Health Potion", "price": 9, "kind":"potion", "use": {"health": 20}},
         "uncommon": {"name": "Health Potion", "price": 18, "kind":"potion", "use": {"health": 40}},
@@ -103,7 +103,7 @@ items: dict = { #rename item_dict later
 # -------------------------------------------------------------------- floor 1 drops
 
     "luckySword": {"legendary": {"name": "Lucky Sword", "price": 0, "slot": "weapon", "spellAtk": 12, "desc": "meant to be found in the secret room (81). given in shop 3 as a temporary solution."}},
-# -------------------------------------------------------------------- floor 2 drops
+# -------------------------------------------------------------------- floor 2 drop
 
     "divingSuit": {"common": {"name": "Diving Suit", "price": 60, "kind":"equipment", "slot":"armor", "phyDefense": 5, "desc": "lets you dive in the lake"}},
     "oxygenFlask": {"common": {"name": "Oxygen Flask", "price": 20, "use": {"air": 1}, "desc": "one dive's worth of air"}},
