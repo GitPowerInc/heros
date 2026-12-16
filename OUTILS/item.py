@@ -53,7 +53,8 @@ items: dict = { #rename item_dict later
     },
     "staff": {
         "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "spellAtk": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "maxMana": 35},
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "spellAtk": 4, "maxMana": 20},        
+        "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "spellAtk": 6, "maxMana": 35},
         "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "spellAtk": 9, "maxMana": 55},
         "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "spellAtk": 12, "maxMana": 80},
     },
