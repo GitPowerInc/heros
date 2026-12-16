@@ -4,7 +4,7 @@ def page15(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     display("You enter in a room where there are 2 doors:")
-    display("The first one is like similar to the other ones you encountered so far.")
+    display("The first one is similar to the other ones you encountered so far.")
     display("The second one seems to be locked, and too solid to be broken.")
     display("But with the right key, you should be able to open it.")
     
