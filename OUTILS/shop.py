@@ -1,5 +1,5 @@
 from random import random,sample
-from OUTILS.item import *
+from OUTILS.item import * 
 from OUTILS.display import *
 
 shops: list = [

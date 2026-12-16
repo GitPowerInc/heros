@@ -145,9 +145,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
     """    
     atkName:str = chooseAttack(gameState)
     if atkName == "Back":
-        res = False
-    if atkName == "Back":
-        res = False
+        res = False 
     else:
         res = True
         res = True
