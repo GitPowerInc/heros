@@ -206,8 +206,11 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                                 if itemAmount - itemAmount.__floor__() > random():
                                     nbItemDropped += 1
                                 if nbItemDropped > 0:
-                                    changeAmountConsumables(gameState, fetchItemFromName(drop["name"])["kind"], itemName, nbItemDropped)
-                                    printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
+                                    if fetchItemFromName(itemName)=={}: #guarding item so we don't get a crash at 2 AM if we have a non-repertoried item kind of thing (signed Justin, Justin Case)
+                                        display(f"Wtf is a {itemName}??? Not in any item.py that I know!") 
+                                    else: 
+                                        changeAmountConsumables(gameState, fetchItemFromName(drop["name"])["kind"], itemName, nbItemDropped)
+                                        printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
                     enemies.remove(enemy)
             else:
                 printText(enemy["name"] + " has dodged your attack.\n")
@@ -269,7 +272,7 @@ def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
     gameState["inventory"].remove(newWeapon["name"])
     if formerWeapon != {}:
         gameState["inventory"].append(formerWeapon)
-    for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense"]:
+    for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense","maxMana","maxStamina"]:
         if stat in newWeapon:
             gameState[stat] += newWeapon[stat]
         if stat in formerWeapon:
