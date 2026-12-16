@@ -35,7 +35,7 @@ baseCapacity: int = 3
 
 
 # ------------------------------------------------------------------ catalogue
-items: dict = { #rename item_dict later
+items: dict = { #rename item_dict later 
 # ------------------------------------------------------------------ weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 2},
@@ -53,7 +53,7 @@ items: dict = { #rename item_dict later
     },
     "staff": {
         "common": {"name": "Wooden Stick", "price": 10, "kind":"equipment", "slot": "weapon", "magicStrength": 2, "maxMana": 10},
-        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "maxMana": 20},
+        "uncommon": {"name": "Basic Staff", "price": 20, "kind":"equipment", "slot": "weapon", "magicStrength": 4, "maxMana": 20},        
         "rare": {"name": "Crystal Staff", "price": 35, "kind":"equipment", "slot": "weapon", "magicStrength": 6, "maxMana": 35},
         "epic": {"name": "Runed Staff", "price": 65, "kind":"equipment", "slot": "weapon", "magicStrength": 9, "maxMana": 55},
         "legendary": {"name": "Recursive Staff", "price": 125, "kind":"equipment", "slot": "weapon", "magicStrength": 12, "maxMana": 80}
