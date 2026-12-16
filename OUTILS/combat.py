@@ -277,6 +277,17 @@ def playerPotion(gameState:dict, enemies:list)->bool:
     return res
 
 
+def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
+    gameState["equipped"][newWeapon["slot"]] = newWeapon["name"]
+    gameState["inventory"].remove(newWeapon["name"])
+    if formerWeapon != {}:
+        gameState["inventory"].append(formerWeapon)
+    for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense"]:
+        if stat in newWeapon:
+            gameState[stat] += newWeapon[stat]
+        if stat in formerWeapon:
+            gameState[stat] -= formerWeapon[stat]
+
 
 def changeEquipment(gameState:dict)->None:
     """
@@ -335,12 +346,11 @@ def changeEquipment(gameState:dict)->None:
                 userChoice = getChoices(equippableItemNames, outputs)
 
                 if userChoice != len(equippableItems):
-                    chosenItem = equippableItemNames[userChoice]
+                    chosenItem = equippableItems[userChoice]
                     formerItem = gameState["equipped"][equippableItems[0]["slot"]]
-                    gameState["equipped"][equippableItems[0]["slot"]] = chosenItem
-                    gameState["inventory"].remove(chosenItem)
-                    if formerItem != None:
-                        gameState["inventory"].append(formerItem)
+                    if formerItem == None:
+                        formerItem = {}
+                    changeStats(gameState, formerItem, chosenItem)
 
                 i = -1
             else:
