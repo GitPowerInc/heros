@@ -19,7 +19,7 @@ def page7(gameState: dict) -> int:
         gameState["unlockedAttacks"] = ["Bow Attack"]
         res = 8
     else:
-        display("Invalid choice.")
+        display("Uhm, who the fuck are you?")
 
     display(f"Hurray, you have found a {gameState["inventory"][0]}!")
 
