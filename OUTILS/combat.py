@@ -434,7 +434,7 @@ def combat(gameState: dict, enemies: list) -> bool:
     
     while len(enemies) > 0 and gameState["health"] > 0:
         playerTurn(gameState,enemies, firstTurn)
-        if gameState["ally"] != None:
+        if gameState["ally"] != None and len(enemies) > 0:
             allyTurn(gameState, enemies)
         firstTurn:bool = False
         for enemy in enemies:

@@ -22,10 +22,10 @@ def page51(gameState: dict) -> int:
         display("BIG THIEF AUTO: WHAT ARE YOU DOING HERE, MY LOYAL KNIGHT??")
         display("BIG THIEF AUTO: HOW DARE YOU TURN AGAINST ME, THE DESTROYER OF THE WORLDS")
         display("BIG THIEF AUTO: WELL TOO BAD FOR YOU. YOU WILL HAVE TO PAY THE PRICE, MUAHAHAHAHHAAHAHH")
-        enemyList[0]["health"]==900
-        enemyList[0]["maxHealth"]==900
-        enemyList[0]["phyStrength"]==50
-        enemyList[0]["magicStrength"]==50
+        enemyList[0]["health"]=900
+        enemyList[0]["maxHealth"]=900
+        enemyList[0]["phyStrength"]=50
+        enemyList[0]["magicStrength"]=50
 
 
 

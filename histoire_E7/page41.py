@@ -8,7 +8,10 @@ def page41(gameState: dict) -> int:
 
     display("???: Okay, I see you've learnt how to fight. Let's step it up a notch, hahah!")
 
-    display("Progress: 4/9")
+    if gameState["firstLoop"]:
+        display("Progress: 4/9")
+    else:
+        display("Progress: 4/8")
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:

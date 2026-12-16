@@ -9,17 +9,20 @@ def page42(gameState: dict) -> int:
     display("???: WHAT, you made it through MY ninjas?? How dare you!")
     display("???: Have a go at this one, bet ya can't get past that MUAHAHAHA")
 
-    display("Progress: 5/9")
-
+    if gameState["firstLoop"]:
+        display("Progress: 8/9")
+    else:
+        display("Progress: 8/8")
+    
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
         res = 43
         if gameState["class"]=="wizard":
-            gameState["inventory"].append("Fireball")
+            gameState["unlockedAttacks"].append("Fireball")
         elif gameState["class"]=="knight":
-            gameState["inventory"].append("Recursive Chainsaw")
+            gameState["unlockedAttacks"].append("Recursive Chainsaw")
         else:
-            gameState["inventory"].append("Arcane Bolt")
+            gameState["unlockedAttacks"].append("Arcane Bolt")
         display("WWOOWOWOOWOW, you unlocked a multi-turn attack!")
     elif not hasWon:
         res=-1
