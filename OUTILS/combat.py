@@ -117,6 +117,7 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
     printText(enemyChoicesStr) 
     
     while len(res) < len(enemies) and len(res) < nb_targets:
+        devMode = True
         lastInput:str = input("> ")
         isCorrectInput:bool = False
          
@@ -127,8 +128,10 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
                     res.append(i)
                 else: 
                     res.remove(i) 
+        if not isCorrectInput and devMode and 0 not in res:
+            res.append(0)
          
-        if not isCorrectInput:
+        elif not isCorrectInput and not devMode:
             display("Invalid choice.") 
             printText(enemyChoicesStr) 
 
@@ -195,7 +198,7 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
                                 if itemAmount - itemAmount.__floor__() > random():
                                     nbItemDropped += 1
                                 if nbItemDropped > 0:
-                                    changeAmountConsumables(gameState, "enemy drop", itemName, nbItemDropped)
+                                    changeAmountConsumables(gameState, fetchItemFromName(drop["name"])["kind"], itemName, nbItemDropped)
                                     printText(f"You got {nbItemDropped} {itemName} from {enemy['name']}.\n")
                     enemies.remove(enemy)
             else:
@@ -216,62 +219,31 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     Returns:
         bool: _description_
     """
-    scrollNames = []
-    for scroll in list(gameState["consumables"]["scroll"].keys()):
-        scrollNames.append(scroll["name"])
-    scrollNames.append("Back")
-    printText("What scroll do you want to use?\n")
-    i = getChoices(scrollNames,len(scrollNames)*[""])
-    if i == len(scrollNames) -1:
+    consumableNames = []
+    for consumable in gameState["consumables"][key]:
+        consumableNames.append(consumable)
+    consumableNames.append("Back")
+    printText(f"What {key} do you want to use?\n")
+    i = getChoices(consumableNames,len(consumableNames)*[""])
+    if i == len(consumableNames) -1:
         res = False
     else:
-        chosenconsumableName = consumableNames[i]
-        chosenConsumable = gameState["consumables"][key][chosenConsumableName]
-        if list(chosenPotion["use"].keys)[0] == "health": # I will have to edit it when I know what scrolls will be added in the game
-            healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
-            printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
+        chosenConsumableName = consumableNames[i]
+        chosenConsumable = fetchItemFromName(chosenConsumableName)
+        if list(chosenConsumable["use"].keys())[0] == "health":
+            healedHP = appliedHealing(gameState, chosenConsumable["use"]["health"])
+            printText(f"You healed {healedHP} with {chosenConsumableName}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
 
-        elif list(chosenPotion["use"].keys)[0] == "mana":
-            earnedMana = appliedHealing(gameState, chosenPotion["use"]["health"])
-            printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
+        elif list(chosenConsumable["use"].keys())[0] == "mana":
+            earnedMana = appliedManaGain(gameState, chosenConsumable["use"]["mana"])
+            printText(f"You got {earnedMana} mana with {chosenConsumableName}, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
 
-        else:
-            print("Warning: effect not implemented (from playerConsumable)")
-        res = True
-    return res
-
-
-def playerPotion(gameState:dict, enemies:list)->bool:
-    """Picks a potion from available possibilities.
-
-    Args:
-        gameState (dict): User gameState.
-        enemies (list): Target enemy used.
-
-    Returns:
-        _type_: _description_
-    """
-    potionNames = []
-    for potion in list(gameState["consumables"]["potion"].keys()):
-        potionNames.append(potion["name"])
-    potionNames.append("Back")
-    printText("What potion do you want to use?\n")
-    i = getChoices(potionNames,len(potionNames)*[""])
-    if i == len(potionNames) -1:
-        res = False
-    else:
-        chosenPotionName = potionNames[i]
-        chosenPotion = gameState["consumables"]["potion"][chosenPotionName]
-        if list(chosenPotion["use"].keys)[0] == "health":
-            healedHP = appliedHealing(gameState, chosenPotion["use"]["health"])
-            printText(f"You healed {healedHP}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
-
-        elif list(chosenPotion["use"].keys)[0] == "mana":
-            earnedMana = appliedHealing(gameState, chosenPotion["use"]["health"])
-            printText(f"You got {earnedMana} mana, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
+        elif list(chosenConsumable["use"].keys())[0] == "stamina":
+            earnedStamina = appliedStaminaGain(gameState, chosenConsumable["use"]["stamina"])
+            printText(f"You got {earnedStamina} mana with {chosenConsumableName}, you now have {gameState["stamina"]}/{gameState["maxStamina"]} stamina.")
 
         else:
-            print("Warning: effect not implemented (from playerPotion)")
+            print(f"Warning: effect {list(chosenConsumable["use"].keys)[0]} not implemented (from playerConsumable)")
         res = True
     return res
 
@@ -383,9 +355,9 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
             regen(gameState)
             hasDoneSomething = True
         elif chosenOption == "Use a potion":
-            hasDoneSomething = playerPotion(gameState, enemies)
+            hasDoneSomething = playerConsumable(gameState, enemies, key="potion")
         elif chosenOption == "Read a scroll":
-            hasDoneSomething = playerScroll(gameState, enemies)
+            hasDoneSomething = playerConsumable(gameState, enemies, key="scroll")
         elif chosenOption == "Change equipment":
             changeEquipment(gameState)
             optionList.remove("Change equipment")
