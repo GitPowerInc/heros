@@ -48,7 +48,7 @@ def getAnswer(text: str) -> str:
     return input("> ") #avoid skipping inputs/swallowing enters
 
 
-def getChoices(choiceList:list,outputs:list, default:int = -1)->int: # modify so that it print() every 3 choices.
+def getChoices(choiceList:list,outputs:list, default:int = -1)->int: # NB: choiceList could've also been a list of a list (ie: choiceList=[["Q1","A1"],["Q2","A2"]] and called with choiceList[0][0]), though for practical reasons (we've built it this way, so to avoid changing every page for no good reason, it was kept this way)
     """Asks something to the user, prints an answer and returns which option the user chose. 
 
     Args:

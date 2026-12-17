@@ -1,4 +1,4 @@
-"""The cave gate closing: a stone door in a rock arch, drawn frame by frame.
+"""AI: The cave gate closing: a stone door in a rock arch, drawn frame by frame.
 
 Same idea as ASCII/ascii_gameover.py - print a frame, send the cursor back up with "\\033[12A",
 print the next one over it - but with a little more going on:

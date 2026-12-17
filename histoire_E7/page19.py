@@ -16,6 +16,5 @@ def page19(gameState: dict) -> int:
 
     display("Bravo, you have reached the end of floor 1! Press any key to continue:")
 
-    #print transition from floor one to 2 animation (perhaps going down some escalators with a torch, reusable for the next one)
-
+    #print transition from floor one to 2 animation (perhaps going down some escalators with a torch, reusable for the next one)    
     return res

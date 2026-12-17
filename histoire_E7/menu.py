@@ -35,7 +35,7 @@ def menu() -> dict:
         "hasSpared": False,
         "firstLoop": True,
         "phyStrength": 1,
-        "magicStrength": 1, #multiplicator of each spell
+        "magicStrength": 1, #multiplicator for each spell
         "phyDefense": 0,
         "magicDefense": 0,
         "dodge":0.05,
