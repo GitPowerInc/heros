@@ -125,7 +125,7 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
     printText(enemyChoicesStr) 
     
     while len(res) < len(enemies) and len(res) < nb_targets:
-        devMode = True
+        devMode = False
         lastInput:str = input("> ")
         isCorrectInput:bool = False
          
