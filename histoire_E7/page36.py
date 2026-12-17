@@ -19,12 +19,12 @@ def page36(gameState: dict) -> int:
         gameState["phyDefense"]+=20 
         gameState["unlockedAttacks"].append("Mighty Punch")
         display("You have unlocked physical attacks!")
-    elif gameState["class"]=="archer" and "Mighty Punch" not in gameState["unlockedAttacks"]:
+    elif gameState["class"]=="archer" and "Poison Arrow" not in gameState["unlockedAttacks"]:
         gameState["phyStrength"]+=15
         gameState["phyDefense"]+=15
         gameState["magicStrength"]+=12
         gameState["magicDefense"]+=12        
-        gameState["unlockedAttacks"].append("Mighty Punch")
+        gameState["unlockedAttacks"].append("Poison Arrow")
         display("You have unlocked a special attack!")
     
     display("???: Just kidding. It's actually here, I just wanted to give you a bit of free stuff so you don't just die right away.")
