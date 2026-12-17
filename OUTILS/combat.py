@@ -155,6 +155,21 @@ def chooseEnemies(nb_targets:int, enemies:int, atkName:str)->list: # I used prin
     return res
 
 
+def selectionSort(aList:list ): # imported from the Internet because of time constraints.
+    for i in range( len( aList ) ):
+        least:int = i
+        for k in range( i + 1 , len( aList ) ):
+            if aList[k] < aList[least]:
+                least:int = k
+
+        swap( aList, least, i )
+
+def swap( A, x:int, y:int ): # imported from the Internet because of time constraints.
+    tmp = A[x]
+    A[x] = A[y]
+    A[y] = tmp
+
+
 def playerAttack(gameState: dict, enemies: list[dict])->None:
     """Manages one turn of attacking of a fight
     Args:
@@ -179,7 +194,8 @@ def playerAttack(gameState: dict, enemies: list[dict])->None:
         elif attack["kind"]=="magic":
             atkStrength = gameState["magicStrength"]
             enemyKey = "magicDefense"
-            
+        
+        selectionSort(targets) # avoid issues when the player attacks multiple enemies
 
         for k in range(len(targets)-1, -1, -1):
             i = targets[k]
