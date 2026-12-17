@@ -277,6 +277,13 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
 
 
 def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
+    """Changes the weapon and the stats depending on the former and new weapons.
+
+    Args:
+        gameState (dict): The game state.
+        formerWeapon (dict): The weapon the user had equipped.
+        newWeapon (dict): The weapon the user will equip.
+    """
     gameState["equipped"][newWeapon["slot"]] = newWeapon["name"]
     gameState["inventory"].remove(newWeapon["name"])
     if formerWeapon != {}:
@@ -289,7 +296,7 @@ def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
 
 
 def changeEquipment(gameState:dict)->None:
-    """This function asks the user about 
+    """This function asks the user about what they want to change in their equipment and change it
 
     Args:
         gameState (dict): The game state
@@ -394,6 +401,12 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
 
 
 def enemyTurn(gameState:dict, enemy:dict):
+    """Manages the turn of an enemy
+
+    Args:
+        gameState (dict): The game state.
+        enemy (dict): The enemy that attacks.
+    """
     attackIndex = randint(0,len(enemy["attacks"])-1)
     attack = enemy["attacks"][attackIndex]
     if not hasDodged(gameState):
@@ -410,6 +423,12 @@ def enemyTurn(gameState:dict, enemy:dict):
 
 
 def allyTurn(gameState:dict, enemies:dict):
+    """Manages the turn of an ally of the player.
+
+    Args:
+        gameState (dict): The game state (where the ally dictionary is stocked).
+        enemies (dict): The list of enemies.
+    """
     ally:dict = gameState["ally"]
     targetIndex:int = randint(0,len(enemies)-1)
     enemy:dict = enemies[targetIndex]
@@ -485,6 +504,14 @@ def combat(gameState: dict, enemies: list) -> bool:
 
 
 def hasDodged(target:dict)->bool:
+    """Whether or not the player or an enemy will dodge an attack.
+
+    Args:
+        target (dict): The player / enemy that get attacked and may dodge.
+
+    Returns:
+        bool: True if dodged, False otherwise.
+    """
     """returns True/false"""
     res:bool=False
     if random() < target["dodge"]: # Seems more simple to me
@@ -495,14 +522,14 @@ def hasDodged(target:dict)->bool:
 
 
 def appliedDmg(target:dict, amount:int)->int:
-    """computes applied damage to selected target
+    """Applies amount damages to the target while handling edge cases.
 
     Args:
-        target (dict): who you want to deal the damage to
-        amount (int): how much damage is aimed
+        target (dict): The target of an attack
+        amount (int): The amount of damage taken.
 
     Returns:
-        int: _description_
+        int: The amount of damage actually applied
     """
     applied:int = amount
     if applied<0:

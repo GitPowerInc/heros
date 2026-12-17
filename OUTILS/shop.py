@@ -175,11 +175,11 @@ def canBuySomething(gameState:dict, itemList:list)->bool:
     """Checks whether or not the player has enough gold to buy something in the shop.
 
     Args:
-        gameState (dict): _description_
-        itemList (list): _description_
+        gameState (dict): The game state
+        itemList (list): The list of items
 
     Returns:
-        bool: _description_
+        bool: True if the user can buy something, False otherwise.
     """
     res = False
     i = 0
@@ -256,6 +256,11 @@ def getItemChoice(gameState:dict, itemList:list, isSelling: bool=False)->str:
 
 
 def sellItem(gameState:dict):
+    """Let the user sell their items.
+
+    Args:
+        gameState (dict): The game state
+    """
     chosenItemName = ""
     while chosenItemName != "Back":
         itemList = listSellableItems(gameState)
