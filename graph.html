@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héros — game graph</title>
+<style>
+  :root{
+    --bg:#0f1218; --panel:#171c26; --panel2:#1f2634; --line:#2b3446;
+    --ink:#e7ecf5; --dim:#95a2b8; --accent:#6aa9ff; --warn:#e0a13a;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg); color:var(--ink); overflow:hidden;
+    font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  #app{display:flex;height:100%}
+  #left{display:flex;flex-direction:column;flex:1;min-width:0}
+
+  header{
+    display:flex;align-items:center;gap:14px;padding:10px 16px;
+    background:linear-gradient(180deg,#1b2230,#141a24);border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  header h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
+  header h1 span{color:var(--dim);font-weight:400}
+  .stats{color:var(--dim);font-size:12px}
+  .spacer{flex:1}
+  .group{display:flex;gap:6px;align-items:center}
+  button.chip{
+    background:#212a3a;border:1px solid var(--line);color:var(--ink);
+    padding:5px 10px;border-radius:999px;cursor:pointer;font-size:12px;
+  }
+  button.chip:hover{border-color:#3d4a63;background:#26314a}
+  button.chip.on{background:#2b4a7d;border-color:#4d78bd;color:#fff}
+  button.chip.off{opacity:.45}
+  input[type=search]{
+    background:#131924;border:1px solid var(--line);color:var(--ink);
+    border-radius:8px;padding:6px 10px;font-size:12px;width:190px;
+  }
+  input[type=search]:focus{outline:none;border-color:var(--accent)}
+
+  #stage{position:relative;flex:1;overflow:hidden;background:
+     radial-gradient(circle at 30% 20%,#151b26 0,#0f1218 55%)}
+  svg{display:block;width:100%;height:100%;cursor:grab}
+  svg.dragging{cursor:grabbing}
+
+  .node rect{transition:filter .12s, opacity .12s}
+  .node text{pointer-events:none;user-select:none}
+  .node .badge{font-weight:700;font-size:11px}
+  .node .title{font-size:10.2px;fill:#1b2230}
+  .node.dim{opacity:.16}
+  .node.sel rect{stroke-width:3;filter:drop-shadow(0 0 8px rgba(106,169,255,.75))}
+  .node:hover rect{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+
+  .edge{fill:none;stroke:#6d7a8d;stroke-width:1.3}
+  .edge.chain{stroke:#717f93;stroke-width:1.25}
+  .edge.branch{stroke:#c07c1c;stroke-width:1.5}
+  .edge.back{stroke:#2f8ab0;stroke-width:1.4}
+  .edge.defeat{stroke:#b23c3c;stroke-width:1.1;stroke-dasharray:4 4}
+  .edge.end{stroke:#3f9e6a;stroke-width:1.6}
+  .edge.hot{stroke:#6aa9ff;stroke-width:2.6}
+  .edge.faded{opacity:.12}
+  .elabel{font-size:8.6px;fill:#c9b48c;paint-order:stroke;stroke:#0f1218;stroke-width:2.6px}
+  .elabel.dim{opacity:.15}
+
+  .floorband{fill:#121824;stroke:#232c3d}
+  .floortitle{fill:#7f8da4;font-size:13px;font-weight:650;letter-spacing:1.4px}
+
+  #panel{
+    width:340px;flex:none;border-left:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .tabs{display:flex;border-bottom:1px solid var(--line)}
+  .tabs button{
+    flex:1;background:none;border:0;color:var(--dim);padding:9px;cursor:pointer;
+    font-size:12px;border-bottom:2px solid transparent
+  }
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+  #panelBody{overflow:auto;padding:12px 14px;flex:1;min-height:0}
+  #panelBody h2{font-size:13px;margin:0 0 2px}
+  #panelBody h3{font-size:11px;text-transform:uppercase;letter-spacing:.9px;
+    color:var(--dim);margin:16px 0 6px;font-weight:650}
+  .badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;
+    border:1px solid #3a4557;color:#c7d3e6;background:#202836}
+  .page-no{font-size:11px;color:var(--dim)}
+  .text{color:#c4cfdf;margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .tag{font-size:10.5px;padding:2px 7px;border-radius:6px;background:#202836;
+    border:1px solid #2f3b4e;color:#a9b8cd}
+  .exit{
+    display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;
+    background:#1c2331;border:1px solid #273042;border-radius:8px;padding:7px 9px;
+    margin-bottom:5px;color:var(--ink);cursor:pointer;font-size:12px;
+  }
+  .exit:hover{border-color:#4a5f85;background:#222c3f}
+  .exit .lbl{color:var(--warn);font-weight:600}
+  .exit .tgt{margin-left:auto;color:var(--dim);font-size:11px;white-space:nowrap}
+  .empty{color:var(--dim);font-size:12px}
+  .listitem{
+    display:flex;gap:8px;align-items:baseline;padding:5px 6px;border-radius:6px;cursor:pointer;
+    font-size:12px;border:1px solid transparent
+  }
+  .listitem:hover{background:#1e2736;border-color:#2b3purple}
+  .listitem:hover{background:#1e2736;border-color:#2b3446}
+  .listitem .n{color:var(--dim);min-width:28px;text-align:right}
+  .listitem .dot{width:7px;height:7px;border-radius:2px;flex:none;margin-top:5px}
+  .listfloor{color:var(--dim);font-size:10.5px;letter-spacing:1px;margin:12px 0 4px}
+
+  #hint{position:absolute;left:14px;bottom:12px;color:#7f8da4;font-size:11px;
+    background:rgba(15,18,24,.75);padding:5px 9px;border-radius:8px;border:1px solid #232c3d}
+  #legend{position:absolute;right:14px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;
+    background:rgba(15,18,24,.8);padding:7px 11px;border-radius:9px;border:1px solid #232c3d;
+    font-size:11px;color:#93a1b7;max-width:520px}
+  #legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:5px;
+    vertical-align:middle}
+  #legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;
+    vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <header>
+      <h1>Héros <span>— current uploaded graph</span></h1>
+      <div class="stats" id="stats"></div>
+      <div class="spacer"></div>
+      <div class="group" id="floorBtns"></div>
+      <div class="group" id="typeBtns"></div>
+      <input type="search" id="search" placeholder="search a page… (Enter)">
+      <button class="chip" id="fit">fit</button>
+      <button class="chip" id="zoomOut">−</button>
+      <button class="chip" id="zoomIn">+</button>
+    </header>
+    <div id="stage">
+      <svg id="canvas">
+        <g id="viewport">
+          <g id="bands"></g>
+          <g id="edges"></g>
+          <g id="elabels"></g>
+          <g id="nodes"></g>
+        </g>
+      </svg>
+      <div id="hint">drag to pan · wheel to zoom · click a page · Esc clears</div>
+      <div id="legend">
+        <span><b style="background:#e8eef7;border:1px solid #3b5b8c"></b>scene</span>
+        <span><b style="background:#fff4e0;border:1px solid #b07d1a"></b>choice</span>
+        <span><b style="background:#e9f7ec;border:1px solid #2f7d4f"></b>event</span>
+        <span><b style="background:#f3e8ff;border:1px solid #6b3fa0"></b>shop</span>
+        <span><b style="background:#fde8e8;border:1px solid #a33636"></b>fight</span>
+        <span><b style="background:#f6cccc;border:1px solid #7a1414"></b>boss</span>
+        <span><i style="background:#717f93"></i>next</span>
+        <span><i style="background:#c07c1c"></i>branch</span>
+        <span><i style="background:#2f8ab0"></i>loop back</span>
+        <span><i style="background:#b23c3c"></i>defeat</span>
+      </div>
+    </div>
+  </div>
+  <aside id="panel">
+    <div class="tabs">
+      <button id="tabDetails" class="on">Details</button>
+      <button id="tabList">All pages</button>
+    </div>
+    <div id="panelBody"></div>
+  </aside>
+</div>
+
+<script>
+const DATA = {"meta": {"title": "Héros — current uploaded pages", "engine": "moteur.py", "page_numbers_may_change": false, "special_returns": {"GAME_OVER": -1, "END": 0}, "page_count": 50, "floor_count": 2, "floors": [1, 2], "missing_pages": [2, 3], "source_note": "Built from the newest supplied page version for each page: pages 1 and 4–52. Pages 2–3 are omitted; page1-5.py says the tutorial pages are gone and sends both choices to page 4. The older page2-2.py in uploads is not used."}, "nodes": [{"page": 1, "id": "F1_DM_INTRO", "floor": 1, "type": "scene", "title": "The Dungeon Master", "lines": ["The Dungeon Master"], "text": "The Dungeon Master greets the named adventurer, reads their class, level, health and storage, then offers two replies. Either reply gives 10 gold and continues to page 4.", "source": "page1-5.py", "draft": null, "flags": ["name", "class", "level", "health", "maxStorage", "gold"], "rewards": [], "mechanics": [], "x": 0, "y": 0, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}, {"page": 4, "id": "F1_DM_READY", "floor": 1, "type": "choice", "title": "Ready to begin?", "lines": ["Ready to begin?"], "text": "The Dungeon Master asks whether you are ready. Both choices lead to page 5.", "source": "page4-3.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 200, "y": 0, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 5, "id": "F1_DM_FAREWELL", "floor": 1, "type": "scene", "title": "The cave door", "lines": ["The cave door"], "text": "The door closes behind the player; continue to page 6.", "source": "page5-4.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 400, "y": 0, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}, {"page": 6, "id": "F1_FIGHT_JELLY", "floor": 1, "type": "fight", "title": "Jelly Cube", "lines": ["Jelly Cube"], "text": "Tutorial fight. The page describes the cube as unable to attack and useful for food.", "source": "page6-3.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 600, "y": 0, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 7, "id": "F1_CHEST_WEAPON", "floor": 1, "type": "event", "title": "Class weapon chest", "lines": ["Class weapon chest"], "text": "Gives the class-specific wooden weapon and sets the matching starting attack, then goes to page 8.", "source": "page7-4.py", "draft": null, "flags": ["class", "inventory", "unlockedAttacks"], "rewards": [], "mechanics": [], "x": 800, "y": 0, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 8, "id": "F1_PATH_SPLIT", "floor": 1, "type": "choice", "title": "Two paths", "lines": ["Two paths"], "text": "Choose left for page 9 or right for page 10. An unexpected choice falls back to page 8.", "source": "page8-4.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1000, "y": 0, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 9, "id": "F1_FIGHT_MINI_GOBLIN", "floor": 1, "type": "fight", "title": "Mini Goblin", "lines": ["Mini Goblin"], "text": "Fight one common goblin.", "source": "page9.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1200, "y": 0, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 10, "id": "F1_FIGHT_BABY_SKELETON", "floor": 1, "type": "fight", "title": "Baby Skeleton", "lines": ["Baby Skeleton"], "text": "Fight one common skeleton.", "source": "page10.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 0, "y": 116, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 11, "id": "F1_SHOP_1", "floor": 1, "type": "shop", "title": "First shop", "lines": ["First shop"], "text": "Calls shop(gameState, 0). If the player has a Silver Key in consumables.other, the page grants a Dev Gods Health Potion.", "source": "page11-2.py", "draft": null, "flags": ["silver_key", "consumables"], "rewards": [], "mechanics": [], "x": 200, "y": 116, "w": 172, "h": 64, "fill": "#f3e8ff", "stroke": "#6b3fa0"}, {"page": 12, "id": "F1_PLANT_CHOICE", "floor": 1, "type": "choice", "title": "The flower", "lines": ["The flower"], "text": "Pluck it to fight the full-health plant on page 14, or stomp it and continue to the weakened-plant fight on page 13.", "source": "page12-3.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 400, "y": 116, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 13, "id": "F1_FIGHT_PLANT_STOMPED", "floor": 1, "type": "fight", "title": "Stepped-on plant", "lines": ["Stepped-on plant"], "text": "Starts a plant fight. The uploaded page uses enemy_dict['plant']['u-uncommon']; verify that key against the catalogue.", "source": "page13-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 600, "y": 116, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 14, "id": "F1_FIGHT_PLANT_PLUCKED", "floor": 1, "type": "fight", "title": "Plucked plant", "lines": ["Plucked plant"], "text": "Starts a fight using enemy_dict['plant']['uncommon'].", "source": "page14-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 800, "y": 116, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 15, "id": "F1_LOCKED_DOOR", "floor": 1, "type": "choice", "title": "The locked door", "lines": ["The locked door"], "text": "Continue through the usual door to page 17, or try the locked door. The locked door goes to page 16 if a Silver Key is present; otherwise it also goes to page 17.", "source": "page15-4.py", "draft": null, "flags": ["silver_key", "consumables"], "rewards": [], "mechanics": [], "x": 1000, "y": 116, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 16, "id": "F1_TREASURE_ARMOR", "floor": 1, "type": "event", "title": "Silver chest", "lines": ["Silver chest"], "text": "Adds 50 gold and Silver Armor to the inventory, then continues to page 17.", "source": "page16-2.py", "draft": null, "flags": ["gold", "inventory"], "rewards": [], "mechanics": [], "x": 1200, "y": 116, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 17, "id": "F1_FIGHT_ZOMBIES_3", "floor": 1, "type": "fight", "title": "Three Zombies", "lines": ["Three Zombies"], "text": "Fight three independent copies of the common Zombie.", "source": "page17-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 0, "y": 232, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 18, "id": "F1_BOSS_CORRUPTED_KNIGHT", "floor": 1, "type": "boss", "title": "Corrupted Knight", "lines": ["Corrupted Knight"], "text": "Floor 1 boss fight.", "source": "page18-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 200, "y": 232, "w": 172, "h": 64, "fill": "#f6cccc", "stroke": "#7a1414"}, {"page": 19, "id": "F1_SPARE_OR_KILL", "floor": 1, "type": "choice", "title": "Spare or end the Knight", "lines": ["Spare or end the Knight"], "text": "Choosing End continues to page 20 without setting hasSpared. Choosing Spare sets hasSpared=True, then continues to page 20.", "source": "page19-3.py", "draft": null, "flags": ["hasSpared"], "rewards": [], "mechanics": [], "x": 400, "y": 232, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 20, "id": "F2_SHOP_2", "floor": 2, "type": "shop", "title": "Floor 2 entrance and shop", "lines": ["Floor 2 entrance and shop"], "text": "The Dungeon Master welcomes the player to Floor 2. Two dialogue choices do not alter the route; then it calls shop(gameState, 1) and continues to page 21.", "source": "page20-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 0, "y": 444, "w": 172, "h": 64, "fill": "#f3e8ff", "stroke": "#6b3fa0"}, {"page": 21, "id": "F2_CORRIDOR", "floor": 2, "type": "scene", "title": "Floor 2 corridor", "lines": ["Floor 2 corridor"], "text": "A short narration before page 22.", "source": "page21.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 200, "y": 444, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}, {"page": 22, "id": "F2_SHADOW_CHOICE", "floor": 2, "type": "choice", "title": "Follow the shadow?", "lines": ["Follow the shadow?"], "text": "Follow it to page 23, or do nothing and continue to page 27.", "source": "page22.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 400, "y": 444, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 23, "id": "F2_SHADOW_TUNNEL", "floor": 2, "type": "scene", "title": "The tunnel", "lines": ["The tunnel"], "text": "The player follows the shadow to page 24.", "source": "page23.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 600, "y": 444, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}, {"page": 24, "id": "F2_SHADOW_DEAD_END", "floor": 2, "type": "choice", "title": "The shadow is cornered", "lines": ["The shadow is cornered"], "text": "Fight it on page 26 or approach slowly on page 25. The default result loops to page 24.", "source": "page24-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 800, "y": 444, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 25, "id": "F2_SHADOW_REWARD", "floor": 2, "type": "event", "title": "Shadow's sparkly trail", "lines": ["Shadow's sparkly trail"], "text": "Increases magicDefense by 15 and dodge by 0.1, then continues to page 27.", "source": "page25-2.py", "draft": null, "flags": ["magicDefense", "dodge"], "rewards": [], "mechanics": [], "x": 1000, "y": 444, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 26, "id": "F2_FIGHT_SHADOW", "floor": 2, "type": "fight", "title": "Shadow (Rabies curse)", "lines": ["Shadow (Rabies curse)"], "text": "Optional fight. On victory, halves maxHealth and current health; defeat ends the run.", "source": "page26-2.py", "draft": null, "flags": ["health", "maxHealth"], "rewards": [], "mechanics": [], "x": 1200, "y": 444, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 27, "id": "F2_FIGHT_WITCH", "floor": 2, "type": "fight", "title": "Witch", "lines": ["Witch"], "text": "Fight the rare witch, then continue to page 28 on victory.", "source": "page27-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1400, "y": 444, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 28, "id": "F2_DOOR_AND_GAMBLE", "floor": 2, "type": "choice", "title": "Stay or leave?", "lines": ["Stay or leave?"], "text": "Stay loops to page 28. Leave, then either gamble (Left goes to page 30, Right to page 29) or skip the gamble and go to page 31.", "source": "page28-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1600, "y": 444, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 29, "id": "F2_GAMBLE_LOSS", "floor": 2, "type": "event", "title": "Gambling penalty", "lines": ["Gambling penalty"], "text": "Halves current health and continues to page 31.", "source": "page29-2.py", "draft": null, "flags": ["health"], "rewards": [], "mechanics": [], "x": 0, "y": 560, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 30, "id": "F2_FIGHT_GOLDEN_GOBLIN", "floor": 2, "type": "fight", "title": "Golden Goblin", "lines": ["Golden Goblin"], "text": "Fight the rare Golden Goblin. The page leaves reward handling to combat/catalogue code.", "source": "page30-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 200, "y": 560, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 31, "id": "F2_FIGHT_SKELETONS_3", "floor": 2, "type": "fight", "title": "Three Ugly Skeletons", "lines": ["Three Ugly Skeletons"], "text": "Fight three copies of the rare skeleton.", "source": "page31-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 400, "y": 560, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 32, "id": "F2_POTION_CHOICE", "floor": 2, "type": "choice", "title": "Health potion", "lines": ["Health potion"], "text": "Drink it now to restore full health, or store one Health Potion; either choice continues to page 33.", "source": "page32-2.py", "draft": null, "flags": ["health", "maxHealth", "consumables"], "rewards": [], "mechanics": [], "x": 600, "y": 560, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 33, "id": "F2_FIGHT_BEAR", "floor": 2, "type": "fight", "title": "Wild Bear", "lines": ["Wild Bear"], "text": "Special solo fight against the Bear.", "source": "page33-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 800, "y": 560, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 34, "id": "F2_DARK_ROOM", "floor": 2, "type": "scene", "title": "Room with no light", "lines": ["Room with no light"], "text": "A short scene before the Cloaker fight.", "source": "page34.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1000, "y": 560, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}, {"page": 35, "id": "F2_FIGHT_CLOAKER", "floor": 2, "type": "fight", "title": "The Cloaker", "lines": ["The Cloaker"], "text": "Fight the Cloaker; victory continues to the shop at page 36.", "source": "page35-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1200, "y": 560, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 36, "id": "F2_SPECIAL_SHOP", "floor": 2, "type": "shop", "title": "Special shop and class upgrades", "lines": ["Special shop and class", "upgrades"], "text": "Grants class-dependent stats/attacks, calls shop(gameState, 2), then continues to page 37.", "source": "page36-2.py", "draft": null, "flags": ["class", "phyStrength", "phyDefense", "magicStrength", "magicDefense", "unlockedAttacks"], "rewards": [], "mechanics": [], "x": 1400, "y": 560, "w": 172, "h": 64, "fill": "#f3e8ff", "stroke": "#6b3fa0"}, {"page": 37, "id": "F2_HUB", "floor": 2, "type": "choice", "title": "Hub: shop, mini-dungeon, or locked door", "lines": ["Hub: shop, mini-dungeon, or", "locked door"], "text": "Return to page 36, enter the mini-dungeon at page 38, or try the locked door. With a Dungeon Key in consumables.other the door leads to page 47; without it, page 37 loops to itself.", "source": "page37-2.py", "draft": null, "flags": ["dungeon_key", "consumables"], "rewards": [], "mechanics": [], "x": 1600, "y": 560, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 38, "id": "F2_SUBD_SLIMES_3", "floor": 2, "type": "fight", "title": "Mini-dungeon 1: three Sticky Slimes", "lines": ["Mini-dungeon 1: three", "Sticky Slimes"], "text": "First sub-dungeon fight. The page displays different progress text according to firstLoop.", "source": "page38-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 0, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 39, "id": "F2_SUBD_ZOMBIES_2_SLIME", "floor": 2, "type": "fight", "title": "Mini-dungeon 2: two Zombies and a Slime", "lines": ["Mini-dungeon 2: two Zombies", "and a Slime"], "text": "Mixed group fight; progress text depends on firstLoop.", "source": "page39-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 200, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 40, "id": "F2_SUBD_SKELETONS_2", "floor": 2, "type": "fight", "title": "Mini-dungeon 3: two Uglier Skeletons", "lines": ["Mini-dungeon 3: two Uglier", "Skeletons"], "text": "Group fight; progress text depends on firstLoop.", "source": "page40-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 400, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 41, "id": "F2_SUBD_NINJAS_2", "floor": 2, "type": "fight", "title": "Mini-dungeon 4: two Mini-Ninjas", "lines": ["Mini-dungeon 4: two", "Mini-Ninjas"], "text": "Group fight; progress text depends on firstLoop.", "source": "page41-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 600, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 42, "id": "F2_SUBD_PIRATE", "floor": 2, "type": "boss", "title": "Mini-dungeon 5: Pirate", "lines": ["Mini-dungeon 5: Pirate"], "text": "On victory, unlocks a class-dependent multi-turn attack and continues to page 43. Progress text depends on firstLoop.", "source": "page42-2.py", "draft": null, "flags": ["firstLoop", "unlockedAttacks"], "rewards": [], "mechanics": [], "x": 800, "y": 676, "w": 172, "h": 64, "fill": "#f6cccc", "stroke": "#7a1414"}, {"page": 43, "id": "F2_SUBD_GHOSTS_2", "floor": 2, "type": "fight", "title": "Mini-dungeon 6: two Ghosts", "lines": ["Mini-dungeon 6: two Ghosts"], "text": "Group fight; progress text depends on firstLoop.", "source": "page43-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 1000, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 44, "id": "F2_SUBD_UNDEAD_2", "floor": 2, "type": "fight", "title": "Mini-dungeon 7: two Undead", "lines": ["Mini-dungeon 7: two Undead"], "text": "Group fight; progress text depends on firstLoop.", "source": "page44-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 1200, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 45, "id": "F2_SUBD_JELLYCUBE_RARE_4", "floor": 2, "type": "fight", "title": "Mini-dungeon 8: four jellycube/rare enemies", "lines": ["Mini-dungeon 8: four", "jellycube/rare enemies"], "text": "Creates four copies of enemy_dict['jellycube']['rare'] with range(4). This current page source differs from the earlier design direction of five Sticky Slimes; the discrepancy is flagged for review.", "source": "page45-2.py", "draft": null, "flags": ["firstLoop"], "rewards": [], "mechanics": [], "x": 1400, "y": 676, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 46, "id": "F2_BOSS_DARK_KNIGHT", "floor": 2, "type": "boss", "title": "Mini-dungeon 9: Dark Knight", "lines": ["Mini-dungeon 9: Dark Knight"], "text": "On victory, sets firstLoop=False and returns to page 37, allowing another run or the key-locked exit. Defeat ends the run. The page itself does not add a Dungeon Key; its source may be a combat/catalogue drop.", "source": "page46-2.py", "draft": null, "flags": ["firstLoop", "dungeon_key"], "rewards": [], "mechanics": [], "x": 1600, "y": 676, "w": 172, "h": 64, "fill": "#f6cccc", "stroke": "#7a1414"}, {"page": 47, "id": "F2_WORKSHOP_REWARD", "floor": 2, "type": "event", "title": "Bedrock Armor and Mega Attack", "lines": ["Bedrock Armor and Mega", "Attack"], "text": "Adds Bedrock Armor to inventory and unlocks Super-Duper Mega Attack, then goes to page 48.", "source": "page47-2.py", "draft": null, "flags": ["inventory", "unlockedAttacks"], "rewards": [], "mechanics": [], "x": 0, "y": 792, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 48, "id": "F2_TEST_DUMMY", "floor": 2, "type": "fight", "title": "Training Dummy", "lines": ["Training Dummy"], "text": "Fight the rare dummy to test newly unlocked attacks.", "source": "page48-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 200, "y": 792, "w": 172, "h": 64, "fill": "#fde8e8", "stroke": "#a33636"}, {"page": 49, "id": "F2_QUIET_ROOM_CHOICE", "floor": 2, "type": "choice", "title": "Quiet room: continue or detour", "lines": ["Quiet room: continue or", "detour"], "text": "Carry on to page 51, or choose ????? to visit the Lucky Sword chest on page 50.", "source": "page49.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 400, "y": 792, "w": 172, "h": 64, "fill": "#fff4e0", "stroke": "#b07d1a"}, {"page": 50, "id": "F2_LUCKY_SWORD_CHEST", "floor": 2, "type": "event", "title": "Lucky Sword chest", "lines": ["Lucky Sword chest"], "text": "Adds Lucky Sword to inventory, then continues to page 51.", "source": "page50-2.py", "draft": null, "flags": ["inventory"], "rewards": [], "mechanics": [], "x": 600, "y": 792, "w": 172, "h": 64, "fill": "#e9f7ec", "stroke": "#2f7d4f"}, {"page": 51, "id": "F2_FINAL_BOSS", "floor": 2, "type": "boss", "title": "BIG THIEF AUTO", "lines": ["BIG THIEF AUTO"], "text": "Final boss. If hasSpared=True, the page stores a Corrupted Knight copy in gameState['ally'] and raises the boss to 900 HP with physical and magic strength 50. The page passes only the boss in enemyList; whether combat uses the ally is helper-dependent and unverified.", "source": "page51-2.py", "draft": null, "flags": ["hasSpared", "ally"], "rewards": [], "mechanics": [], "x": 800, "y": 792, "w": 172, "h": 64, "fill": "#f6cccc", "stroke": "#7a1414"}, {"page": 52, "id": "F2_CREDITS", "floor": 2, "type": "scene", "title": "Credits", "lines": ["Credits"], "text": "Displays closing credits and returns 0 to end the game.", "source": "page52-2.py", "draft": null, "flags": [], "rewards": [], "mechanics": [], "x": 1000, "y": 792, "w": 172, "h": 64, "fill": "#e8eef7", "stroke": "#3b5b8c"}], "edges": [{"from": 1, "to": 4, "label": "Yep! (+10 gold)", "cond": "", "kind": "branch", "parallel_count": 2, "parallel_offset": -40.0}, {"from": 1, "to": 4, "label": "Nah, let me cook (+10 gold)", "cond": "", "kind": "branch", "parallel_count": 2, "parallel_offset": 40.0}, {"from": 4, "to": 5, "label": "Yep!", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": -40.0}, {"from": 4, "to": 5, "label": "Uh, I'm not sure...", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": 40.0}, {"from": 5, "to": 6, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 6, "to": 7, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 6, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 7, "to": 8, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 8, "to": 9, "label": "left", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 8, "to": 10, "label": "right", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 8, "to": 8, "label": "unexpected choice fallback", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 9, "to": 11, "label": "victory", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 9, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 10, "to": 11, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 10, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 11, "to": 12, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 12, "to": 14, "label": "Pluck it", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 12, "to": 13, "label": "Stomp on it and continue", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 13, "to": 15, "label": "victory", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 13, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 14, "to": 15, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 14, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 15, "to": 17, "label": "usual door", "cond": "", "kind": "branch", "parallel_count": 2, "parallel_offset": -40.0}, {"from": 15, "to": 16, "label": "locked door", "cond": "silver_key: key present", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 15, "to": 17, "label": "locked door", "cond": "silver_key: key absent", "kind": "branch", "parallel_count": 2, "parallel_offset": 40.0}, {"from": 16, "to": 17, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 17, "to": 18, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 17, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 18, "to": 19, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 18, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 19, "to": 20, "label": "End (kill; hasSpared not set)", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": -40.0}, {"from": 19, "to": 20, "label": "Spare (sets hasSpared=True)", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": 40.0}, {"from": 20, "to": 21, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 21, "to": 22, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 22, "to": 23, "label": "Follow it", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 22, "to": 27, "label": "Do nothing", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 23, "to": 24, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 24, "to": 26, "label": "Fight it", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 24, "to": 25, "label": "Approach slowly", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 24, "to": 24, "label": "unexpected choice fallback", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 25, "to": 27, "label": "", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 26, "to": 27, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 26, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 27, "to": 28, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 27, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 28, "to": 28, "label": "Stay (loop)", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 28, "to": 30, "label": "Leave → gamble → Left", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 28, "to": 29, "label": "Leave → gamble → Right", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 28, "to": 31, "label": "Leave → skip gambling", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 29, "to": 31, "label": "", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 30, "to": 31, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 30, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 31, "to": 32, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 31, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 32, "to": 33, "label": "Drink now (full heal)", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": -40.0}, {"from": 32, "to": 33, "label": "Store for later", "cond": "", "kind": "chain", "parallel_count": 2, "parallel_offset": 40.0}, {"from": 33, "to": 34, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 33, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 34, "to": 35, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 35, "to": 36, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 35, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 36, "to": 37, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 37, "to": 36, "label": "Go back to shop", "cond": "", "kind": "back", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 37, "to": 38, "label": "Enter mini-dungeon", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 37, "to": 47, "label": "Locked door", "cond": "dungeon_key: key present", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 37, "to": 37, "label": "Locked door (no key; stay here)", "cond": "dungeon_key: key absent", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 38, "to": 39, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 38, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 39, "to": 40, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 39, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 40, "to": 41, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 40, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 41, "to": 42, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 41, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 42, "to": 43, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 42, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 43, "to": 44, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 43, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 44, "to": 45, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 44, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 45, "to": 46, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 45, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 46, "to": 37, "label": "victory (firstLoop=False)", "cond": "", "kind": "back", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 46, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 47, "to": 48, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 48, "to": 49, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 48, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 49, "to": 50, "label": "?????", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 49, "to": 51, "label": "Carry on, soldier", "cond": "", "kind": "branch", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 50, "to": 51, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 51, "to": 52, "label": "", "cond": "", "kind": "chain", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 51, "to": "GAME_OVER", "label": "defeat", "cond": "", "kind": "defeat", "parallel_count": 1, "parallel_offset": 0.0}, {"from": 52, "to": "END", "label": "credits complete", "cond": "", "kind": "end", "parallel_count": 1, "parallel_offset": 0.0}], "flags": [{"name": "name", "type": "str", "desc": "Player name displayed by the Dungeon Master."}, {"name": "class", "type": "str", "desc": "Knight, Wizard or Archer; selects page-7 and page-36 upgrades."}, {"name": "level", "type": "int", "desc": "Displayed on page 1."}, {"name": "health", "type": "int", "desc": "Current HP; changed by the Shadow curse, the gambling penalty and the page-32 potion."}, {"name": "maxHealth", "type": "int", "desc": "Maximum HP; halved by the Shadow curse."}, {"name": "maxStorage", "type": "int", "desc": "Inventory capacity displayed on page 1."}, {"name": "gold", "type": "int", "desc": "Currency; page 1 gives 10 and page 16 gives 50."}, {"name": "inventory", "type": "list", "desc": "Equipment and weapons added by pages 7, 16, 47 and 50."}, {"name": "unlockedAttacks", "type": "list", "desc": "Starting/class attacks; changed by pages 7, 36, 42 and 47."}, {"name": "silver_key", "type": "item-present", "desc": "Silver Key under consumables.other; tested by pages 11 and 15."}, {"name": "consumables", "type": "dict", "desc": "Contains potion and other-item groups; page 11 grants a potion conditionally, page 15 consumes the Silver Key, and page 37 checks for Dungeon Key."}, {"name": "magicDefense", "type": "number", "desc": "Increased by 15 on page 25 and by a class-dependent amount on page 36."}, {"name": "dodge", "type": "number", "desc": "Increased by 0.1 on page 25."}, {"name": "phyStrength", "type": "number", "desc": "Changed by the class-dependent upgrade on page 36."}, {"name": "phyDefense", "type": "number", "desc": "Changed by the class-dependent upgrade on page 36."}, {"name": "magicStrength", "type": "number", "desc": "Changed by the class-dependent upgrade on page 36."}, {"name": "firstLoop", "type": "bool", "desc": "Initialised True in menu-5.py; read for progress text on pages 38–45 and set False after a page-46 victory."}, {"name": "dungeon_key", "type": "item-present", "desc": "Page 37 checks for Dungeon Key under consumables.other; page46-2.py itself does not explicitly add it."}, {"name": "hasSpared", "type": "bool", "desc": "Initialised False in menu-5.py; page 19 sets True for Spare; page 51 checks it."}, {"name": "ally", "type": "dict-or-None", "desc": "Page 51 stores a Corrupted Knight copy here if hasSpared is True; combat participation is unverified."}], "mechanics": [{"name": "Choice indexing", "desc": "Page choices use zero-based indices; route labels here match the option lists in the uploaded pages."}, {"name": "Sub-dungeon loop", "desc": "Page 37 can enter pages 38–46; page 46 returns to 37 after victory, and the firstLoop flag is set False."}, {"name": "Replay rewards", "desc": "The prior user decision allows XP and gold to be earned again on a replay; whether the current combat/catalogue helpers pay them again is outside the uploaded pages."}, {"name": "Hub exit", "desc": "At page 37 the player can leave for page 47 only when a Dungeon Key is present; otherwise that choice loops to page 37."}, {"name": "Final boss ally branch", "desc": "If hasSpared is True, page 51 sets an ally in gameState and scales the boss to 900 HP / 50 strength; the page's enemyList still contains only the boss."}, {"name": "Source scope", "desc": "Edges are derived from the uploaded page files. Shop/combat helper behavior and catalogue drops were not independently verified."}], "open_questions": [{"topic": "Pages 2–3", "question": "page1-5.py says these tutorial pages are gone and routes both answers to page 4; the older page2-2.py is excluded from this current graph."}, {"topic": "Page 13 enemy key", "question": "page13-2.py indexes plant['u-uncommon']; confirm that exact key exists in the current enemy catalogue."}, {"topic": "Page 45 enemy discrepancy", "question": "page45-2.py creates four copies of enemy_dict['jellycube']['rare']; this differs from the earlier design direction of five Sticky Slimes. Keep the current graph source-faithful and resolve the design/code mismatch separately."}, {"topic": "Dungeon Key source", "question": "page37-2.py requires Dungeon Key to exit to page 47. page46-2.py does not explicitly grant it; verify the combat/catalogue drop."}, {"topic": "Spared ally in final combat", "question": "page51-2.py assigns a knight copy to gameState['ally'] but passes only the boss in enemyList; whether the combat helper uses the ally is unknown."}], "shops": [{"node": "F1_SHOP_1", "index": 0, "desc": "Calls shop(gameState, 0); shop contents are handled by OUTILS.shop."}, {"node": "F2_SHOP_2", "index": 1, "desc": "Calls shop(gameState, 1); shop contents are handled by OUTILS.shop."}, {"node": "F2_SPECIAL_SHOP", "index": 2, "desc": "Class-specific upgrades, then shop(gameState, 2)."}], "bounds": {"width": 1812, "height": 896}, "virtual": {"GAME_OVER": -1, "END": 0}};
+
+const svg = document.getElementById('canvas');
+const viewport = document.getElementById('viewport');
+const gEdges = document.getElementById('edges');
+const gLabels = document.getElementById('elabels');
+const gNodes = document.getElementById('nodes');
+const gBands = document.getElementById('bands');
+const panelBody = document.getElementById('panelBody');
+
+const byPage = new Map(DATA.nodes.map(n => [n.page, n]));
+const byId = new Map(DATA.nodes.map(n => [n.id, n]));
+const state = {
+  floor: 'all',
+  types: new Set(['scene','choice','event','shop','fight','boss']),
+  showDefeat: false,
+  query: '',
+  selected: null,
+  tab: 'details',
+  view: { k: 0.62, tx: 30, ty: 20 },
+};
+
+/* ---------------------------------------------------------------- geometry */
+function anchor(node, dx, dy) {
+  // attach an edge on the side of the box that faces the target
+  const cx = node.x + node.w / 2, cy = node.y + node.h / 2;
+  if (Math.abs(dy) < 24) {
+    return { x: cx + Math.sign(dx || 1) * node.w / 2, y: cy };
+  }
+  if (dy > 0) return { x: cx, y: node.y + node.h };
+  return { x: cx, y: node.y };
+}
+
+function pathFor(edge) {
+  const a = byPage.get(edge.from);
+  if (edge.to === 'GAME_OVER' || edge.to === 'END') return null;
+  const b = byPage.get(edge.to);
+  if (!a || !b) return null;
+  if (edge.from === edge.to) {
+    const midY = a.y + a.h / 2;
+    return `M${a.x + a.w},${midY} C${a.x + a.w + 42},${a.y - 34} ${a.x - 42},${a.y - 34} ${a.x},${midY}`;
+  }
+
+  const dx = (b.x + b.w / 2) - (a.x + a.w / 2);
+  const dy = (b.y + b.h / 2) - (a.y + a.h / 2);
+  const A = anchor(a, dx, dy);
+  const B = anchor(b, -dx, -dy);
+  if (edge.parallel_count > 1) {
+    const vx = B.x - A.x, vy = B.y - A.y;
+    const len = Math.hypot(vx, vy) || 1;
+    const offset = edge.parallel_offset;
+    const cx = (A.x + B.x) / 2 - (vy / len) * offset;
+    const cy = (A.y + B.y) / 2 + (vx / len) * offset;
+    return `M${A.x},${A.y} Q${cx},${cy} ${B.x},${B.y}`;
+  }
+
+  // page N -> N+1 that wraps to the next row: orthogonal "carriage return"
+  if (edge.kind === 'chain' && a.floor === b.floor && b.y > a.y) {
+    const mid = (A.y + B.y) / 2;
+    return `M${A.x},${A.y} L${A.x},${mid} L${B.x},${mid} L${B.x},${B.y}`;
+  }
+  if (edge.kind === 'chain' && Math.abs(dy) < 24) {
+    return `M${A.x},${A.y} L${B.x},${B.y}`;
+  }
+  // curved otherwise; back edges bulge more
+  const bulge = edge.kind === 'back' ? 0.42 : 0.24;
+  const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+  const nx = -(B.y - A.y), ny = (B.x - A.x);
+  const len = Math.hypot(nx, ny) || 1;
+  const cx = mx + (nx / len) * len * bulge * 0.5;
+  const cy = my + (ny / len) * len * bulge * 0.5;
+  return `M${A.x},${A.y} Q${cx},${cy} ${B.x},${B.y}`;
+}
+
+/* ------------------------------------------------------------------ render */
+function floorMatch(node) {
+  return state.floor === 'all' || node.floor === Number(state.floor);
+}
+
+function visible(node) {
+  if (!floorMatch(node)) return false;
+  if (!state.types.has(node.type)) return false;
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    const hay = `${node.page} ${node.id} ${node.title} ${node.text}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function render() {
+  const NS = 'http://www.w3.org/2000/svg';
+  gNodes.textContent = ''; gEdges.textContent = ''; gLabels.textContent = ''; gBands.textContent = '';
+
+  // floor bands
+  const floors = state.floor === 'all' ? DATA.meta.floors : [Number(state.floor)];
+  for (const f of floors) {
+    const pages = DATA.nodes.filter(n => n.floor === f && visible(n));
+    if (!pages.length) continue;
+    const x0 = Math.min(...pages.map(n => n.x)) - 26;
+    const y0 = Math.min(...pages.map(n => n.y)) - 44;
+    const x1 = Math.max(...pages.map(n => n.x + n.w)) + 26;
+    const y1 = Math.max(...pages.map(n => n.y + n.h)) + 24;
+    const band = document.createElementNS(NS, 'rect');
+    band.setAttribute('x', x0); band.setAttribute('y', y0);
+    band.setAttribute('width', x1 - x0); band.setAttribute('height', y1 - y0);
+    band.setAttribute('rx', 16); band.setAttribute('class', 'floorband');
+    gBands.appendChild(band);
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', x0 + 12); label.setAttribute('y', y0 + 20);
+    label.setAttribute('class', 'floortitle');
+    label.textContent = `FLOOR ${f}  ·  pages ${pages[0].page}–${pages[pages.length-1].page}`;
+    gBands.appendChild(label);
+  }
+
+  // edges
+  for (const edge of DATA.edges) {
+    if (edge.kind === 'defeat' && !state.showDefeat) continue;
+    const a = byPage.get(edge.from);
+    if (!a || !visible(a)) continue;
+    if (edge.to !== 'GAME_OVER' && edge.to !== 'END') {
+      const b = byPage.get(edge.to);
+      if (!b || !visible(b)) continue;
+    } else if (state.floor !== 'all') {
+      continue;
+    }
+    const d = pathFor(edge);
+    if (!d) {
+      const A = anchor(a, 1, 1);
+      const isEnd = edge.to === 'END';
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', isEnd ? `M${A.x},${A.y} l34,0` : `M${A.x},${A.y} l18,16`);
+      path.setAttribute('class', `edge ${isEnd ? 'end' : 'defeat'}`);
+      path.setAttribute('marker-end', 'url(#arrow)');
+      path.dataset.from = edge.from;
+      path.dataset.to = edge.to;
+      gEdges.appendChild(path);
+      if (isEnd) {
+        const text = document.createElementNS(NS, 'text');
+        text.setAttribute('x', A.x + 40); text.setAttribute('y', A.y - 4);
+        text.setAttribute('text-anchor', 'start');
+        text.setAttribute('class', 'elabel');
+        text.textContent = 'END (0)';
+        gLabels.appendChild(text);
+      }
+      continue;
+    }
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', `edge ${edge.kind}`);
+    path.setAttribute('marker-end', 'url(#arrow)');
+    path.dataset.from = edge.from;
+    path.dataset.to = edge.to;
+    gEdges.appendChild(path);
+
+    if (edge.label) {
+      const b = byPage.get(edge.to);
+      const dx = b ? b.x + b.w / 2 - (a.x + a.w / 2) : 0;
+      const dy = b ? b.y + b.h / 2 - (a.y + a.h / 2) : 0;
+      const len = Math.hypot(dx, dy) || 1;
+      const offset = (edge.parallel_offset || 0) / 2;
+      const midX = (a.x + a.w / 2 + (b ? b.x + b.w / 2 : a.x)) / 2 - (dy / len) * offset;
+      const midY = (a.y + a.h / 2 + (b ? b.y + b.h / 2 : a.y)) / 2 + (dx / len) * offset;
+      const text = document.createElementNS(NS, 'text');
+      text.setAttribute('x', midX); text.setAttribute('y', midY - 4);
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('class', 'elabel');
+      text.dataset.from = edge.from;
+      text.dataset.to = edge.to;
+      const fullLabel = edge.label + (edge.cond ? ` [${edge.cond}]` : '');
+      text.textContent = fullLabel.length > 30 ? fullLabel.slice(0, 29) + '…' : fullLabel;
+      gLabels.appendChild(text);
+    }
+  }
+
+  // nodes
+  for (const node of DATA.nodes) {
+    if (!visible(node)) continue;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'node');
+    g.dataset.page = node.page;
+    g.dataset.id = node.id;
+
+    const rect = document.createElementNS(NS, 'rect');
+    rect.setAttribute('x', node.x); rect.setAttribute('y', node.y);
+    rect.setAttribute('width', node.w); rect.setAttribute('height', node.h);
+    rect.setAttribute('rx', 9);
+    rect.setAttribute('fill', node.fill);
+    rect.setAttribute('stroke', node.stroke);
+    rect.setAttribute('stroke-width', 1.6);
+    g.appendChild(rect);
+
+    const badge = document.createElementNS(NS, 'text');
+    badge.setAttribute('x', node.x + 10); badge.setAttribute('y', node.y + 18);
+    badge.setAttribute('class', 'badge');
+    badge.setAttribute('fill', node.stroke);
+    badge.textContent = node.page;
+    g.appendChild(badge);
+
+    const kind = document.createElementNS(NS, 'text');
+    kind.setAttribute('x', node.x + node.w - 9); kind.setAttribute('y', node.y + node.h - 7);
+    kind.setAttribute('text-anchor', 'end');
+    kind.setAttribute('font-size', 7.4);
+    kind.setAttribute('letter-spacing', .6);
+    kind.setAttribute('fill', node.stroke);
+    kind.setAttribute('opacity', .82);
+    kind.textContent = node.type.toUpperCase();
+    g.appendChild(kind);
+
+    const lines = node.lines;
+    const lineH = 11.4;
+    const top = node.y + node.h / 2 - ((lines.length - 1) * lineH) / 2 - 1;
+    lines.forEach((line, i) => {
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', node.x + node.w / 2);
+      t.setAttribute('y', top + i * lineH);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('class', 'title');
+      t.textContent = line;
+      g.appendChild(t);
+    });
+
+    g.addEventListener('click', (e) => { e.stopPropagation(); select(node.page); });
+    g.addEventListener('mouseenter', () => highlight(node.page));
+    g.addEventListener('mouseleave', () => highlight(state.selected));
+    gNodes.appendChild(g);
+  }
+
+  applyView();
+  paintSelection();
+  if (state.tab === 'list') renderList();
+}
+
+function applyView() {
+  const { k, tx, ty } = state.view;
+  viewport.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
+}
+
+function paintSelection() {
+  const sel = state.selected;
+  document.querySelectorAll('.node').forEach(el => {
+    el.classList.toggle('sel', Number(el.dataset.page) === sel);
+    el.classList.toggle('dim', sel !== null && Number(el.dataset.page) !== sel
+      && !(neighbors(sel).includes(Number(el.dataset.page))));
+  });
+  document.querySelectorAll('.edge').forEach(el => {
+    const on = sel !== null && (Number(el.dataset.from) === sel || Number(el.dataset.to) === sel);
+    el.classList.toggle('hot', on);
+    el.classList.toggle('faded', sel !== null && !on);
+  });
+  document.querySelectorAll('.elabel').forEach(el => {
+    el.classList.toggle('dim', sel !== null);
+  });
+}
+
+function neighbors(page) {
+  const out = [];
+  for (const e of DATA.edges) {
+    if (e.from === page && typeof e.to === 'number') out.push(e.to);
+    if (e.to === page) out.push(e.from);
+  }
+  return out;
+}
+
+function highlight(page) {
+  document.querySelectorAll('.edge').forEach(el => {
+    const on = page !== null && (Number(el.dataset.from) === page || Number(el.dataset.to) === page);
+    el.classList.toggle('hot', on);
+  });
+}
+
+/* ---------------------------------------------------------------- selection */
+function select(page, center = false) {
+  state.selected = page;
+  state.tab = 'details';
+  document.getElementById('tabDetails').classList.add('on');
+  document.getElementById('tabList').classList.remove('on');
+  paintSelection();
+  renderDetails();
+  if (center) centerOn(page);
+}
+
+function renderDetails() {
+  const node = byPage.get(state.selected);
+  if (!node) {
+    panelBody.innerHTML = `<h2>Nothing selected</h2>
+      <p class="empty">Click a page in the diagram. Every fight also has a hidden
+      defeat edge to GAME OVER; switch it on with the “defeat” chip.</p>`;
+    return;
+  }
+  const outs = DATA.edges.filter(e => e.from === node.page);
+  const ins = DATA.edges.filter(e => e.to === node.page);
+  const row = (e, dir) => {
+    const other = dir === 'out' ? e.to : e.from;
+    const target = typeof other === 'number' ? byPage.get(other) : null;
+    const name = target ? `${target.page} · ${target.title}` : (other === 'GAME_OVER' ? 'GAME OVER (−1)' : 'END (0)');
+    const lbl = e.label ? `<span class="lbl">${e.label}</span>` : `<span class="lbl">→</span>`;
+    const cond = e.cond ? ` <span class="tag">${e.cond}</span>` : '';
+    const click = target ? `onclick="select(${target.page}, true)"` : '';
+    return `<button class="exit" ${click}>
+        ${dir === 'in' ? '<span class="tgt">from</span>' : ''}${lbl}
+        <span class="tgt">${name}${cond}</span></button>`;
+  };
+
+  panelBody.innerHTML = `
+    <div class="page-no">page ${node.page} · floor ${node.floor} · ${node.source}${node.draft ? ` · draft ${node.draft}` : ''}</div>
+    <h2>${node.title}</h2>
+    <div class="chips"><span class="badge">${node.type}</span>
+      <span class="tag">${node.id}</span></div>
+    <p class="text">${node.text}</p>
+    ${node.mechanics.length ? `<h3>Mechanics</h3><div class="chips">${
+      node.mechanics.map(m => `<span class="tag">${m}</span>`).join('')}</div>` : ''}
+    ${node.rewards.length ? `<h3>Rewards</h3><div class="chips">${
+      node.rewards.map(m => `<span class="tag">${m}</span>`).join('')}</div>` : ''}
+    ${node.flags.length ? `<h3>gameState keys</h3><div class="chips">${
+      node.flags.map(m => `<span class="tag">${m}</span>`).join('')}</div>` : ''}
+    <h3>Exits (${outs.length})</h3>
+    ${outs.map(e => row(e, 'out')).join('') || '<p class="empty">none</p>'}
+    <h3>Reached from (${ins.length})</h3>
+    ${ins.map(e => row(e, 'in')).join('') || '<p class="empty">none</p>'}
+  `;
+}
+
+function renderList() {
+  let html = '';
+  for (const floor of DATA.meta.floors) {
+    if (state.floor !== 'all' && state.floor !== String(floor)) continue;
+    const pages = DATA.nodes.filter(n => n.floor === floor && visible(n));
+    if (!pages.length) continue;
+    html += `<div class="listfloor">FLOOR ${floor}</div>`;
+    for (const n of pages) {
+      html += `<div class="listitem" onclick="select(${n.page}, true)">
+        <span class="dot" style="background:${n.stroke}"></span>
+        <span class="n">${n.page}</span><span>${n.title}</span></div>`;
+    }
+  }
+  panelBody.innerHTML = html || '<p class="empty">nothing matches</p>';
+}
+
+/* --------------------------------------------------------------------- view */
+function centerOn(page) {
+  const node = byPage.get(page);
+  if (!node) return;
+  const stage = document.getElementById('stage');
+  const rect = stage.getBoundingClientRect();
+  const k = Math.max(state.view.k, 0.75);
+  state.view.k = k;
+  state.view.tx = rect.width / 2 - (node.x + node.w / 2) * k;
+  state.view.ty = rect.height / 2 - (node.y + node.h / 2) * k;
+  applyView();
+}
+
+function fit() {
+  const nodes = DATA.nodes.filter(visible);
+  if (!nodes.length) return;
+  const stage = document.getElementById('stage');
+  const rect = stage.getBoundingClientRect();
+  const x0 = Math.min(...nodes.map(n => n.x)) - 40;
+  const y0 = Math.min(...nodes.map(n => n.y)) - 60;
+  const x1 = Math.max(...nodes.map(n => n.x + n.w)) + 40;
+  const y1 = Math.max(...nodes.map(n => n.y + n.h)) + 70;
+  const k = Math.min((rect.width - 24) / (x1 - x0), (rect.height - 125) / (y1 - y0), 1.1);
+  state.view.k = k;
+  state.view.tx = (rect.width - (x1 - x0) * k) / 2 - x0 * k;
+  state.view.ty = (rect.height - (y1 - y0) * k) / 2 - y0 * k;
+  applyView();
+}
+
+svg.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const factor = Math.exp(-e.deltaY * 0.0016);
+  const k2 = Math.min(Math.max(state.view.k * factor, 0.12), 2.6);
+  const r = k2 / state.view.k;
+  state.view.tx = mx - (mx - state.view.tx) * r;
+  state.view.ty = my - (my - state.view.ty) * r;
+  state.view.k = k2;
+  applyView();
+}, { passive: false });
+
+let dragging = null;
+svg.addEventListener('pointerdown', (e) => {
+  dragging = { x: e.clientX, y: e.clientY, tx: state.view.tx, ty: state.view.ty };
+  svg.classList.add('dragging');
+});
+window.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  state.view.tx = dragging.tx + (e.clientX - dragging.x);
+  state.view.ty = dragging.ty + (e.clientY - dragging.y);
+  applyView();
+});
+window.addEventListener('pointerup', () => { dragging = null; svg.classList.remove('dragging'); });
+svg.addEventListener('click', () => { state.selected = null; paintSelection(); renderDetails(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { state.selected = null; paintSelection(); renderDetails(); }
+});
+
+/* ------------------------------------------------------------------ controls */
+const floorBtns = document.getElementById('floorBtns');
+for (const [label, value] of [['all','all'], ...DATA.meta.floors.map(floor => [`F${floor}`, String(floor)])]) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (value === 'all' ? ' on' : '');
+  b.textContent = label;
+  b.onclick = () => {
+    state.floor = value;
+    [...floorBtns.children].forEach(c => c.classList.toggle('on', c === b));
+    render(); fit();
+  };
+  floorBtns.appendChild(b);
+}
+
+const typeBtns = document.getElementById('typeBtns');
+for (const type of ['scene','choice','event','shop','fight','boss']) {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.textContent = type;
+  b.style.borderLeft = `4px solid ${Object.values(byPage.values()).find(n => n.type === type)?.stroke || '#666'}`;
+  b.onclick = () => {
+    if (state.types.has(type)) {
+      state.types.delete(type); b.classList.remove('on');
+    } else { state.types.add(type); b.classList.add('on'); }
+    render();
+  };
+  b.classList.add('on');
+  typeBtns.appendChild(b);
+}
+const defeatBtn = document.createElement('button');
+defeatBtn.className = 'chip';
+defeatBtn.textContent = 'defeat';
+defeatBtn.title = `show the defeat edges to GAME OVER (${DATA.edges.filter(e => e.kind === 'defeat').length} of them)`;
+defeatBtn.onclick = () => {
+  state.showDefeat = !state.showDefeat;
+  defeatBtn.classList.toggle('on', state.showDefeat);
+  render();
+};
+typeBtns.appendChild(defeatBtn);
+
+document.getElementById('search').addEventListener('input', (e) => {
+  state.query = e.target.value.trim();
+  render();
+});
+document.getElementById('search').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const first = DATA.nodes.filter(visible)[0];
+  if (first) select(first.page, true);
+});
+document.getElementById('fit').onclick = fit;
+document.getElementById('zoomIn').onclick = () => {
+  state.view.k = Math.min(state.view.k * 1.25, 2.6); applyView();
+};
+document.getElementById('zoomOut').onclick = () => {
+  state.view.k = Math.max(state.view.k / 1.25, 0.12); applyView();
+};
+document.getElementById('tabDetails').onclick = () => {
+  state.tab = 'details';
+  document.getElementById('tabDetails').classList.add('on');
+  document.getElementById('tabList').classList.remove('on');
+  renderDetails();
+};
+document.getElementById('tabList').onclick = () => {
+  state.tab = 'list';
+  document.getElementById('tabList').classList.add('on');
+  document.getElementById('tabDetails').classList.remove('on');
+  renderList();
+};
+
+/* -------------------------------------------------------------------- start */
+document.getElementById('stats').textContent =
+  `${DATA.nodes.length} pages · ${DATA.edges.length} transitions · ${DATA.meta.floor_count} floors · omitted page numbers: ${DATA.meta.missing_pages.join(', ')} · 0 = end, −1 = game over`;
+render();
+renderDetails();
+
+// arrow head marker
+const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+defs.innerHTML = `<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+   markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#8b98ab"/></marker>`;
+svg.insertBefore(defs, viewport);
+fit();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b2d5510e6edd3b',t:'MTc5NzQ3ODA1OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b2d5510e6edd3b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
