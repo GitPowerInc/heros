@@ -10,9 +10,9 @@ def page38(gameState: dict) -> int:
     display("???: Let's start with some slimes, shall we? Show me what you've got.")
 
     if gameState["firstLoop"]:
-        display("Progress: 2/9")
+        display("Progress: 1/9")
     else:
-        display("Progress: 2/8")
+        display("Progress: 1/8")
 
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
