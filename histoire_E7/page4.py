@@ -1,6 +1,6 @@
-from OUTILS.display import *
+from OUTILS.display import * 
 
-def page4(gameState: dict) -> int:
+def page4(gameState: dict) -> int: #pages are pretty self-explanatory.
     res: int = -2                  # par défaut : cas non prévu
 
     display("Dungeon Master: You are now all set to begin your adventure. Are you ready?")

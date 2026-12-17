@@ -1,13 +1,14 @@
 from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
 from OUTILS.display import *
+from ASCII.ascii_slop import ascii_slop
 
 def page28(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
 
     getAnswer("You reach a new door. Press any key to open it.")
 
-    #todo: ascii_painting()
+    ascii_slop() #this looks absolutely disgusting, name checks out
     
     display("Would you like to stay in the room for a bit longer, or leave now?")
     i=getChoices(["Stay, of course. Loving the AI slop today.","I'm outta here."],["",""])

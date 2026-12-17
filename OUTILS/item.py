@@ -35,7 +35,7 @@ baseCapacity: int = 3
 
 
 # ------------------------------------------------------------------ catalogue
-items: dict = { #rename item_dict later 
+items: dict = { #maybe rename item_dict later -- planed for final release
 # ------------------------------------------------------------------ purchasable weapons
     "sword": {
         "common": {"name": "Wooden Sword", "price": 10, "kind":"equipment", "slot": "weapon", "phyStrength": 1, "magicStrength":0, "possible attacks": ["Sword Attack", "Flamethrower", "Recursive Chainsaw", "Super-Duper Mega Attack"]},
@@ -117,9 +117,17 @@ items: dict = { #rename item_dict later
 
 }
 
-def fetchItemFromName(name:str):
-    res = {}
-    for itemType in items:
+def fetchItemFromName(name:str)->dict:
+    """used to search for a spefic item from its name, renders old "flag" key irrelevent
+
+    Args:
+        name (str): what, do you want me to explain it in Atlantician?
+
+    Returns:
+        dict: the item's dict entry
+    """
+    res:dict = {}
+    for itemType in items: #loops through every type and every rarity, complexity going thru the roof rn
         for rarity in items[itemType]:
             if items[itemType][rarity]["name"] == name:
                 res = items[itemType][rarity]

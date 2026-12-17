@@ -35,7 +35,7 @@ def menu() -> dict:
         "hasSpared": False,
         "firstLoop": True,
         "phyStrength": 1,
-        "magicStrength": 1, #multiplicator of each spell
+        "magicStrength": 1, #multiplicator for each spell
         "phyDefense": 0,
         "magicDefense": 0,
         "dodge":0.05,
@@ -71,10 +71,8 @@ def menu() -> dict:
         gameState["health"] = 18
         gameState["mana"]=6
         gameState["maxMana"]=6
-        gameState["manaRegen"] = 1
         gameState["stamina"] = 8
         gameState["maxStamina"] = 8
-        gameState["staminaRegen"] = 1
         gameState["class"] = "archer"
 
     gameState["maxHealth"] = gameState["health"]

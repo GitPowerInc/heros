@@ -11,6 +11,7 @@ def page20(gameState: dict) -> int:
     display("Dungeon Master: Any questions before I leave?")
     getChoices(["I'm quite alright, thank you.", "Actually, there's something I wanted to ask"],["Great. Not like I would've listen anyways. See ya!","Well, that's too bad. Gotta go, bye!"])
 
+
     #spawn shop number 2 (index 1)
     shop(gameState,1)
 
