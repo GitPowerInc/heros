@@ -486,6 +486,15 @@ def hasDodged(target:dict)->bool:
 
 
 def appliedDmg(target:dict, amount:int)->int:
+    """computes applied damage to selected target
+
+    Args:
+        target (dict): who you want to deal the damage to
+        amount (int): how much damage is aimed
+
+    Returns:
+        int: _description_
+    """
     applied:int = amount
     if applied<0:
         applied = 0  
