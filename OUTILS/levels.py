@@ -77,7 +77,7 @@ levelStats:dict = {
 
 def getLevel(XP:int)->int: #uh, gets level
     level:int = 1
-    while level < maxLevel and XP >= xpThresholds[level]:
+    while level < maxLevel and XP >= xpThresholds[level]: #handles levelup when exceeding threshold
         level += 1
     return level
 
@@ -101,7 +101,7 @@ def levelUp(gameState:dict, newLevel:int)->None:
     currentLevel=gameState["level"]
     if newLevel>maxLevel:
         newLevel=maxLevel
-    if newLevel>currentLevel:
+    if newLevel>currentLevel: #makes a delta for each stat so the table doesn't undo the stats that have been set elsewhere
         currentStats = levelStats[gameState["class"]][currentLevel-1]
         newStats = levelStats[gameState["class"]][newLevel-1]
 

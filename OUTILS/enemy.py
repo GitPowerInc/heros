@@ -1,7 +1,7 @@
 from OUTILS.item import *
 import ASCII.ascii_enemies as ascii
 
-#randomized stats
+#basically the stats for each enemy, sorted by rarity.
 
 enemy_dict = {
     "jellycube": {
@@ -15,7 +15,7 @@ enemy_dict = {
             "magicDefense": 0,
             "dodge": 0,
             "attacks": [{"name": "Bump", "power": 0.0, "kind": "phy", "cost": {}}],
-            "sprite": ascii.jellyCube,
+            "sprite": ascii.jellyCube, #this sprite thingy will be used in an interactive scene in stable release, keeping it even though currently unused
             "drop": [{"name": "Jelly", "amount": 3}, {"type": "xp", "amount": 13, "chance": 1.0}, {"type": "gold", "amount": 1, "chance": 1.0}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
         },
@@ -27,8 +27,8 @@ enemy_dict = {
             "magicStrength": 0,
             "phyDefense": 0,
             "magicDefense": 0,
-            "dodge": 0.25,
-            "attacks": [{"name": "Bumpier Bump", "power": 7, "kind": "phy", "cost": {}}],
+            "dodge": 0.25, #dodge is a ratio btw, so 0.25 means 25% chance of dodging the attack
+            "attacks": [{"name": "Bumpier Bump", "power": 7, "kind": "phy", "cost": {}}], #groups all of the attacks an enemy has, cost will be implemented in floor 3
             "sprite": ascii.jellyCube,
             "drop": [{"name": "Jelly", "amount": 3}, {"type": "xp", "amount": 44, "chance": 1.0}, {"type": "gold", "amount": 10, "chance": 1.0}],
             "specialAbilities": [] # used in case the enemy has a special ability, eg. the undead that can revive after a few turns.
@@ -354,7 +354,7 @@ enemy_dict = {
                 "attacks": [{"name": "Breathe", "power": 0, "kind": "magic", "cost": {}}],
                 "sprite": None,
                 "drop": [{"name": "Health Potion", "amount": 1, "chance": 0.5}, {"type": "xp", "amount": 0, "chance": 1.0}, {"type": "gold", "amount": 0, "chance": 1.0}],
-                "specialAbilities": [] #immune to unspecial atk 
+                "specialAbilities": ["baseImmune"] #immune to unspecial atk 
                 
             },
         },
