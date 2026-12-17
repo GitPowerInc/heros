@@ -1,5 +1,5 @@
 from time import sleep
-speed:float=0.0
+speed:float=0.0 #recommended default is 0.015, set to 0 for debugging/disabling animations
 
 def printText(text:str)->None:
     """Prints a text by printing its letters one by one.
@@ -24,14 +24,14 @@ def display(text:str)->str:
     Args:
         text (str): The text to be printed.
     """    
-    printText(text)
-    return pause()
+    printText(text) #reuse and recycle, friends
+    return pause() #allows user input for a more immersive xp
 
 def pause() -> None:
     """Makes a pause where the user need to press enter.
-    This function was made for more clarity.
+    This function was made for clarity when reading.
     """    
-    input()
+    input() #grand old simple imput, nothing to see here tbh
 
 def getAnswer(text: str) -> str:
     """Asks something to the user and return the answer.
@@ -61,13 +61,13 @@ def getChoices(choiceList:list,outputs:list, default:int = 0)->int: # modify so 
     """    
     res:int=-1 #int from the start = good practice for handling specific cases
     strChoices:str=""
-    for i in range(len(choiceList)):
+    for i in range(len(choiceList)): #loops through all possible options and prints them in an indexed fashion
         if i != 0:
             strChoices += "     "
         strChoices += str(i+1) + " - " + str(choiceList[i])
 
-    while res == -1:
-        res = default
+    while res == -1: #loops through user choices for as long as they have not entered an invalid input
+        res = default #allows bypassing the loop when default is set to 0, mainly used for debugging purposes
         userChoice = getAnswer(strChoices)
         
         for i in range(len(choiceList)):
