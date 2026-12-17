@@ -502,7 +502,7 @@ def appliedDmg(target:dict, amount:int)->int:
     if target["health"]<0:
         target["health"] = 0
     target["lastHit"] = applied
-    target["lastMissed"] = False #used to print dodge in ascii
+    target["lastMissed"] = False #used to print dodge in ascii, not implemented yet in this early release.
     return applied
 
 
