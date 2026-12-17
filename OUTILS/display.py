@@ -66,7 +66,7 @@ def getChoices(choiceList:list,outputs:list, default:int = -1)->int: # modify so
             strChoices += "     "
         strChoices += str(i+1) + " - " + str(choiceList[i])
 
-    while res == -1: #loops through user choices for as long as they have not entered an invalid input
+    while res == -1: #loops through user choices for as long as they have not entered a valid input
         res = default #allows bypassing the loop when default is set to 0, mainly used for debugging purposes
         userChoice = getAnswer(strChoices)
         
