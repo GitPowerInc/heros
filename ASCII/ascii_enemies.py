@@ -1,6 +1,6 @@
 
 
-jellyCube:list = [
+jellyCube:list = [ #will be used in final release, keeping it here
     "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
     "⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⡴⠾⠿⠛⠛⠿⠷⢦⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
     "⠀⠀⣀⣤⣴⡾⠛⠋⠉⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⠉⠛⠻⢶⣤⣄⡀⠀⠀⠀⠀",
