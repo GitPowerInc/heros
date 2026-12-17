@@ -71,10 +71,8 @@ def menu() -> dict:
         gameState["health"] = 18
         gameState["mana"]=6
         gameState["maxMana"]=6
-        gameState["manaRegen"] = 1
         gameState["stamina"] = 8
         gameState["maxStamina"] = 8
-        gameState["staminaRegen"] = 1
         gameState["class"] = "archer"
 
     gameState["maxHealth"] = gameState["health"]
