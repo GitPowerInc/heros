@@ -1,6 +1,7 @@
 from OUTILS.enemy import enemy_dict
 from OUTILS.combat import combat
 from OUTILS.display import *
+from OUTILS.shop import shop
 
 def page36(gameState: dict) -> int:
     res: int = 37                  # par défaut : cas non prévu
@@ -26,6 +27,7 @@ def page36(gameState: dict) -> int:
         gameState["unlockedAttacks"].append("Mighty Punch")
         display("You have unlocked a special attack!")
     
-    gameState["inventory"].append("Leather Jacket") #add Bulletproof vest
-    display("You have found a Leather Jacket!")    
+    display("Just kidding. It's actually here, I just wanted to give you a bit of free stuff so you don't just die right away.")
+    shop(gameState,2)
+
     return res

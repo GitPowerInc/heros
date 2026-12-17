@@ -245,15 +245,15 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
         chosenConsumableName = consumableNames[i]
         chosenConsumable = fetchItemFromName(chosenConsumableName)
         if list(chosenConsumable["use"].keys())[0] == "health":
-            healedHP = appliedHealing(gameState, chosenConsumable["use"]["health"])
+            healedHP = appliedStat(gameState, chosenConsumable["use"]["health"])
             display(f"You healed {healedHP} with {chosenConsumableName}, you now have {gameState["health"]}/{gameState["maxHealth"]} HP.")
 
         elif list(chosenConsumable["use"].keys())[0] == "mana":
-            earnedMana = appliedManaGain(gameState, chosenConsumable["use"]["mana"])
+            earnedMana = appliedStat(gameState, chosenConsumable["use"]["mana"],"mana")
             display(f"You got {earnedMana} mana with {chosenConsumableName}, you now have {gameState["mana"]}/{gameState["maxMana"]} mana.")
 
         elif list(chosenConsumable["use"].keys())[0] == "stamina":
-            earnedStamina = appliedStaminaGain(gameState, chosenConsumable["use"]["stamina"])
+            earnedStamina = appliedStat(gameState, chosenConsumable["use"]["stamina"],"stamina")
             display(f"You got {earnedStamina} mana with {chosenConsumableName}, you now have {gameState["stamina"]}/{gameState["maxStamina"]} stamina.")
 
         else:
@@ -275,7 +275,7 @@ def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
     for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense","maxMana","maxStamina"]:
         if stat in newWeapon:
             gameState[stat] += newWeapon[stat]
-        if stat in formerWeapon:
+        if stat in formerWeapon: #ah yes, such a perfectly balanced way to remove stats, with no exploits whatsoever! (hint: try swapping gear)
             gameState[stat] -= formerWeapon[stat]
 
 
@@ -497,21 +497,12 @@ def appliedDmg(target:dict, amount:int)->int:
     return applied
 
 
-def appliedHealing(target:dict, amount:int)->int:
-    healthBefore = target["health"]
-    target["health"] +=  amount
-    if target["health"] > target["maxHealth"]:
-        target["health"] = target["maxHealth"]
-    return target["health"] - healthBefore
-
-
-def appliedManaGain(target:dict, amount:int)->int:
-    manaBefore = target["mana"]
-    target["mana"] +=  amount
-    if target["mana"] > target["maxMana"]:
-        target["mana"] = target["maxMana"]
-    return target["mana"] - manaBefore
-
+def appliedStat(target:dict, amount:int, stat:str="health")->int:
+    statBefore = target[stat]
+    target[stat] +=  amount
+    if target[stat] > target[f"max{stat.capitalize()}"]:
+        target[stat] = target[f"max{stat.capitalize()}"]
+    return target[stat] - statBefore
 
 def regen(gameState:dict):
     """Regens mana or stamina (depending on the class) if the user chose to use their turn for this. Very spacially optimized btw.
@@ -533,16 +524,3 @@ def regen(gameState:dict):
         if gameState[key] > gameState[f"max{key.capitalize()}"]:
             gameState[key] = gameState[f"max{key.capitalize()}"]
     display(f"You gained {keyGain[0]} stamina and {keyGain[1]} mana.")
-
-
-def getBox(rows:list, height:int, width:int)->list:
-    res: list=[]
-    top: int= height-len(rows) #starts printing from top and not bottom so cars aren't flying lol
-    for i in range(height):
-        if i<top:
-            res.append(" "*width)
-        else:
-            row: str= rows[i-top]
-            left: int= max(0, (width-len(row))//2)
-            res.append(" "*left + row + " "*max(0, width-left-len(row)))
-    return res
