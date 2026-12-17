@@ -38,6 +38,15 @@ def single_damage(strength:int, defense:int, spell_atk:int)->int:
 
 
 def hasIgnored(attack:dict, ignored:str)->bool:
+    """just a silly function checking if an attack bypasses a certain stat (ie: dodge)
+
+    Args:
+        attack (dict): the attack we target
+        ignored (str): the stat we are checking
+
+    Returns:
+        bool: _description_
+    """
     return ignored in attack.get("ignore", [])
 
 

@@ -1,7 +1,7 @@
 from OUTILS.item import *
 import ASCII.ascii_enemies as ascii
 
-#basically the stats for each enemy, sorted by rarity.
+#basically the stats for each enemy, sorted by name --> rarity.
 
 enemy_dict = {
     "jellycube": {
@@ -337,7 +337,7 @@ enemy_dict = {
                 "attacks": [{"name": "Haunt", "power": 20, "kind": "magic", "cost": {}}],
                 "sprite": None,
                 "drop": [{"name": "Health Potion", "amount": 1, "chance": 0.5}, {"type": "xp", "amount": 130, "chance": 1.0}, {"type": "gold", "amount": 32, "chance": 1.0}],
-                "specialAbilities": ["Revival"] 
+                "specialAbilities": ["Revival"] #revives after 3 turns if another enemy is still standing
                 
             },
         },
@@ -351,7 +351,7 @@ enemy_dict = {
                 "phyDefense": 0,
                 "magicDefense": 0,
                 "dodge": 0,
-                "attacks": [{"name": "Breathe", "power": 0, "kind": "magic", "cost": {}}],
+                "attacks": [{"name": "Abnoxious Breathing", "power": 0, "kind": "magic", "cost": {}}],
                 "sprite": None,
                 "drop": [{"name": "Health Potion", "amount": 1, "chance": 0.5}, {"type": "xp", "amount": 0, "chance": 1.0}, {"type": "gold", "amount": 0, "chance": 1.0}],
                 "specialAbilities": ["baseImmune"] #immune to unspecial atk 
@@ -371,30 +371,32 @@ enemy_dict = {
                 "attacks": [{"name": "FATALITY.", "power": 8, "kind": "phy", "cost": {}}],
                 "sprite": None,
                 "drop": [{"name": "Health Potion", "amount": 1, "chance": 0.5}, {"type": "xp", "amount": 300, "chance": 1.0}, {"type": "gold", "amount": 150, "chance": 1.0}],
-                "specialAbilities": [] #spawn minions every 2 turns 
+                "specialAbilities": [] #spawn minions every 2 turns, yet to be implemented in this ver
                 
             },
         },
     }
 
-def buildEnemy(name:str, rarity:str)->dict:
-    res:dict = {} #returns empty if no corresponding enemy found
-    if name in enemy_dict and rarity in enemy_dict[name]:
-        entry:dict = enemy_dict[name][rarity]
-        res = {
-            "name": entry["name"],
-            "health": entry["maxHealth"],
-            "maxHealth": entry["maxHealth"],
-            "phyStrength": entry["phyStrength"],
-            "magicStrength": entry["magicStrength"],
-            "phyDefense": entry["phyDefense"],
-            "magicDefense": entry["magicDefense"],
-            "dodge": entry["dodge"],
-            "attacks": entry["attacks"],
-            "sprite": entry["sprite"],
-            "drop": entry["drop"].copy(),
-            "specialAbilities": entry["specialAbilities"].copy(),
-            "lastHit": 0,
-            "lastMissed": False,
-        }
-    return res
+#left commented because unused in this ver
+
+# def buildEnemy(name:str, rarity:str)->dict:
+#     res:dict = {} #returns empty if no corresponding enemy found
+#     if name in enemy_dict and rarity in enemy_dict[name]:
+#         entry:dict = enemy_dict[name][rarity]
+#         res = {
+#             "name": entry["name"],
+#             "health": entry["maxHealth"],
+#             "maxHealth": entry["maxHealth"],
+#             "phyStrength": entry["phyStrength"],
+#             "magicStrength": entry["magicStrength"],
+#             "phyDefense": entry["phyDefense"],
+#             "magicDefense": entry["magicDefense"],
+#             "dodge": entry["dodge"],
+#             "attacks": entry["attacks"],
+#             "sprite": entry["sprite"],
+#             "drop": entry["drop"].copy(),
+#             "specialAbilities": entry["specialAbilities"].copy(),
+#             "lastHit": 0,
+#             "lastMissed": False,
+#         }
+#     return res
