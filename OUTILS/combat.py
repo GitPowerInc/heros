@@ -498,6 +498,16 @@ def appliedDmg(target:dict, amount:int)->int:
 
 
 def appliedStat(target:dict, amount:int, stat:str="health")->int:
+    """Applies a quantity to any stat that you have (usually positively).
+
+    Args:
+        target (dict): who you want to apply stat to
+        amount (int): how much you stat you want
+        stat (str, optional): which stat?. Defaults to "health".
+
+    Returns:
+        int: _description_
+    """
     statBefore = target[stat]
     target[stat] +=  amount
     if target[stat] > target[f"max{stat.capitalize()}"]:
