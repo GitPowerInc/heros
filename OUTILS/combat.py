@@ -280,10 +280,10 @@ def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
 
 
 def changeEquipment(gameState:dict)->None:
-    """
+    """This function asks the user about 
 
     Args:
-        gameState (dict): _description_
+        gameState (dict): The game state
     """
     i = -1
     hasFinished:bool = False

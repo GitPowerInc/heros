@@ -10,6 +10,6 @@ def page24(gameState: dict) -> int:
         display("...")
         res=26
     elif i==1:
-            res=25
+        res=25
 
     return res

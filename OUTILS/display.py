@@ -1,5 +1,5 @@
 from time import sleep
-speed:float=0
+speed:float=0.0
 
 def printText(text:str)->None:
     """Prints a text by printing its letters one by one.
