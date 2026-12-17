@@ -520,7 +520,7 @@ def appliedDmg(target:dict, amount:int)->int:
         amount (int): The amount of damage taken.
 
     Returns:
-        int: _description_
+        int: The amount of damage actually applied
     """
     applied:int = amount
     if applied<0:
@@ -529,7 +529,7 @@ def appliedDmg(target:dict, amount:int)->int:
     if target["health"]<0:
         target["health"] = 0
     target["lastHit"] = applied
-    target["lastMissed"] = False #used to print dodge in ascii
+    target["lastMissed"] = False #used to print dodge in ascii, not implemented yet in this early release.
     return applied
 
 
