@@ -1,5 +1,5 @@
 > [!NOTE]
-> Progress on this repository is frozen, as directed by the instructor. Check out the latest version here: [[NewHero](https://github.com/LPDJulius/heros)]
+> Progress on this repository is frozen, as directed by the instructor. Check out the latest version here: [NewHero](https://github.com/LPDJulius/heros)
 
 <div align="center">
 
