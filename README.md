@@ -7,7 +7,8 @@
 
 # Hero
 
-A silly RPG where you get to draw your own path! Pick your hero and jump straight into the action. Made with ❤️ for the terminal gamers out there.
+A silly RPG where you get to draw your own path! Pick your hero and jump straight into the action. 
+Made with ❤️ for the terminal gamers out there.
 
 </div>
 
